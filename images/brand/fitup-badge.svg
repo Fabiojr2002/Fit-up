@@ -1,0 +1,17 @@
+<svg width="172" height="160" viewBox="0 0 172 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M171.974 85.9871C171.974 74.6951 169.75 63.5137 165.429 53.0812C161.107 42.6488 154.774 33.1697 146.789 25.185C138.804 17.2004 129.325 10.8666 118.893 6.54537C108.46 2.22412 97.279 -4.93588e-07 85.9871 0C74.6951 4.93588e-07 63.5137 2.22412 53.0812 6.54538C42.6488 10.8666 33.1697 17.2004 25.185 25.185C17.2004 33.1697 10.8666 42.6488 6.54537 53.0812C2.22412 63.5137 -9.87176e-07 74.6951 0 85.9871L85.9871 85.9871H171.974Z" fill="#F96A24"/>
+<path d="M85.9863 13.7075C125.905 13.7075 158.266 46.068 158.267 85.9868C158.267 125.906 125.905 158.267 85.9863 158.267C46.0675 158.267 13.707 125.906 13.707 85.9868C13.7072 46.0681 46.0677 13.7077 85.9863 13.7075Z" fill="url(#paint0_linear_fitup)" fill-opacity="0.06" stroke="url(#paint1_linear_fitup)" stroke-width="2"/>
+<text x="86" y="88" fill="white" font-family="Anton, Impact, sans-serif" font-size="68" font-weight="700" text-anchor="middle" letter-spacing="-1">12+</text>
+<text x="86" y="114" fill="white" font-family="'Inter Tight', sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.4">ANOS DE</text>
+<text x="86" y="128" fill="white" font-family="'Inter Tight', sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">HISTÓRIA</text>
+<defs>
+<linearGradient id="paint0_linear_fitup" x1="85.9866" y1="12.7075" x2="62.1996" y2="141.152" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#0F0503"/>
+</linearGradient>
+<linearGradient id="paint1_linear_fitup" x1="91.3705" y1="12.7075" x2="121.454" y2="50.5449" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F0C7BA"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

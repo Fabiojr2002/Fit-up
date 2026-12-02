@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agendar Aula Experimental Gratuita | Fit Up Academia - Cidade São Mateus</title>
+  <meta name="description"
+    content="Agende sua aula experimental 100% gratuita na Fit Up Academia em Cidade São Mateus, SP (Rua Paulino Cursi, 256). Escolha a modalidade, dia e horário ideal para o seu treino." />
+  <link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="./css/alvo02.css" rel="stylesheet" type="text/css" />
+  <link href="./css/alvo02-extensions.css" rel="stylesheet" type="text/css" />
+  <link href="./css/fitup-hero.css" rel="stylesheet" type="text/css" />
+  <script type="text/javascript">
+    window.WebFontConfig = {
+      google: { families: ["Anton:300,400,500,600,700", "Inter Tight:300,400,500,600,700", "Onest:300,400,500,600,700"] }
+    };
+  </script>
+  <script src="./js/webfont.js" type="text/javascript" async></script>
+  <link rel="shortcut icon" href="./assets/media/favicon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="./assets/media/favicon.jpg" />
+
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/anton.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('./fonts/inter-tight.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    :root {
+      --primary: #f96a24;
+      --primary-hover: #ff4d00;
+      --primary-glow: rgba(249, 106, 36, 0.35);
+      --bg-dark: #0f0503;
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(110, 83, 72, 0.35);
+      --card-border-active: #f96a24;
+      --text-muted: #a89e96;
+      --text-light: #f5f0eb;
+    }
+
+    html,
+    body {
+      overflow-x: clip !important;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--_font-family---secondary-color, 'Inter Tight', sans-serif);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Container equilibrado para que toda a pagina caiba na tela sem zoom */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Navbar específica de agendamento */
+    .schedule-nav {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 1000 !important;
+      background: rgba(15, 5, 3, 0.94) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 16px 0 !important;
+      box-sizing: border-box !important;
+      transition: background 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    body {
+      padding-top: 78px !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      body {
+        padding-top: 80px !important;
+      }
+    }
+
+    .schedule-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .schedule-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .schedule-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .schedule-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Header Hero */
+    .schedule-hero {
+      padding: 56px 0 32px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .schedule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(249, 106, 36, 0.12);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .schedule-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #26d07c;
+      box-shadow: 0 0 8px #26d07c;
+    }
+
+    .schedule-title {
+      font-family: Anton, sans-serif;
+      font-size: clamp(28px, 4.8vw, 56px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin: 0 auto 16px auto;
+      max-width: 840px;
+      word-break: break-word;
+    }
+
+    .schedule-title span {
+      color: var(--primary);
+    }
+
+    .schedule-desc {
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 28px auto;
+    }
+
+    .schedule-trust-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: #e2dbd5;
+    }
+
+    /* Grid do Agendador */
+    .schedule-main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 80px;
+      min-width: 0;
+    }
+
+    .schedule-steps-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    /* Card de Passo */
+    .step-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, rgba(249, 106, 36, 0.03) 50%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s ease;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .step-card.active {
+      border-color: rgba(249, 106, 36, 0.5);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f96a24, #e05310);
+      color: #ffffff;
+      font-family: Anton, sans-serif;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(249, 106, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .step-title-wrap h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .step-title-wrap p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+    }
+
+    /* Passo 1: Cards de Modalidades */
+    .modalities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .modality-option {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      user-select: none;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .modality-option:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(249, 106, 36, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .modality-option.selected {
+      background: linear-gradient(135deg, rgba(249, 106, 36, 0.16) 0%, rgba(249, 106, 36, 0.06) 100%);
+      border-color: #f96a24;
+      box-shadow: 0 8px 24px rgba(249, 106, 36, 0.28);
+    }
+
+    .modality-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modality-icon-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(249, 106, 36, 0.15);
+      border: 1px solid rgba(249, 106, 36, 0.3);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modality-option.selected .modality-icon-pill {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .modality-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #c9bfb5;
+    }
+
+    .modality-option.selected .modality-badge {
+      background: rgba(249, 106, 36, 0.25);
+      color: #ffffff;
+    }
+
+    .modality-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .modality-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* Passo 2: Seletor de Dias */
+    .dates-slider-wrapper {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+      min-width: 0;
+    }
+
+    .dates-slider-wrapper::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .dates-slider-wrapper::-webkit-scrollbar-thumb {
+      background: rgba(249, 106, 36, 0.5);
+      border-radius: 6px;
+    }
+
+    .date-card-btn {
+      flex: 0 0 76px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .date-card-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(249, 106, 36, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .date-card-btn.disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.015);
+      border-style: dashed;
+      pointer-events: none;
+    }
+
+    .date-card-btn.disabled .date-month {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .schedule-closed-banner {
+      grid-column: 1 / -1;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+      font-size: 13.5px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .schedule-logo-img {
+      height: 44px;
+      width: auto;
+    }
+
+    .date-card-btn.selected {
+      background: linear-gradient(135deg, #f96a24, #d84b07);
+      border-color: #f96a24;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(249, 106, 36, 0.35);
+    }
+
+    .date-weekday {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .date-card-btn.selected .date-weekday {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .date-day-number {
+      font-family: Anton, sans-serif;
+      font-size: 26px;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .date-month {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .date-card-btn.selected .date-month {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .date-custom-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .date-custom-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .date-custom-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Passo 3: Horários */
+    .time-periods-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .period-tab-btn {
+      padding: 7px 14px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #c9bfb5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .period-tab-btn.active,
+    .period-tab-btn:hover {
+      background: rgba(249, 106, 36, 0.15);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .time-pill-btn {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .time-pill-btn:hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(249, 106, 36, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .time-pill-btn.selected {
+      background: linear-gradient(135deg, #f96a24, #d84b07);
+      border-color: #f96a24;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(249, 106, 36, 0.35);
+    }
+
+    .time-pill-btn.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.04);
+      text-decoration: line-through;
+    }
+
+    .time-val {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .time-tag {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .time-pill-btn.selected .time-tag {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Passo 4: Dados Pessoais */
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2dbd5;
+      margin-bottom: 6px;
+    }
+
+    .form-input-wrap {
+      position: relative;
+    }
+
+    .form-input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 13px 14px 13px 44px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form-input:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(249, 106, 36, 0.15);
+    }
+
+    .form-input::placeholder {
+      color: #6e645e;
+    }
+
+    .experience-radio-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .exp-radio-label {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c9bfb5;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: block;
+      user-select: none;
+    }
+
+    .exp-radio-label:hover {
+      border-color: rgba(249, 106, 36, 0.35);
+    }
+
+    .exp-radio-label input {
+      display: none;
+    }
+
+    .exp-radio-label.checked {
+      background: rgba(249, 106, 36, 0.15);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Coluna Direita: Resumo Flutuante (Sticky no Desktop igual ao Alvo02) */
+    .schedule-summary-sticky {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .summary-card {
+      background: linear-gradient(145deg, #180a06 0%, #120704 100%);
+      border: 1.5px solid rgba(249, 106, 36, 0.4);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(249, 106, 36, 0.1);
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      min-width: 0;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* No desktop, mantém o card de resumo enxuto para acompanhar toda a rolagem confortavelmente na tela */
+    @media screen and (min-width: 768px) {
+      .summary-card-middle,
+      .summary-vip-pass,
+      .summary-social-card {
+        display: none;
+      }
+
+      .summary-card-bottom {
+        margin-top: 18px;
+        padding-top: 0;
+      }
+    }
+
+    .summary-card-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-card-middle {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card-bottom {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Passaporte VIP */
+    .summary-vip-pass {
+      background: linear-gradient(135deg, rgba(249, 106, 36, 0.12) 0%, rgba(20, 8, 4, 0.6) 100%);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-vip-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .summary-vip-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f96a24;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .vip-pill-free {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #26d07c;
+      background: rgba(38, 208, 124, 0.15);
+      border: 1px solid rgba(38, 208, 124, 0.3);
+      border-radius: 100px;
+      padding: 3px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .summary-vip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: #dcd3cb;
+    }
+
+    .summary-vip-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-vip-item svg {
+      flex-shrink: 0;
+    }
+
+    /* Social Card (Google 4.9) */
+    .summary-social-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .summary-social-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .social-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-score {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .social-stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    .social-count {
+      font-size: 11px;
+      color: #a89f97;
+    }
+
+    .summary-quote {
+      font-size: 12px;
+      font-style: italic;
+      color: #b8aba2;
+      margin: 0 0 10px 0;
+      line-height: 1.45;
+    }
+
+    .summary-quote-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .author-name {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .verified-tag {
+      color: #26d07c;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+    }
+
+    .verified-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #26d07c;
+      box-shadow: 0 0 6px rgba(38, 208, 124, 0.6);
+      display: inline-block;
+    }
+
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 106, 36, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .summary-badge-free {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: #26d07c;
+      color: #0b2e1a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .summary-header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 4px 0;
+    }
+
+    .summary-header-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 20px 0;
+    }
+
+    .voucher-details-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .voucher-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .voucher-row-label {
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voucher-row-val {
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .voucher-row-val.highlight {
+      color: var(--primary);
+    }
+
+    .voucher-row-val.price {
+      color: #26d07c;
+      font-size: 16px;
+    }
+
+    .summary-benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .summary-benefits-list li {
+      font-size: 13px;
+      color: #d1c8c0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .summary-benefits-list svg {
+      color: #26d07c;
+      flex-shrink: 0;
+    }
+
+    .confirm-booking-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f96a24 0%, #e05310 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: Anton, sans-serif;
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 10px 28px rgba(249, 106, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .confirm-booking-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(249, 106, 36, 0.55);
+    }
+
+    .summary-safe-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Modal de Sucesso */
+    .success-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-modal-overlay.open {
+      display: flex;
+      animation: fadeInModal 0.3s ease forwards;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .success-modal-card {
+      background: linear-gradient(145deg, #1a0b06 0%, #100603 100%);
+      border: 1.5px solid rgba(249, 106, 36, 0.45);
+      border-radius: 28px;
+      max-width: 540px;
+      width: 100%;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      position: relative;
+      animation: scaleUpModal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes scaleUpModal {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(38, 208, 124, 0.15);
+      border: 2px solid #26d07c;
+      color: #26d07c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 0 30px rgba(38, 208, 124, 0.4);
+    }
+
+    .success-title {
+      font-family: Anton, sans-serif;
+      font-size: 32px;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+
+    .success-voucher-ticket {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px dashed rgba(249, 106, 36, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .success-voucher-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .success-voucher-code {
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .success-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .whatsapp-confirm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: #25D366;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .whatsapp-confirm-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+    }
+
+    .close-modal-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .close-modal-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    /* FAQ do Agendamento */
+    .schedule-faq-section {
+      padding: 60px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .faq-accordion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .sched-faq-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .sched-faq-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+    }
+
+    .sched-faq-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    @media screen and (max-width: 1120px) {
+      .modalities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 991px) {
+      .schedule-main-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start !important;
+      }
+      .schedule-summary-sticky {
+        position: static;
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+        height: auto !important;
+      }
+      .summary-card {
+        height: auto !important;
+      }
+      .faq-accordion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      .modalities-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-fields-grid {
+        grid-template-columns: 1fr;
+      }
+      .experience-radio-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 479px) {
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .schedule-logo-img {
+        height: 32px;
+      }
+      .schedule-nav-inner {
+        gap: 8px;
+      }
+      .schedule-nav-actions {
+        gap: 6px;
+      }
+      .back-home-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        gap: 4px;
+      }
+      .step-card {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .summary-card {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+      .schedule-hero {
+        padding: 24px 0 16px 0;
+      }
+      .schedule-title {
+        font-size: 24px !important;
+        letter-spacing: 0.5px;
+      }
+      .schedule-desc {
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+      .schedule-trust-pills {
+        gap: 6px;
+      }
+      .trust-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+    }
+
+    /* Rodapé idêntico ao site oficial (index.html) */
+    #contato.footer {
+      background-color: rgb(15, 5, 3);
+    }
+
+    #contato.footer .container {
+      max-width: 1350px;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .footer-logo-link {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    .footer-logo-link .footer-logo-image {
+      width: auto !important;
+      max-width: clamp(190px, 18vw, 260px) !important;
+      height: auto !important;
+      max-height: clamp(58px, 7vw, 82px) !important;
+      object-fit: contain !important;
+      display: block !important;
+      transition: transform 0.3s ease !important;
+    }
+
+    .footer-logo-link:hover .footer-logo-image {
+      transform: scale(1.03);
+    }
+
+    .footer-heading {
+      font-family: var(--_font-family---primary-font, 'Anton', sans-serif);
+      color: var(--_color---white, #ffffff);
+      font-weight: 400;
+    }
+
+    .footer-link .nav-text {
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+
+    .footer-link:hover .nav-text {
+      transform: translate3d(0, -100%, 0);
+    }
+
+    @media screen and (max-width: 991px) {
+      .footer-heading {
+        font-size: 18px;
+      }
+    }
+
+    /* ================================================================
+       WIZARD POR ETAPAS EXCLUSIVO MOBILE (<= 767px)
+       Desktop (>= 768px) permanece 100% inalterado!
+       ================================================================ */
+    .mobile-wizard-stepper,
+    .mobile-wizard-nav,
+    .mobile-wizard-error,
+    .mobile-summary-edit-btn {
+      display: none;
+    }
+
+    @keyframes mobileWizardSlideIn {
+      from {
+        opacity: 0;
+        transform: translate3d(18px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes mobileWizardSlideBack {
+      from {
+        opacity: 0;
+        transform: translate3d(-18px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .schedule-hero {
+        padding: 16px 0 12px 0;
+      }
+
+      .schedule-badge {
+        margin-bottom: 10px;
+        padding: 4px 12px;
+        font-size: 10.5px;
+      }
+
+      .schedule-title {
+        font-size: 26px !important;
+        margin-bottom: 6px !important;
+        line-height: 1.08 !important;
+      }
+
+      .schedule-desc {
+        font-size: 12.5px;
+        line-height: 1.42;
+        margin-bottom: 0;
+      }
+
+      .schedule-trust-pills {
+        display: none;
+      }
+
+      /* Barra de Etapas / Abas no Topo do Wizard */
+      .mobile-wizard-stepper {
+        display: block;
+        margin: 10px 0 14px 0;
+        padding: 12px 12px 10px 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(249, 106, 36, 0.25);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .mobile-stepper-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .mobile-stepper-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+
+      .mobile-stepper-label span {
+        color: var(--primary);
+      }
+
+      .mobile-stepper-chip {
+        font-size: 11px;
+        font-weight: 600;
+        color: #e2d8d0;
+        background: rgba(249, 106, 36, 0.14);
+        border: 1px solid rgba(249, 106, 36, 0.3);
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 56%;
+      }
+
+      .mobile-stepper-track {
+        width: 100%;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .mobile-stepper-fill {
+        height: 100%;
+        width: 20%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff7e36 0%, #f96a24 60%, #ff4d00 100%);
+        box-shadow: 0 0 12px rgba(249, 106, 36, 0.65);
+        transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mobile-stepper-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .mobile-step-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.02);
+        color: #8f847c;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.22s ease;
+      }
+
+      .mobile-step-tab:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .mobile-step-tab-num {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.08);
+        color: #b8aba2;
+        transition: all 0.22s ease;
+      }
+
+      .mobile-step-tab-text {
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+      }
+
+      .mobile-step-tab.is-active {
+        background: rgba(249, 106, 36, 0.14);
+        border-color: rgba(249, 106, 36, 0.55);
+        color: #ffffff;
+      }
+
+      .mobile-step-tab.is-active .mobile-step-tab-num {
+        background: linear-gradient(135deg, #f96a24, #ff4d00);
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(249, 106, 36, 0.5);
+      }
+
+      .mobile-step-tab.is-done {
+        background: rgba(38, 208, 124, 0.08);
+        border-color: rgba(38, 208, 124, 0.32);
+        color: #d7f5e5;
+      }
+
+      .mobile-step-tab.is-done .mobile-step-tab-num {
+        background: #26d07c;
+        color: #09130d;
+      }
+
+      /* Exibe apenas 1 etapa por vez no mobile */
+      .schedule-main-layout {
+        display: block !important;
+        margin-bottom: 24px !important;
+      }
+
+      .schedule-steps-wrapper {
+        display: block !important;
+      }
+
+      [data-mobile-step] {
+        display: none !important;
+      }
+
+      [data-mobile-step].mobile-step-active {
+        display: block !important;
+        animation: mobileWizardSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      [data-mobile-step].mobile-step-active.slide-back {
+        animation: mobileWizardSlideBack 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Passo 1: Grade 2x3 compacta para caber tudo com conforto no celular */
+      #step-card-modality .modalities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      #step-card-modality .modality-option {
+        padding: 12px 11px !important;
+        border-radius: 14px !important;
+      }
+
+      #step-card-modality .modality-top-row {
+        margin-bottom: 8px !important;
+        gap: 6px !important;
+      }
+
+      #step-card-modality .modality-icon-pill {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 9px !important;
+      }
+
+      #step-card-modality .modality-icon-pill svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+
+      #step-card-modality .modality-badge {
+        font-size: 9px !important;
+        padding: 2px 6px !important;
+        letter-spacing: 0.2px !important;
+      }
+
+      #step-card-modality .modality-name {
+        font-size: 13.5px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 4px !important;
+      }
+
+      #step-card-modality .modality-desc {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* Passo 3: Grade de horários 3 colunas limpas no celular */
+      #step-card-time .times-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      /* Passo 5: Resumo enxuto e focado na confirmação no celular */
+      .schedule-summary-sticky {
+        max-width: 100% !important;
+      }
+
+      .summary-card-middle,
+      .summary-social-card {
+        display: none !important;
+      }
+
+      /* Erro inline do passo */
+      .mobile-wizard-error {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.38);
+        color: #fca5a5;
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .mobile-wizard-error.is-visible {
+        display: block;
+      }
+
+      /* Botões de navegação no rodapé de cada etapa */
+      .mobile-wizard-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mw-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 48px;
+        border-radius: 13px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+        border: none;
+      }
+
+      .mw-btn:active {
+        transform: scale(0.98);
+      }
+
+      .mw-btn-prev {
+        flex: 0 0 auto;
+        padding: 0 15px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e6ddd5;
+      }
+
+      .mw-btn-next {
+        flex: 1 1 auto;
+        padding: 0 18px;
+        background: linear-gradient(135deg, #ff7e36 0%, #f96a24 55%, #dc4508 100%);
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(249, 106, 36, 0.36);
+      }
+
+      .mobile-summary-edit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 44px;
+        margin-top: 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #d7ccc3;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header / Navbar -->
+  <header class="schedule-nav">
+    <div class="container w-container">
+      <div class="schedule-nav-inner">
+        <a href="./index.html" class="schedule-logo-link" title="Voltar para a página principal">
+          <img src="./images/brand/fitup-logo.svg" alt="Fit Up Academia" class="schedule-logo-img" />
+        </a>
+
+        <div class="schedule-nav-actions">
+          <a href="./index.html" class="back-home-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Voltar ao Site</span>
+          </a>
+          <a href="https://wa.me/5511940884628" target="_blank" rel="noopener noreferrer" class="back-home-btn" style="background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.4); color: #25D366;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Recepção</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="schedule-hero">
+    <div class="container w-container">
+      <div class="schedule-badge">
+        <span class="schedule-badge-dot"></span>
+        100% Gratuita &bull; Sem Compromisso
+      </div>
+      <h1 class="schedule-title">Agende sua <span>Aula Experimental</span></h1>
+      <p class="schedule-desc">
+        Escolha a modalidade desejada, selecione o dia e horário que melhor se encaixam na sua rotina e venha treinar na Fit Up Academia em Cidade São Mateus — há mais de 12 anos transformando rotinas.
+      </p>
+
+      <div class="schedule-trust-pills">
+        <div class="trust-pill">
+          <span>🏋️‍♂️</span>
+          <span>Acesso a toda a estrutura</span>
+        </div>
+        <div class="trust-pill">
+          <span>👥</span>
+          <span>Acompanhamento com professor</span>
+        </div>
+        <div class="trust-pill">
+          <span>📍</span>
+          <span>Rua Paulino Cursi, 256 &bull; São Mateus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout Principal de Agendamento -->
+  <main class="container w-container">
+    <form id="booking-form" onsubmit="event.preventDefault(); handleBookingSubmit();">
+      <!-- Barra de Etapas Mobile (oculta no Desktop) -->
+      <div class="mobile-wizard-stepper" id="mobile-wizard-stepper" aria-label="Progresso do agendamento">
+        <div class="mobile-stepper-top">
+          <div class="mobile-stepper-label">Etapa <span id="mw-step-num">1</span> de 5 &bull; <span id="mw-step-name">Modalidade</span></div>
+          <div class="mobile-stepper-chip" id="mw-live-chip">Musculação</div>
+        </div>
+        <div class="mobile-stepper-track" aria-hidden="true">
+          <div class="mobile-stepper-fill" id="mw-progress-fill"></div>
+        </div>
+        <div class="mobile-stepper-tabs" role="tablist">
+          <button type="button" class="mobile-step-tab is-active" data-tab-step="1" onclick="jumpToMobileStep(1)" role="tab" aria-selected="true">
+            <span class="mobile-step-tab-num">1</span>
+            <span class="mobile-step-tab-text">Treino</span>
+          </button>
+          <button type="button" class="mobile-step-tab" data-tab-step="2" onclick="jumpToMobileStep(2)" role="tab" aria-selected="false" disabled>
+            <span class="mobile-step-tab-num">2</span>
+            <span class="mobile-step-tab-text">Dia</span>
+          </button>
+          <button type="button" class="mobile-step-tab" data-tab-step="3" onclick="jumpToMobileStep(3)" role="tab" aria-selected="false" disabled>
+            <span class="mobile-step-tab-num">3</span>
+            <span class="mobile-step-tab-text">Hora</span>
+          </button>
+          <button type="button" class="mobile-step-tab" data-tab-step="4" onclick="jumpToMobileStep(4)" role="tab" aria-selected="false" disabled>
+            <span class="mobile-step-tab-num">4</span>
+            <span class="mobile-step-tab-text">Dados</span>
+          </button>
+          <button type="button" class="mobile-step-tab" data-tab-step="5" onclick="jumpToMobileStep(5)" role="tab" aria-selected="false" disabled>
+            <span class="mobile-step-tab-num">5</span>
+            <span class="mobile-step-tab-text">Confirmar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="schedule-main-layout">
+        <!-- Coluna Esquerda: Passos do Agendamento -->
+        <div class="schedule-steps-wrapper">
+
+          <!-- PASSO 1: MODALIDADE -->
+          <div class="step-card active mobile-step-active" id="step-card-modality" data-mobile-step="1">
+            <div class="step-header">
+              <div class="step-number">1</div>
+              <div class="step-title-wrap">
+                <h3>Escolha a Modalidade</h3>
+                <p>Selecione a atividade que você quer experimentar hoje</p>
+              </div>
+            </div>
+
+            <div class="modalities-grid" id="modalities-container">
+              <!-- Musculação -->
+              <div class="modality-option selected" data-modality="Musculação" data-icon="dumbbell" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"></path>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Mais Procurada</span>
+                </div>
+                <h4 class="modality-name">Musculação</h4>
+                <p class="modality-desc">Aparelhos modernos, peso livre e orientação constante no salão.</p>
+              </div>
+
+              <!-- Treinamento Funcional & HIIT -->
+              <div class="modality-option" data-modality="Treinamento Funcional & HIIT" data-icon="zap" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Alta Queima</span>
+                </div>
+                <h4 class="modality-name">Funcional &amp; HIIT</h4>
+                <p class="modality-desc">Circuitos dinâmicos e intervalos de alta intensidade para condicionamento.</p>
+              </div>
+
+              <!-- Muay Thai -->
+              <div class="modality-option" data-modality="Muay Thai" data-icon="shield" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Lutas &amp; Foco</span>
+                </div>
+                <h4 class="modality-name">Muay Thai</h4>
+                <p class="modality-desc">Técnica, disciplina, alívio de estresse e alto gasto calórico.</p>
+              </div>
+
+              <!-- Zumba & Dança Livre -->
+              <div class="modality-option" data-modality="Zumba & Dança Livre" data-icon="music" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Ritmo &amp; Energia</span>
+                </div>
+                <h4 class="modality-name">Zumba &amp; Dança Livre</h4>
+                <p class="modality-desc">Coreografias animadas e ritmos vibrantes para treinar se divertindo.</p>
+              </div>
+
+              <!-- Jump & Step -->
+              <div class="modality-option" data-modality="Jump & Step" data-icon="activity" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Cardio Dinâmico</span>
+                </div>
+                <h4 class="modality-name">Jump &amp; Step</h4>
+                <p class="modality-desc">Aulas aeróbicas de alta energia para resistência e membros inferiores.</p>
+              </div>
+
+              <!-- Localizada, Abdominais & Alongamento -->
+              <div class="modality-option" data-modality="Localizada, Abdominais & Alongamento" data-icon="feather" onclick="selectModality(this)">
+                <div class="modality-top-row">
+                  <div class="modality-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M8 12s1.5-2 4-2 4 2 4 2-1.5 2-4 2-4-2-4-2z"></path>
+                    </svg>
+                  </div>
+                  <span class="modality-badge">Força &amp; Core</span>
+                </div>
+                <h4 class="modality-name">Localizada &amp; Core</h4>
+                <p class="modality-desc">Ginástica localizada, abdominais e alongamento para força e postura.</p>
+              </div>
+            </div>
+
+            <div class="mobile-wizard-nav">
+              <button type="button" class="mw-btn mw-btn-next" onclick="nextMobileStep()">
+                <span>Continuar para o Dia</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASSO 2: DIA DO AGENDAMENTO -->
+          <div class="step-card" id="step-card-date" data-mobile-step="2">
+            <div class="step-header">
+              <div class="step-number">2</div>
+              <div class="step-title-wrap">
+                <h3>Escolha o Dia</h3>
+                <p>Seg a Sex (06h–22h) &bull; Sábados (09h–14h) &bull; Domingos fechado</p>
+              </div>
+            </div>
+
+            <!-- Slider dinâmico de datas gerado por JS -->
+            <div class="dates-slider-wrapper" id="dates-slider">
+              <!-- Preenchido via JavaScript dinamicamente -->
+            </div>
+
+            <div class="date-custom-row">
+              <span>Ou escolha uma data específica:</span>
+              <input type="date" id="date-custom-picker" class="date-custom-input" onchange="handleCustomDateChange(this.value)" />
+            </div>
+
+            <div class="mobile-wizard-error" id="mw-err-2"></div>
+
+            <div class="mobile-wizard-nav">
+              <button type="button" class="mw-btn mw-btn-prev" onclick="prevMobileStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar</span>
+              </button>
+              <button type="button" class="mw-btn mw-btn-next" onclick="nextMobileStep()">
+                <span>Escolher Horário</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASSO 3: HORÁRIO -->
+          <div class="step-card" id="step-card-time" data-mobile-step="3">
+            <div class="step-header">
+              <div class="step-number">3</div>
+              <div class="step-title-wrap">
+                <h3>Escolha o Horário</h3>
+                <p>Selecione o turno e o horário de início da sua aula</p>
+              </div>
+            </div>
+
+            <div class="time-periods-bar">
+              <button type="button" class="period-tab-btn active" onclick="filterTimes('all', this)">Todos</button>
+              <button type="button" class="period-tab-btn" onclick="filterTimes('morning', this)">Manhã (06h - 11h)</button>
+              <button type="button" class="period-tab-btn" onclick="filterTimes('afternoon', this)">Tarde (12h - 17h)</button>
+              <button type="button" class="period-tab-btn" onclick="filterTimes('evening', this)">Noite (18h - 21h)</button>
+            </div>
+
+            <div class="times-grid" id="times-container">
+              <!-- Horários dinâmicos preenchidos via JS -->
+            </div>
+
+            <div class="mobile-wizard-error" id="mw-err-3"></div>
+
+            <div class="mobile-wizard-nav">
+              <button type="button" class="mw-btn mw-btn-prev" onclick="prevMobileStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar</span>
+              </button>
+              <button type="button" class="mw-btn mw-btn-next" onclick="nextMobileStep()">
+                <span>Preencher Dados</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASSO 4: SEUS DADOS -->
+          <div class="step-card" id="step-card-user" data-mobile-step="4">
+            <div class="step-header">
+              <div class="step-number">4</div>
+              <div class="step-title-wrap">
+                <h3>Seus Dados de Contato</h3>
+                <p>Para reservarmos sua vaga e enviarmos seu comprovante</p>
+              </div>
+            </div>
+
+            <div class="form-fields-grid">
+              <div>
+                <label class="form-label" for="user-name">Nome Completo *</label>
+                <div class="form-input-wrap">
+                  <div class="form-input-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <input type="text" id="user-name" class="form-input" placeholder="Ex: Rodrigo Mendonça" required oninput="updateSummary()" />
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="user-phone">WhatsApp com DDD *</label>
+                <div class="form-input-wrap">
+                  <div class="form-input-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <input type="tel" id="user-phone" class="form-input" placeholder="(11) 98765-4321" required oninput="formatPhone(this); updateSummary();" />
+                </div>
+              </div>
+
+              <div class="form-field-full">
+                <label class="form-label">Você já tem experiência com treinos?</label>
+                <div class="experience-radio-group">
+                  <label class="exp-radio-label checked" onclick="selectExperience(this)">
+                    <input type="radio" name="exp" value="Iniciante (Primeira vez)" checked />
+                    Iniciante (Primeira vez)
+                  </label>
+                  <label class="exp-radio-label" onclick="selectExperience(this)">
+                    <input type="radio" name="exp" value="Já treinei antes" />
+                    Já treinei antes
+                  </label>
+                  <label class="exp-radio-label" onclick="selectExperience(this)">
+                    <input type="radio" name="exp" value="Treino frequentemente" />
+                    Treino frequentemente
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field-full">
+                <label class="form-label" for="user-goal">Algum objetivo ou observação especial? (Opcional)</label>
+                <div class="form-input-wrap">
+                  <div class="form-input-icon" style="top: 20px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </div>
+                  <textarea id="user-goal" class="form-input" style="height: 80px; resize: vertical; padding-top: 12px;" placeholder="Ex: Gostaria de focar em emagrecimento, hipertrofia ou postura..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="mobile-wizard-error" id="mw-err-4"></div>
+
+            <div class="mobile-wizard-nav">
+              <button type="button" class="mw-btn mw-btn-prev" onclick="prevMobileStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar</span>
+              </button>
+              <button type="button" class="mw-btn mw-btn-next" onclick="nextMobileStep()">
+                <span>Revisar Agendamento</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Coluna Direita: Resumo Estendido (Summary Card / Etapa 5 no Mobile) -->
+        <div class="schedule-summary-sticky" id="step-card-summary" data-mobile-step="5">
+          <div class="summary-card">
+            <div class="summary-card-top">
+              <div class="summary-badge-free">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+                <span>Vaga 100% Gratuita</span>
+              </div>
+
+              <h3 class="summary-header-title">Resumo do Agendamento</h3>
+              <p class="summary-header-sub">Confira os detalhes da sua aula experimental na Fit Up Academia</p>
+
+              <div class="voucher-details-box">
+                <div class="voucher-row">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"></path></svg>
+                    Modalidade:
+                  </span>
+                  <span class="voucher-row-val highlight" id="sum-modality">Musculação</span>
+                </div>
+
+                <div class="voucher-row">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Data:
+                  </span>
+                  <span class="voucher-row-val" id="sum-date">Carregando...</span>
+                </div>
+
+                <div class="voucher-row">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Horário:
+                  </span>
+                  <span class="voucher-row-val highlight" id="sum-time">19:00</span>
+                </div>
+
+                <div class="voucher-row">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    Unidade:
+                  </span>
+                  <span class="voucher-row-val">Fit Up Academia - São Mateus</span>
+                </div>
+
+                <div class="voucher-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+                  <span class="voucher-row-label">Investimento:</span>
+                  <span class="voucher-row-val price">R$ 0,00 (Grátis)</span>
+                </div>
+              </div>
+
+              <ul class="summary-benefits-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Acesso total à estrutura no horário marcado</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Acompanhamento com instrutor da equipe</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Sem taxa de matrícula ou cobrança oculta</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Bloco Intermediário: Experiência da Aula -->
+            <div class="summary-card-middle">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f96a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span style="font-size: 13.5px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;">Como funciona a sua aula</span>
+              </div>
+              
+              <div style="display: flex; flex-direction: column; gap: 12px; font-size: 12.5px; color: #b8aba2; line-height: 1.42;">
+                <div style="display: flex; gap: 10px;">
+                  <span style="background: rgba(249, 106, 36, 0.2); color: #f96a24; font-weight: 700; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px;">1</span>
+                  <span><strong>Chegada na recepção:</strong> Apresente seu comprovante recebido via WhatsApp na entrada da academia.</span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <span style="background: rgba(249, 106, 36, 0.2); color: #f96a24; font-weight: 700; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px;">2</span>
+                  <span><strong>Conheça o espaço:</strong> Nosso time te apresenta a área de musculação, aparelhos modernos e vestiários.</span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <span style="background: rgba(249, 106, 36, 0.2); color: #f96a24; font-weight: 700; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px;">3</span>
+                  <span><strong>Treino com suporte:</strong> Um instrutor estará à disposição para tirar dúvidas e demonstrar aparelhos.</span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <span style="background: rgba(249, 106, 36, 0.2); color: #f96a24; font-weight: 700; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px;">4</span>
+                  <span><strong>Total liberdade:</strong> Treine sem pressão. Se gostar, você escolhe seu plano no seu tempo.</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #26d07c;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Armários, vestiários, estacionamento e acessibilidade inclusos</span>
+              </div>
+            </div>
+
+            <!-- Bloco 2: Passaporte VIP (Bônus Exclusivos de Boas-Vindas) -->
+            <div class="summary-vip-pass">
+              <div class="summary-vip-header">
+                <div class="summary-vip-badge">
+                  <span class="vip-icon">🎟️</span>
+                  <span>Passaporte Experimental VIP</span>
+                </div>
+                <span class="vip-pill-free">100% Grátis</span>
+              </div>
+              
+              <div class="summary-vip-list">
+                <div class="summary-vip-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#26d07c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Avaliação Física 360°:</strong> Conheça nosso diferencial de acompanhamento físico.</span>
+                </div>
+                <div class="summary-vip-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#26d07c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Treino Guiado no Salão:</strong> Orientação de postura e aparelhos com professor.</span>
+                </div>
+                <div class="summary-vip-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#26d07c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Acesso Total:</strong> Musculação, área cardio e modalidades coletivas.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco 3: Prova Social & Avaliação Google 4.9 ★★★★★ -->
+            <div class="summary-social-card">
+              <div class="summary-social-header">
+                <div class="social-score-wrap">
+                  <span class="social-score">4.9</span>
+                  <div class="social-stars">
+                    <img src="./images/icons/icone-estrela.svg" width="13" height="13" alt="estrela" />
+                    <img src="./images/icons/icone-estrela.svg" width="13" height="13" alt="estrela" />
+                    <img src="./images/icons/icone-estrela.svg" width="13" height="13" alt="estrela" />
+                    <img src="./images/icons/icone-estrela.svg" width="13" height="13" alt="estrela" />
+                    <img src="./images/icons/icone-estrela.svg" width="13" height="13" alt="estrela" />
+                  </div>
+                </div>
+                <span class="social-count">Google &amp; Wellhub</span>
+              </div>
+
+              <p class="summary-quote">
+                &ldquo;Atendimento excelente desde a recep&ccedil;&atilde;o! Ambiente limpo, organizado, aparelhos bem cuidados e professores sempre atentos no sal&atilde;o.&rdquo;
+              </p>
+
+              <div class="summary-quote-author">
+                <span class="author-name">&mdash; Aluno Fit Up &bull; Google</span>
+                <span class="verified-tag">
+                  <span class="verified-dot"></span>
+                  Avaliação Real
+                </span>
+              </div>
+            </div>
+
+            <div class="summary-card-bottom">
+              <button type="submit" class="confirm-booking-btn">
+                <span>Confirmar Agendamento</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <button type="button" class="mobile-summary-edit-btn" onclick="prevMobileStep()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar e Editar Dados</span>
+              </button>
+
+              <div class="summary-safe-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Confirmação instantânea via WhatsApp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- FAQ Rápido sobre a Aula Experimental -->
+  <section class="schedule-faq-section">
+    <div class="container w-container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto;">
+        <h3 style="font-family: Anton, sans-serif; font-size: 32px; color: #fff; margin: 0 0 8px 0;">Dúvidas Frequentes</h3>
+        <p style="color: var(--text-muted); font-size: 15px; margin: 0;">Tudo o que você precisa saber antes do seu primeiro treino na Fit Up Academia</p>
+      </div>
+
+      <div class="faq-accordion-grid">
+        <div class="sched-faq-card">
+          <h4>O que preciso levar no dia da aula?</h4>
+          <p>Venha com roupas confortáveis para treino (camiseta, bermuda/calça legging), tênis apropriado e traga uma garrafa de água para se hidratar.</p>
+        </div>
+        <div class="sched-faq-card">
+          <h4>A aula experimental é realmente gratuita?</h4>
+          <p>Sim, 100% gratuita! Você não paga absolutamente nada para conhecer o espaço, treinar e testar nossas modalidades.</p>
+        </div>
+        <div class="sched-faq-card">
+          <h4>Eu nunca treinei antes, vou ter ajuda?</h4>
+          <p>Com certeza! Nossos professores estarão com você do início ao fim, ajustando os aparelhos e orientando a postura correta.</p>
+        </div>
+        <div class="sched-faq-card">
+          <h4>Posso levar um amigo para treinar comigo?</h4>
+          <p>Claro! Convide seu amigo para agendar uma aula experimental aqui pelo site também para garantirmos a vaga de vocês no mesmo horário.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ========================================================
+       RODAPE & CONTATO (IDENTICO AO SITE OFICIAL FIT UP)
+       ======================================================== -->
+  <section id="contato" class="footer">
+    <div class="w-layout-blockcontainer container w-container">
+      <div class="footer-block">
+        <div class="footer-inner">
+          <div class="footer-left-block">
+            <a href="./index.html" class="footer-logo-link w-inline-block">
+              <img loading="lazy" src="./images/brand/fitup-logo.svg" alt="Fit Up Academia" class="footer-logo-image" />
+            </a>
+            <div class="social-media-link-holder">
+              <a href="https://www.facebook.com/fitupacademia/?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="social-media-link-cover w-inline-block" aria-label="Facebook Fit Up Academia">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#fff;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/fitupacademia/" target="_blank" rel="noopener noreferrer" class="social-media-link-cover w-inline-block" aria-label="Instagram Fit Up Academia">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-grid">
+            <div class="footer-grid-content">
+              <h6 class="footer-heading">Navega&ccedil;&atilde;o</h6>
+              <div class="footer-link-holder">
+                <a href="./index.html#hero" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">In&iacute;cio</div><div class="nav-text text-2 color">In&iacute;cio</div></div>
+                </a>
+                <a href="./index.html#sobre" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Sobre</div><div class="nav-text text-2 color">Sobre</div></div>
+                </a>
+                <a href="./index.html#modalidades" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Modalidades</div><div class="nav-text text-2 color">Modalidades</div></div>
+                </a>
+                <a href="./index.html#localizacao" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Localiza&ccedil;&atilde;o</div><div class="nav-text text-2 color">Localiza&ccedil;&atilde;o</div></div>
+                </a>
+              </div>
+            </div>
+            <div class="footer-grid-content">
+              <h6 class="footer-heading">Academia</h6>
+              <div class="footer-link-holder">
+                <a href="./index.html#planos" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Conv&ecirc;nios &amp; Acesso</div><div class="nav-text text-2 color">Conv&ecirc;nios &amp; Acesso</div></div>
+                </a>
+                <a href="./index.html#avaliacoes" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Avalia&ccedil;&otilde;es</div><div class="nav-text text-2 color">Avalia&ccedil;&otilde;es</div></div>
+                </a>
+                <a href="./index.html#estrutura" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">Estrutura</div><div class="nav-text text-2 color">Estrutura</div></div>
+                </a>
+                <a href="./index.html#faq" class="footer-link w-inline-block">
+                  <div class="footer-text-wrap"><div class="nav-text">D&uacute;vidas</div><div class="nav-text text-2 color">D&uacute;vidas</div></div>
+                </a>
+              </div>
+            </div>
+            <div class="footer-grid-content">
+              <h6 class="footer-heading">Atendimento</h6>
+              <div class="footer-link-holder">
+                <a href="tel:+551143231004" class="footercontact-text">Fixo: (11) 4323-1004</a>
+                <a href="https://wa.me/5511940884628?text=Ol%C3%A1,%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20Fit%20Up%20Academia" target="_blank" rel="noopener noreferrer" class="footercontact-text">WhatsApp: (11) 94088-4628</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Paulino+Cursi,+256,+Cidade+S%C3%A3o+Mateus,+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer" class="footercontact-text content">Rua Paulino Cursi, 256 &bull; S&atilde;o Mateus, SP</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom-content">
+          <div class="footer-big-image-wrap">
+            <div class="fitup-footer-wordmark" aria-hidden="true">FIT UP</div>
+          </div>
+          <div class="copyright-text-wrap">
+            <div class="copyright-text">&copy; 2026 Fit Up Academia de Gin&aacute;stica LTDA. Todos os direitos reservados. Cidade S&atilde;o Mateus - S&atilde;o Paulo, SP.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Confirmação e Sucesso -->
+  <div class="success-modal-overlay" id="success-modal">
+    <div class="success-modal-card">
+      <div class="success-icon-wrap">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h2 class="success-title">Agendamento Confirmado!</h2>
+      <p class="success-sub">Sua aula experimental gratuita foi pré-agendada com sucesso. Preparamos o seu voucher de acesso abaixo:</p>
+
+      <div class="success-voucher-ticket">
+        <div class="success-voucher-header">
+          <span>COMPROVANTE DE RESERVA</span>
+          <span class="success-voucher-code" id="modal-code">#FITUP-7492</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+          <div><strong style="color: #fff;">Aluno(a):</strong> <span id="modal-name" style="color: #e2dbd5;">-</span></div>
+          <div><strong style="color: #fff;">Modalidade:</strong> <span id="modal-modality" style="color: var(--primary); font-weight: 700;">-</span></div>
+          <div><strong style="color: #fff;">Data & Horário:</strong> <span id="modal-datetime" style="color: #fff;">-</span></div>
+          <div><strong style="color: #fff;">Unidade:</strong> <span style="color: #c9bfb5;">Rua Paulino Cursi, 256 - Cidade São Mateus, SP</span></div>
+        </div>
+      </div>
+
+      <div class="success-modal-actions">
+        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-confirm-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Confirmar Vaga no WhatsApp</span>
+        </a>
+        <button type="button" class="close-modal-btn" onclick="closeModal()">Voltar para a Página Principal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Lógico do Agendamento Interativo -->
+  <script>
+    const STORAGE_KEY = "fitup_agendamentos";
+
+    const state = {
+      modality: "Musculação",
+      selectedDate: null,
+      selectedTime: "19:00",
+      userName: "",
+      userPhone: "",
+      experience: "Iniciante (Primeira vez)",
+      goal: ""
+    };
+
+    const weekdays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    // Horários Fit Up Academia (Seg-Sex 06h às 22h | Sáb 09h às 14h | Dom Fechado)
+    const timeSlots = [
+      { time: "06:00", period: "morning" },
+      { time: "07:00", period: "morning" },
+      { time: "08:00", period: "morning" },
+      { time: "09:00", period: "morning" },
+      { time: "10:00", period: "morning" },
+      { time: "11:00", period: "morning" },
+      { time: "12:00", period: "afternoon" },
+      { time: "13:00", period: "afternoon" },
+      { time: "14:00", period: "afternoon" },
+      { time: "15:00", period: "afternoon" },
+      { time: "16:00", period: "afternoon" },
+      { time: "17:00", period: "afternoon" },
+      { time: "18:00", period: "evening" },
+      { time: "19:00", period: "evening" },
+      { time: "20:00", period: "evening" },
+      { time: "21:00", period: "evening" }
+    ];
+
+    function formatLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const todayIso = formatLocalIso(new Date());
+      const picker = document.getElementById("date-custom-picker");
+      if (picker) picker.min = todayIso;
+
+      generateDateCards();
+      renderTimeSlots();
+
+      // Suporte para URL params (?modalidade=...)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const modParam = urlParams.get("modalidade");
+        if (modParam) {
+          const cleanMod = decodeURIComponent(modParam).trim().toLowerCase();
+          const target = Array.from(document.querySelectorAll(".modality-option")).find(el => {
+            const m = (el.dataset.modality || "").toLowerCase();
+            return m.includes(cleanMod) || cleanMod.includes(m);
+          });
+          if (target) {
+            selectModality(target);
+          }
+        }
+      } catch (e) {
+        console.warn("Param read error:", e);
+      }
+
+      updateSummary();
+    });
+
+    function generateDateCards() {
+      const container = document.getElementById("dates-slider");
+      container.innerHTML = "";
+
+      const today = new Date();
+      const startOffset = today.getHours() >= 20 ? 1 : 0;
+      let firstOpenSelected = false;
+
+      for (let i = startOffset; i < startOffset + 14; i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        const dow = d.getDay();
+        const isSunday = dow === 0;
+        const dayName = i === 0 ? "Hoje" : weekdays[dow];
+        const dayNumber = d.getDate();
+        const monthName = months[d.getMonth()];
+        const isoString = formatLocalIso(d);
+
+        const card = document.createElement("div");
+        const shouldSelect = !isSunday && !firstOpenSelected;
+        if (shouldSelect) firstOpenSelected = true;
+
+        card.className = "date-card-btn" + (shouldSelect ? " selected" : "") + (isSunday ? " disabled" : "");
+        card.dataset.dateIso = isoString;
+        card.dataset.dateDisplay = `${dayName}, ${dayNumber} de ${monthName}`;
+        card.dataset.dayOfWeek = dow;
+
+        if (shouldSelect) {
+          state.selectedDate = {
+            iso: isoString,
+            display: `${dayName}, ${dayNumber} de ${monthName}`,
+            dayOfWeek: dow
+          };
+          document.getElementById("date-custom-picker").value = isoString;
+        }
+
+        card.innerHTML = `
+          <div class="date-weekday">${dayName}</div>
+          <div class="date-day-number">${dayNumber}</div>
+          <div class="date-month">${isSunday ? "Fechado" : monthName}</div>
+        `;
+
+        if (!isSunday) {
+          card.onclick = function () {
+            document.querySelectorAll(".date-card-btn").forEach(c => c.classList.remove("selected"));
+            card.classList.add("selected");
+            state.selectedDate = {
+              iso: isoString,
+              display: `${dayName}, ${dayNumber} de ${monthName}`,
+              dayOfWeek: dow
+            };
+            document.getElementById("date-custom-picker").value = isoString;
+            renderTimeSlots();
+            updateSummary();
+          };
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    function handleCustomDateChange(val) {
+      if (!val) return;
+      const parts = val.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const dow = d.getDay();
+      const dayName = weekdays[dow];
+      const dayNumber = d.getDate();
+      const monthName = months[d.getMonth()];
+
+      state.selectedDate = {
+        iso: val,
+        display: `${dayName}, ${dayNumber} de ${monthName}`,
+        dayOfWeek: dow
+      };
+
+      document.querySelectorAll(".date-card-btn").forEach(card => {
+        if (card.dataset.dateIso === val && !card.classList.contains("disabled")) {
+          card.classList.add("selected");
+          card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        } else {
+          card.classList.remove("selected");
+        }
+      });
+
+      renderTimeSlots();
+      updateSummary();
+    }
+
+    // Regras oficiais de horário da Fit Up Academia:
+    // Seg-Sex: 06:00 às 22:00 (última aula 21:00) | Sáb: 09:00 às 14:00 (última aula 13:00) | Dom: Fechado
+    function renderTimeSlots(periodFilter = "all") {
+      const container = document.getElementById("times-container");
+      container.innerHTML = "";
+
+      const dayOfWeek = state.selectedDate ? state.selectedDate.dayOfWeek : 1;
+
+      if (dayOfWeek === 0) {
+        state.selectedTime = "";
+        container.innerHTML = `
+          <div class="schedule-closed-banner">
+            <strong>Aos domingos a Fit Up Academia está fechada.</strong><br />
+            Escolha uma data de <strong>Segunda a Sexta (06h às 22h)</strong> ou <strong>Sábado (09h às 14h)</strong> para agendar sua aula experimental.
+          </div>
+        `;
+        updateSummary();
+        return;
+      }
+
+      timeSlots.forEach(slot => {
+        if (periodFilter !== "all" && slot.period !== periodFilter) return;
+
+        const hour = parseInt(slot.time.split(":")[0], 10);
+        let isDisabled = false;
+
+        // Sábado (6): 09:00 às 14:00
+        if (dayOfWeek === 6 && (hour < 9 || hour >= 14)) isDisabled = true;
+
+        const btn = document.createElement("div");
+        btn.className = "time-pill-btn" + (slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
+        btn.innerHTML = `
+          <div class="time-val">${slot.time}</div>
+          <div class="time-tag">${isDisabled ? "Fechado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite")}</div>
+        `;
+
+        if (!isDisabled) {
+          btn.onclick = function () {
+            document.querySelectorAll(".time-pill-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            state.selectedTime = slot.time;
+            updateSummary();
+          };
+        }
+
+        container.appendChild(btn);
+      });
+
+      const activeBtn = container.querySelector(".time-pill-btn.selected");
+      if (!activeBtn) {
+        const firstAvailable = container.querySelector(".time-pill-btn:not(.disabled)");
+        if (firstAvailable) {
+          firstAvailable.classList.add("selected");
+          state.selectedTime = firstAvailable.querySelector(".time-val").innerText;
+          updateSummary();
+        }
+      }
+    }
+
+    function filterTimes(period, btn) {
+      document.querySelectorAll(".period-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTimeSlots(period);
+    }
+
+    function selectModality(element) {
+      document.querySelectorAll(".modality-option").forEach(el => el.classList.remove("selected"));
+      element.classList.add("selected");
+      state.modality = element.dataset.modality;
+      updateSummary();
+    }
+
+    function selectExperience(label) {
+      document.querySelectorAll(".exp-radio-label").forEach(l => l.classList.remove("checked"));
+      label.classList.add("checked");
+      const input = label.querySelector("input");
+      if (input) {
+        input.checked = true;
+        state.experience = input.value;
+      }
+    }
+
+    function formatPhone(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else {
+        input.value = v;
+      }
+      state.userPhone = input.value;
+    }
+
+    function updateSummary() {
+      document.getElementById("sum-modality").innerText = state.modality;
+      document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A definir";
+      document.getElementById("sum-time").innerText = state.selectedTime || "Fechado (Dom)";
+
+      state.userName = document.getElementById("user-name").value;
+      state.userPhone = document.getElementById("user-phone").value;
+      state.goal = document.getElementById("user-goal").value;
+
+      updateMobileWizardChip();
+    }
+
+    /* ================================================================
+       CONTROLE DO WIZARD POR ETAPAS (MOBILE <= 767px)
+       ================================================================ */
+    let mobileWizardStep = 1;
+    let mobileMaxUnlocked = 1;
+    const MOBILE_STEP_TITLES = {
+      1: "Modalidade",
+      2: "Escolha o Dia",
+      3: "Escolha o Horário",
+      4: "Seus Dados",
+      5: "Confirmar"
+    };
+
+    function clearMobileErrors() {
+      document.querySelectorAll(".mobile-wizard-error").forEach(el => {
+        el.classList.remove("is-visible");
+        el.innerText = "";
+      });
+    }
+
+    function showMobileError(stepNum, msg) {
+      clearMobileErrors();
+      const el = document.getElementById("mw-err-" + stepNum);
+      if (el) {
+        el.innerText = msg;
+        el.classList.add("is-visible");
+      } else {
+        alert(msg);
+      }
+    }
+
+    function updateMobileWizardChip() {
+      const chip = document.getElementById("mw-live-chip");
+      if (!chip) return;
+      const shortMod = (state.modality || "Musculação")
+        .replace("Treinamento Funcional & HIIT", "Funcional & HIIT")
+        .replace("Localizada, Abdominais & Alongamento", "Localizada & Core");
+      if (mobileWizardStep <= 1) {
+        chip.innerText = shortMod;
+      } else if (mobileWizardStep === 2) {
+        chip.innerText = state.selectedDate ? `${shortMod} • ${state.selectedDate.display.split(",")[0]}` : shortMod;
+      } else {
+        const dt = state.selectedDate ? state.selectedDate.display.split(",")[0] : "";
+        const tm = state.selectedTime || "";
+        chip.innerText = [shortMod, dt, tm].filter(Boolean).join(" • ");
+      }
+    }
+
+    function validateMobileStep(stepNum) {
+      clearMobileErrors();
+      if (stepNum === 2) {
+        if (!state.selectedDate || state.selectedDate.dayOfWeek === 0) {
+          showMobileError(2, "Aos domingos estamos fechados. Selecione um dia de segunda a sábado para continuar.");
+          return false;
+        }
+      }
+      if (stepNum === 3) {
+        if (!state.selectedTime) {
+          showMobileError(3, "Selecione um horário disponível para continuar.");
+          return false;
+        }
+      }
+      if (stepNum === 4) {
+        const nameEl = document.getElementById("user-name");
+        const phoneEl = document.getElementById("user-phone");
+        const name = (nameEl.value || "").trim();
+        const phone = (phoneEl.value || "").trim();
+        if (!name) {
+          showMobileError(4, "Preencha seu nome completo para avançar.");
+          nameEl.focus();
+          return false;
+        }
+        if (!phone || phone.length < 14) {
+          showMobileError(4, "Informe um número de WhatsApp válido com DDD.");
+          phoneEl.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function renderMobileWizard(direction = "forward") {
+      const panels = document.querySelectorAll("[data-mobile-step]");
+      panels.forEach(p => {
+        const num = Number(p.dataset.mobileStep);
+        const isCurrent = num === mobileWizardStep;
+        p.classList.toggle("mobile-step-active", isCurrent);
+        p.classList.toggle("slide-back", isCurrent && direction === "back");
+      });
+
+      const stepNumEl = document.getElementById("mw-step-num");
+      const stepNameEl = document.getElementById("mw-step-name");
+      const fillEl = document.getElementById("mw-progress-fill");
+      if (stepNumEl) stepNumEl.innerText = String(mobileWizardStep);
+      if (stepNameEl) stepNameEl.innerText = MOBILE_STEP_TITLES[mobileWizardStep] || "";
+      if (fillEl) fillEl.style.width = (mobileWizardStep * 20) + "%";
+
+      document.querySelectorAll(".mobile-step-tab").forEach(tab => {
+        const n = Number(tab.dataset.tabStep);
+        const numBadge = tab.querySelector(".mobile-step-tab-num");
+        const isCurrent = n === mobileWizardStep;
+        const isDone = n < mobileWizardStep;
+        tab.classList.toggle("is-active", isCurrent);
+        tab.classList.toggle("is-done", isDone);
+        tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        tab.disabled = n > mobileMaxUnlocked;
+        if (numBadge) numBadge.innerText = isDone ? "✓" : String(n);
+      });
+
+      updateMobileWizardChip();
+
+      // Centraliza suavemente no topo do wizard abaixo da navbar fixa
+      if (window.innerWidth <= 767) {
+        const stepper = document.getElementById("mobile-wizard-stepper");
+        if (stepper) {
+          const y = stepper.getBoundingClientRect().top + window.scrollY - 86;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+    }
+
+    function nextMobileStep() {
+      if (!validateMobileStep(mobileWizardStep)) return;
+      if (mobileWizardStep < 5) {
+        mobileWizardStep += 1;
+        if (mobileWizardStep > mobileMaxUnlocked) mobileMaxUnlocked = mobileWizardStep;
+        updateSummary();
+        renderMobileWizard("forward");
+      }
+    }
+
+    function prevMobileStep() {
+      clearMobileErrors();
+      if (mobileWizardStep > 1) {
+        mobileWizardStep -= 1;
+        renderMobileWizard("back");
+      }
+    }
+
+    function jumpToMobileStep(targetStep) {
+      if (targetStep === mobileWizardStep) return;
+      if (targetStep > mobileMaxUnlocked) return;
+      if (targetStep > mobileWizardStep && !validateMobileStep(mobileWizardStep)) return;
+      const dir = targetStep < mobileWizardStep ? "back" : "forward";
+      mobileWizardStep = targetStep;
+      updateSummary();
+      renderMobileWizard(dir);
+    }
+
+    async function handleBookingSubmit() {
+      const name = document.getElementById("user-name").value.trim();
+      const phone = document.getElementById("user-phone").value.trim();
+
+      if (!state.selectedDate || state.selectedDate.dayOfWeek === 0 || !state.selectedTime) {
+        alert("Aos domingos estamos fechados. Selecione uma data de segunda a sábado e um horário disponível.");
+        return;
+      }
+
+      if (!name) {
+        alert("Por favor, preencha o seu nome completo.");
+        document.getElementById("user-name").focus();
+        return;
+      }
+
+      if (!phone || phone.length < 14) {
+        alert("Por favor, preencha um número de WhatsApp válido com DDD.");
+        document.getElementById("user-phone").focus();
+        return;
+      }
+
+      const randomCode = "#FITUP-" + Math.floor(1000 + Math.random() * 9000);
+
+      const newBooking = {
+        id: "fitup_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        code: randomCode,
+        name: name,
+        phone: phone,
+        modality: state.modality,
+        dateIso: state.selectedDate ? state.selectedDate.iso : formatLocalIso(new Date()),
+        dateDisplay: state.selectedDate ? state.selectedDate.display : "Data a definir",
+        time: state.selectedTime,
+        experience: state.experience,
+        goal: state.goal || "Condicionamento físico e saúde",
+        status: "Pendente",
+        createdAt: new Date().toISOString(),
+        notes: ""
+      };
+
+      // 1. Salva no localStorage (compartilhado na mesma origem / fallback estático)
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        existing.unshift(newBooking);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      } catch (err) {
+        console.warn("Erro ao salvar agendamento no localStorage:", err);
+      }
+
+      // 2. Sincroniza também com o servidor local (/api/agendamentos) se disponível
+      try {
+        await fetch("/api/agendamentos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newBooking)
+        });
+      } catch (err) {
+        // Fallback silencioso caso rodando como site estático puro
+      }
+
+      // Preenche os dados no modal
+      document.getElementById("modal-code").innerText = randomCode;
+      document.getElementById("modal-name").innerText = name;
+      document.getElementById("modal-modality").innerText = state.modality;
+      document.getElementById("modal-datetime").innerText = `${state.selectedDate.display} às ${state.selectedTime}`;
+
+      const messageText = `Olá equipe Fit Up Academia! 👋
+Acabei de fazer meu agendamento de Aula Experimental Gratuita pelo site:
+
+🏋️ Modalidade: ${state.modality}
+📅 Data: ${state.selectedDate.display}
+⏰ Horário: ${state.selectedTime}
+👤 Aluno(a): ${name}
+📱 WhatsApp: ${phone}
+🎯 Nível: ${state.experience}
+${state.goal ? '📝 Objetivo: ' + state.goal : ''}
+🎟️ Código: ${randomCode}
+
+Podem confirmar minha vaga e me passar as orientações para o treino?`;
+
+      const whatsappUrl = `https://wa.me/5511940884628?text=${encodeURIComponent(messageText)}`;
+      document.getElementById("modal-whatsapp-btn").href = whatsappUrl;
+
+      document.getElementById("success-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      window.location.href = "./index.html";
+    }
+  </script>
+</body>
+
+</html>

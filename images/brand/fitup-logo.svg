@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="112" viewBox="0 0 360 112" fill="none" role="img" aria-label="Fit Up Academia">
+  <defs>
+    <linearGradient id="fitupOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB13B" />
+      <stop offset="52%" stop-color="#FF7F1F" />
+      <stop offset="100%" stop-color="#F25C0D" />
+    </linearGradient>
+    <linearGradient id="fitupArrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB845" />
+      <stop offset="55%" stop-color="#FF831F" />
+      <stop offset="100%" stop-color="#EE560A" />
+    </linearGradient>
+    <filter id="fitupLogoShadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1E0700" flood-opacity="0.52" />
+    </filter>
+  </defs>
+
+  <g filter="url(#fitupLogoShadow)">
+    <!-- FIT (branco, estilo geométrico esportivo fiel ao original) -->
+    <!-- F -->
+    <path d="M12 20 H66 L61 33 H29 V66 H12 V20 Z" fill="#FFFFFF" />
+    <path d="M34 40 H58 L54 51 H34 V40 Z" fill="#FFFFFF" />
+    <!-- I -->
+    <rect x="74" y="20" width="17" height="46" rx="1.5" fill="#FFFFFF" />
+    <!-- T -->
+    <path d="M98 20 H152 L147 33 H131 V66 H114 V33 H102 L98 20 Z" fill="#FFFFFF" />
+
+    <!-- UP (laranja vibrante com contorno escuro sutilíssimo para destaque no fundo laranja) -->
+    <!-- U -->
+    <path d="M168 20 H185 V48 C185 52 187.5 54 192 54 H204 C208.5 54 211 52 211 48 V20 H228 V50 C228 60.5 220 66 207 66 H189 C176 66 168 60.5 168 50 V20 Z"
+          fill="url(#fitupOrangeGrad)" stroke="#2A0D03" stroke-width="1.4" stroke-linejoin="round" />
+    <!-- P -->
+    <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M238 20 H279 C291 20 298 25.5 298 35.5 C298 45.5 291 51.5 279 51.5 H255 V66 H238 V20 Z M255 31.5 V40.5 H275 C279 40.5 281.5 39 281.5 36 C281.5 33 279 31.5 275 31.5 H255 Z"
+          fill="url(#fitupOrangeGrad)" stroke="#2A0D03" stroke-width="1.4" stroke-linejoin="round" />
+
+    <!-- ACADEMIA (branco, geométrico largo sob FIT U) -->
+    <text x="12" y="90"
+          font-family="'Inter Tight', 'Arial Black', sans-serif"
+          font-size="22.5"
+          font-weight="900"
+          letter-spacing="5.8"
+          fill="#FFFFFF">ACADEMIA</text>
+
+    <!-- Seta curva ascendente característica da Fit Up -->
+    <path d="M237 97 C266 98 296 86 318 60 L328 68 L334 38 L305 49 L314 55 C294 76 266 89 237 97 Z"
+          fill="url(#fitupArrowGrad)" stroke="#2A0D03" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+</svg>

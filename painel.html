@@ -1,0 +1,5066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel de Controle | Fit Up Academia - Gestão de Alunos Agendados</title>
+  <meta name="description" content="Painel administrativo da equipe Fit Up Academia. Visualize, confirme e gerencie os alunos agendados para aulas experimentais." />
+  <link rel="shortcut icon" href="./assets/media/favicon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="./assets/media/favicon.jpg" />
+
+  <!-- Fontes Locais com Preload -->
+  <link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/anton.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: 'Inter Tight';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('./fonts/inter-tight.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --bg-dark: #0a0604;
+      --bg-surface: #140805;
+      --bg-card: #190c08;
+      --bg-card-hover: #22110b;
+      --border: rgba(255, 90, 0, 0.18);
+      --border-focus: rgba(255, 90, 0, 0.55);
+      --primary: #f96a24;
+      --primary-hover: #ff5a00;
+      --primary-glow: rgba(249, 106, 36, 0.35);
+      --text-main: #f5f0eb;
+      --text-muted: #a69a91;
+      --text-dim: #756860;
+      
+      --status-pending-bg: rgba(234, 179, 8, 0.14);
+      --status-pending-border: rgba(234, 179, 8, 0.38);
+      --status-pending-text: #facc15;
+      
+      --status-confirmed-bg: rgba(34, 197, 94, 0.14);
+      --status-confirmed-border: rgba(34, 197, 94, 0.38);
+      --status-confirmed-text: #4ade80;
+
+      --status-done-bg: rgba(56, 189, 248, 0.14);
+      --status-done-border: rgba(56, 189, 248, 0.38);
+      --status-done-text: #38bdf8;
+
+      --status-cancelled-bg: rgba(239, 68, 68, 0.14);
+      --status-cancelled-border: rgba(239, 68, 68, 0.38);
+      --status-cancelled-text: #f87171;
+
+      --status-noshow-bg: rgba(249, 115, 22, 0.16);
+      --status-noshow-border: rgba(249, 115, 22, 0.42);
+      --status-noshow-text: #fb923c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(249, 106, 36, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(249, 106, 36, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0705;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a1610;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    /* Container Principal */
+    .app-container {
+      width: 100%;
+      max-width: 1400px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    /* HEADER DO PAINEL */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .header-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-badge-team {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249, 106, 36, 0.12);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .header-badge-team .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .live-clock-time {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .live-clock-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7e36 0%, #f15a24 60%, #d63f09 100%);
+      color: #ffffff;
+      border-color: rgba(255, 90, 0, 0.5);
+      box-shadow: 0 6px 20px rgba(241, 90, 36, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(241, 90, 36, 0.5);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-primary {
+      background: rgba(249, 106, 36, 0.08);
+      color: var(--primary);
+      border-color: rgba(249, 106, 36, 0.35);
+    }
+    .btn-outline-primary:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* CARDS DE KPIS */
+    .kpis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(160deg, #180c08 0%, #110704 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 106, 36, 0.4);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--kpi-accent, var(--primary));
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kpi-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .kpi-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--kpi-accent, var(--primary));
+    }
+
+    /* Card de Período com Dropdown no Ícone do Calendário */
+    .kpi-card-period {
+      overflow: visible;
+      z-index: 15;
+    }
+    .kpi-card-period::before {
+      display: none;
+    }
+    .kpi-card-period.dropdown-open {
+      z-index: 120;
+      border-color: rgba(249, 106, 36, 0.55);
+    }
+    .kpi-accent-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .kpi-accent-clip::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--kpi-accent, var(--primary));
+    }
+
+    .kpi-period-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .kpi-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 90, 0, 0.09);
+      border: 1px solid rgba(255, 90, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--kpi-accent, var(--primary));
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0;
+    }
+    .kpi-icon-btn:hover,
+    .kpi-card-period.dropdown-open .kpi-icon-btn {
+      background: rgba(255, 90, 0, 0.2);
+      border-color: rgba(255, 90, 0, 0.7);
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.28);
+      transform: scale(1.04);
+    }
+    .kpi-icon-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      opacity: 0.75;
+    }
+
+    .kpi-period-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 215px;
+      background: linear-gradient(165deg, #21100a 0%, #140805 100%);
+      border: 1px solid rgba(249, 106, 36, 0.38);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8), 0 0 24px rgba(249, 106, 36, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.97);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 150;
+    }
+    .kpi-card-period.dropdown-open .kpi-period-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .kpi-period-menu-header {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      padding: 6px 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 6px;
+    }
+
+    .kpi-period-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .kpi-period-option:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+    .kpi-period-option.is-active {
+      background: rgba(249, 106, 36, 0.16);
+      border-color: rgba(249, 106, 36, 0.38);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .kpi-period-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-period-opt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.16s ease;
+    }
+    .kpi-period-option.is-active .kpi-period-opt-dot {
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .kpi-period-opt-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-dim);
+      min-width: 24px;
+      text-align: center;
+    }
+    .kpi-period-option.is-active .kpi-period-opt-count {
+      background: rgba(249, 106, 36, 0.25);
+      color: var(--primary-light);
+    }
+
+    .kpi-period-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 6px 4px;
+    }
+
+    .kpi-period-menu.has-calendar-open {
+      min-width: 278px;
+    }
+
+    .kpi-inline-calendar-wrap {
+      display: none;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(249, 106, 36, 0.2);
+      animation: miniCalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kpi-inline-calendar-wrap.is-open {
+      display: block;
+    }
+
+    @keyframes miniCalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MINI CALENDÁRIO EXCLUSIVO ALVO02FIT (TOOLBAR + CARD KPI) */
+    .period-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .toolbar-cal-btn {
+      height: 35px;
+      min-width: 35px;
+      padding: 0 9px;
+      border-radius: 10px;
+      background: rgba(255, 90, 0, 0.08);
+      border: 1px solid rgba(255, 90, 0, 0.28);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .toolbar-cal-btn:hover,
+    .period-filter-wrap.cal-open .toolbar-cal-btn {
+      background: rgba(255, 90, 0, 0.2);
+      border-color: rgba(255, 90, 0, 0.7);
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.24);
+      color: #ffffff;
+    }
+    .toolbar-cal-btn.has-date {
+      background: linear-gradient(135deg, rgba(255, 126, 54, 0.24) 0%, rgba(241, 90, 36, 0.16) 100%);
+      border-color: rgba(249, 106, 36, 0.65);
+      color: #ffffff;
+      padding: 0 8px 0 10px;
+    }
+    .toolbar-cal-date-label {
+      display: none;
+    }
+    .toolbar-cal-btn.has-date .toolbar-cal-date-label {
+      display: inline;
+    }
+    .toolbar-cal-clear {
+      display: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      transition: background 0.15s ease;
+    }
+    .toolbar-cal-btn.has-date .toolbar-cal-clear {
+      display: inline-flex;
+    }
+    .toolbar-cal-clear:hover {
+      background: rgba(239, 68, 68, 0.7);
+    }
+
+    .toolbar-cal-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 276px;
+      background: linear-gradient(165deg, #21100a 0%, #140805 100%);
+      border: 1px solid rgba(249, 106, 36, 0.42);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.85), 0 0 28px rgba(249, 106, 36, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 180;
+    }
+    .period-filter-wrap.cal-open .toolbar-cal-popover {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .mini-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mini-cal-month-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: capitalize;
+      letter-spacing: 0.3px;
+    }
+    .mini-cal-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-cal-nav-btn:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ffffff;
+    }
+
+    .mini-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .mini-cal-weekday {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 3px 0;
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .mini-cal-day {
+      position: relative;
+      height: 32px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+    .mini-cal-day:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .mini-cal-day.is-outside {
+      color: rgba(166, 154, 145, 0.32);
+    }
+    .mini-cal-day.is-today {
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ff9457;
+      font-weight: 700;
+    }
+    .mini-cal-day.is-selected {
+      background: linear-gradient(135deg, #ff7e36 0%, #f15a24 100%);
+      border-color: #ff9b63;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(249, 106, 36, 0.45);
+    }
+    .mini-cal-day.has-bookings::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
+    }
+    .mini-cal-day.is-selected.has-bookings::after {
+      background: #ffffff;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .mini-cal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mini-cal-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+    .mini-cal-legend-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
+    }
+    .mini-cal-quick-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-cal-quick-btn:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ffffff;
+    }
+
+    /* POPUP PERSONALIZADO ALVO02FIT (CONFIRMAÇÃO & AVISOS) */
+    .alvo-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 2, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .alvo-dialog-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .alvo-dialog-card {
+      width: 100%;
+      max-width: 404px;
+      background: linear-gradient(165deg, #1d0e09 0%, #110604 100%);
+      border: 1px solid rgba(249, 106, 36, 0.34);
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 42px rgba(249, 106, 36, 0.14);
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .alvo-dialog-backdrop.is-open .alvo-dialog-card {
+      transform: scale(1) translateY(0);
+    }
+    .alvo-dialog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--dialog-accent, linear-gradient(90deg, #ff7e36, #f15a24));
+    }
+
+    .alvo-dialog-card.variant-danger {
+      --dialog-accent: linear-gradient(90deg, #f87171, #ef4444);
+      border-color: rgba(239, 68, 68, 0.42);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 38px rgba(239, 68, 68, 0.16);
+    }
+    .alvo-dialog-card.variant-success {
+      --dialog-accent: linear-gradient(90deg, #4ade80, #16a34a);
+      border-color: rgba(34, 197, 94, 0.42);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 38px rgba(34, 197, 94, 0.16);
+    }
+    .alvo-dialog-card.variant-warning {
+      --dialog-accent: linear-gradient(90deg, #fbbf24, #f96a24);
+      border-color: rgba(249, 106, 36, 0.45);
+    }
+
+    .alvo-dialog-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .alvo-dialog-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-brand-dot {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-brand-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .alvo-dialog-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(249, 106, 36, 0.13);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      color: var(--primary);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-icon {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #f87171;
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-icon {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #4ade80;
+    }
+
+    .alvo-dialog-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .alvo-dialog-message {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .alvo-dialog-message strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .alvo-dialog-detail {
+      display: none;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .alvo-dialog-detail.has-content {
+      display: block;
+    }
+
+    .alvo-dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .alvo-dialog-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .alvo-dialog-btn-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+    .alvo-dialog-btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #ff7e36 0%, #f15a24 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(249, 106, 36, 0.36);
+    }
+    .alvo-dialog-btn-confirm:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 24px rgba(249, 106, 36, 0.52);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.34);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-btn-confirm:hover {
+      box-shadow: 0 9px 24px rgba(239, 68, 68, 0.52);
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.34);
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-btn-confirm:hover {
+      box-shadow: 0 9px 24px rgba(34, 197, 94, 0.52);
+    }
+
+    /* DROPDOWN PERSONALIZADO DE STATUS NA TABELA */
+    .status-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 150px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .status-dropdown-btn:hover,
+    .status-dropdown-btn.is-open {
+      background: #1a0e09;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(249, 106, 36, 0.22);
+    }
+    .status-dropdown-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .status-dropdown-chevron {
+      color: var(--primary);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .status-dropdown-btn.is-open .status-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .status-dot-sm {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-pendente { background: #facc15; box-shadow: 0 0 7px rgba(250, 204, 21, 0.7); }
+    .dot-confirmado { background: #4ade80; box-shadow: 0 0 7px rgba(74, 222, 128, 0.7); }
+    .dot-concluido { background: #38bdf8; box-shadow: 0 0 7px rgba(56, 189, 248, 0.7); }
+    .dot-faltou { background: #fb923c; box-shadow: 0 0 7px rgba(251, 146, 60, 0.7); }
+    .dot-cancelado { background: #f87171; box-shadow: 0 0 7px rgba(248, 113, 113, 0.7); }
+
+    .status-floating-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 184px;
+      background: linear-gradient(165deg, #21100a 0%, #140805 100%);
+      border: 1px solid rgba(249, 106, 36, 0.44);
+      border-radius: 13px;
+      padding: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 24px rgba(249, 106, 36, 0.16);
+      z-index: 99990;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px) scale(0.97);
+      transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.16s ease;
+    }
+    .status-floating-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .status-floating-header {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      padding: 4px 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 4px;
+    }
+    .status-menu-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .status-menu-opt:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+    .status-menu-opt.is-selected {
+      background: rgba(249, 106, 36, 0.16);
+      border-color: rgba(249, 106, 36, 0.36);
+      color: #ffffff;
+    }
+    .status-menu-opt-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-menu-check {
+      color: var(--primary);
+      opacity: 0;
+    }
+    .status-menu-opt.is-selected .status-menu-check {
+      opacity: 1;
+    }
+
+    .kpi-number {
+      font-family: 'Anton', sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* BARRA DE FERRAMENTAS & FILTROS */
+    .toolbar-card {
+      background: linear-gradient(165deg, #160a06 0%, #100604 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 25;
+    }
+
+    .toolbar-row-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13.5px;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(249, 106, 36, 0.25);
+    }
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .toolbar-row-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .filters-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .filter-select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 32px 8px 12px;
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12.5px;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23f96a24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: all 0.2s ease;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #1a0e09;
+    }
+    .filter-select option {
+      background-color: #140805;
+      color: #ffffff;
+    }
+
+    .results-count {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .results-count strong {
+      color: var(--primary);
+    }
+
+    /* TABELA DE AGENDAMENTOS */
+    .table-container {
+      background: linear-gradient(165deg, #150906 0%, #0f0503 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .students-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .students-table th {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 16px 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .students-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+
+    .students-table tbody tr {
+      transition: background-color 0.18s ease;
+    }
+    .students-table tbody tr:hover {
+      background-color: rgba(249, 106, 36, 0.04);
+    }
+
+    /* Célula: Horário & Data */
+    .cell-datetime {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .time-badge {
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-period-tag {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+    .date-display {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Célula: Aluno */
+    .cell-student {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .student-name {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 14.5px;
+    }
+    .student-code {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    /* Célula: Modalidade */
+    .modality-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .modality-musculacao {
+      background: rgba(249, 106, 36, 0.15);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      color: #ff7e36;
+    }
+    .modality-funcional {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+    .modality-muaythai {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #f87171;
+    }
+    .modality-zumba {
+      background: rgba(236, 72, 153, 0.15);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #f472b6;
+    }
+    .modality-jump {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+    }
+    .modality-localizada {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #c084fc;
+    }
+
+    /* Célula: WhatsApp */
+    .whatsapp-cell-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      border-radius: 100px;
+      color: #25d366;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .whatsapp-cell-btn:hover {
+      background: #25d366;
+      color: #0d0705;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    }
+
+    /* Célula: Status Dropdown */
+    .status-select-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .status-pill.status-pendente {
+      background: var(--status-pending-bg);
+      border-color: var(--status-pending-border);
+      color: var(--status-pending-text);
+    }
+    .status-pill.status-confirmado {
+      background: var(--status-confirmed-bg);
+      border-color: var(--status-confirmed-border);
+      color: var(--status-confirmed-text);
+    }
+    .status-pill.status-concluido {
+      background: var(--status-done-bg);
+      border-color: var(--status-done-border);
+      color: var(--status-done-text);
+    }
+    .status-pill.status-cancelado {
+      background: var(--status-cancelled-bg);
+      border-color: var(--status-cancelled-border);
+      color: var(--status-cancelled-text);
+    }
+    .status-pill.status-faltou {
+      background: var(--status-noshow-bg);
+      border-color: var(--status-noshow-border);
+      color: var(--status-noshow-text);
+    }
+
+    .status-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Ações na Tabela */
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .action-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .action-icon-btn.btn-checkin:hover {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+    .action-icon-btn.btn-delete:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #f87171;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      padding: 60px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(249, 106, 36, 0.1);
+      border: 1px solid rgba(249, 106, 36, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .empty-state-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .empty-state-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 400px;
+    }
+
+    /* MODAIS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 3, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: linear-gradient(165deg, #1b0d09 0%, #100604 100%);
+      border: 1.5px solid rgba(255, 90, 0, 0.35);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 560px;
+      padding: 30px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(249, 106, 36, 0.15);
+      position: relative;
+      transform: scale(0.92) translateY(14px);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: rotate(90deg);
+    }
+
+    .modal-header {
+      margin-bottom: 24px;
+    }
+    .modal-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13.5px;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 14px rgba(249, 106, 36, 0.2);
+    }
+    .form-select option {
+      background: #140805;
+      color: #ffffff;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* TOAST DE FEEDBACK */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #190c08;
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 20px;
+      color: #ffffff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(249, 106, 36, 0.25);
+      transform: translateX(120%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto;
+    }
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    /* FOOTER DO PAINEL */
+    .panel-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .panel-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .panel-footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .panel-footer-link:hover {
+      color: var(--primary);
+    }
+
+    /* RESPONSIVIDADE */
+    @media screen and (max-width: 960px) {
+      .panel-header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 12px;
+      }
+      .header-center {
+        display: flex;
+        align-items: flex-end;
+        text-align: right;
+        margin-left: auto;
+      }
+      .header-actions {
+        flex-basis: 100%;
+        width: 100%;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .app-container {
+        padding: 16px 12px 36px;
+      }
+      .panel-header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 10px;
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+      }
+      .header-left {
+        gap: 10px;
+        min-width: 0;
+      }
+      .header-logo-img {
+        height: 32px;
+      }
+      .header-badge-team {
+        padding: 3px 9px;
+        font-size: 9.5px;
+        letter-spacing: 0.5px;
+      }
+      .header-center {
+        align-items: flex-end;
+        text-align: right;
+        gap: 2px;
+      }
+      .live-clock-time {
+        font-size: 21px;
+        letter-spacing: 0.8px;
+      }
+      .live-clock-date {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .header-actions .btn {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+      .search-box {
+        min-width: 0;
+        width: 100%;
+      }
+      .kpis-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi-card {
+        min-width: 0;
+        padding: 15px 14px;
+      }
+      .kpi-title {
+        font-size: 11px;
+      }
+      .kpi-number {
+        font-size: 32px;
+      }
+      .table-container {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .kpi-period-menu {
+        right: 0;
+        max-width: calc(100vw - 28px);
+      }
+      .toolbar-cal-popover {
+        left: 0;
+        max-width: calc(100vw - 36px);
+      }
+    }
+
+    @media screen and (max-width: 520px) {
+      .header-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .header-logo-img {
+        height: 28px;
+      }
+      .live-clock-time {
+        font-size: 20px;
+      }
+      .live-clock-date {
+        font-size: 10.5px;
+      }
+    }
+
+    /* TELA DE LOGIN / ACESSO RESTRITO */
+    body:not(.is-authenticated) .app-container,
+    body:not(.is-authenticated) .modal-backdrop {
+      display: none !important;
+    }
+    body.is-authenticated .auth-screen {
+      display: none !important;
+    }
+
+    .auth-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(165deg, #1b0d09 0%, #100604 100%);
+      border: 1px solid rgba(249, 106, 36, 0.32);
+      border-radius: 24px;
+      padding: 36px 30px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(249, 106, 36, 0.12);
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #ff7e36 0%, #f96a24 50%, #ff5a00 100%);
+    }
+
+    .auth-card.shake {
+      animation: authShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes authShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .auth-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249, 106, 36, 0.12);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .auth-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .auth-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 310px;
+    }
+
+    .auth-field {
+      margin-bottom: 16px;
+    }
+
+    .auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(249, 106, 36, 0.18);
+    }
+
+    .auth-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .auth-toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .auth-toggle-pw:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .auth-error {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .auth-error.visible {
+      display: flex;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .auth-back-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .auth-back-link:hover {
+      color: var(--primary);
+    }
+
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.08);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+    .btn-logout:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+      transform: translateY(-1px);
+    }
+
+    /* ABAS DE NAVEGAÇÃO DO PAINEL */
+    .panel-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .panel-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 5px;
+    }
+
+    .panel-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .panel-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .panel-tab-btn.is-active {
+      background: linear-gradient(135deg, rgba(255, 126, 54, 0.22) 0%, rgba(241, 90, 36, 0.14) 100%);
+      border-color: rgba(249, 106, 36, 0.45);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(249, 106, 36, 0.18);
+    }
+    .panel-tab-btn.is-active svg {
+      color: var(--primary);
+    }
+
+    .tab-count-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    .panel-tab-btn.is-active .tab-count-badge {
+      background: rgba(249, 106, 36, 0.28);
+      color: #ffb085;
+    }
+
+    .logged-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .logged-user-pill strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .logged-user-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    /* SEÇÃO DE GESTÃO DE USUÁRIOS (ABA ADM) */
+    .users-layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .users-card {
+      background: linear-gradient(165deg, #170b07 0%, #100604 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .users-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #ff7e36 0%, #f96a24 100%);
+    }
+
+    .users-card-header {
+      margin-bottom: 20px;
+    }
+    .users-card-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .users-card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .user-login-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .role-badge.role-admin {
+      background: rgba(249, 106, 36, 0.16);
+      border: 1px solid rgba(249, 106, 36, 0.4);
+      color: #ff9457;
+    }
+    .role-badge.role-staff {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+    .role-you-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .password-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 5px 8px 5px 12px;
+    }
+    .password-value {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      color: #f5f0eb;
+      letter-spacing: 0.6px;
+      min-width: 78px;
+    }
+    .password-value.is-masked {
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+    .pw-eye-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pw-eye-btn:hover {
+      background: rgba(249, 106, 36, 0.18);
+      border-color: rgba(249, 106, 36, 0.45);
+      color: #ffffff;
+    }
+    .pw-eye-btn.is-visible {
+      background: rgba(249, 106, 36, 0.22);
+      border-color: var(--primary);
+      color: #ffb085;
+    }
+
+    @media screen and (max-width: 980px) {
+      .users-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .panel-tabs {
+        width: 100%;
+      }
+      .panel-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+      .users-card {
+        padding: 18px 14px;
+      }
+    }
+
+    /* ESTILO PARA IMPRESSÃO */
+    @media print {
+      body:not(.is-authenticated) .app-container,
+      body:not(.is-authenticated) .print-header,
+      .auth-screen,
+      .panel-tabs-bar,
+      #tab-usuarios {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .panel-header, .toolbar-card, .btn, .actions-group, .panel-footer, .header-actions {
+        display: none !important;
+      }
+      .app-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .table-container {
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      .students-table th {
+        background: #f0f0f0 !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+      }
+      .students-table td {
+        color: #000000 !important;
+        border-bottom: 1px solid #cccccc !important;
+      }
+      .print-header {
+        display: block !important;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+    }
+    .print-header {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    if (sessionStorage.getItem("fitup_painel_auth") === "true") {
+      document.body.classList.add("is-authenticated");
+    }
+  </script>
+
+  <!-- ========================================================
+       TELA DE LOGIN (ACESSO RESTRITO DA EQUIPE)
+       ======================================================== -->
+  <main class="auth-screen" id="auth-screen" aria-label="Login do Painel da Equipe">
+    <div class="auth-card" id="auth-card">
+      <div class="auth-brand">
+        <img src="./images/brand/fitup-logo.svg" alt="Fit Up Academia" class="auth-logo" />
+        <div class="auth-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Acesso Restrito • Equipe
+        </div>
+        <h1 class="auth-title">Painel de Controle</h1>
+        <p class="auth-subtitle">Faça login com suas credenciais de funcionário para acessar os agendamentos.</p>
+      </div>
+
+      <form id="auth-form" onsubmit="handlePanelLogin(event)" novalidate>
+        <div class="auth-field">
+          <label class="form-label" for="auth-user">Login</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input type="text" id="auth-user" class="auth-input" placeholder="Digite seu login" autocomplete="username" required />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label class="form-label" for="auth-pass">Senha</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="auth-pass" class="auth-input" placeholder="Digite sua senha" autocomplete="current-password" required />
+            <button type="button" class="auth-toggle-pw" id="auth-toggle-pw" onclick="togglePasswordVisibility()" aria-label="Mostrar ou ocultar senha" title="Mostrar/ocultar senha">
+              <svg id="auth-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-error" id="auth-error" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Login ou senha incorretos. Tente novamente.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          Entrar no Painel
+        </button>
+      </form>
+
+      <a href="./index.html" class="auth-back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Voltar para o site da Academia
+      </a>
+    </div>
+  </main>
+
+  <div class="app-container">
+
+    <!-- Cabeçalho Exclusivo para Impressão -->
+    <div class="print-header">
+      <h1 style="font-size: 24px; margin-bottom: 4px;">Fit Up Academia - Lista de Presença de Aulas Experimentais</h1>
+      <p style="font-size: 13px; color: #555;">Documento gerado para controle na recepção • <span id="print-date"></span></p>
+    </div>
+
+    <!-- 01. CABEÇALHO DO PAINEL -->
+    <header class="panel-header">
+      <div class="header-left">
+        <a href="./index.html" class="header-logo-link" title="Voltar ao site da Fit Up Academia">
+          <img src="./images/brand/fitup-logo.svg" alt="Fit Up Academia Logo" class="header-logo-img" />
+        </a>
+        <div class="header-badge-team">
+          <span class="pulse-dot"></span>
+          Painel da Equipe
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="live-clock-time" id="clock-time">--:--:--</div>
+        <div class="live-clock-date" id="clock-date">Carregando data...</div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="openNewBookingModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Novo Agendamento
+        </button>
+
+        <button class="btn btn-secondary" onclick="exportToCSV()" title="Exportar lista de alunos para o Excel / CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exportar CSV
+        </button>
+
+        <button class="btn btn-secondary" onclick="printDailySheet()" title="Imprimir lista formatada do dia">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir
+        </button>
+
+        <a href="./agendamento.html" class="btn btn-secondary" target="_blank" title="Abrir página pública de agendamento">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Agendamento
+        </a>
+
+        <a href="./index.html" class="btn btn-outline-primary" target="_blank" title="Abrir o site público">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          Ver Site
+        </a>
+
+        <button type="button" class="btn btn-logout" onclick="logoutPanel()" title="Sair e bloquear o painel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA DE ABAS DO PAINEL -->
+    <nav class="panel-tabs-bar" aria-label="Navegação do Painel">
+      <div class="panel-tabs" role="tablist">
+        <button type="button" class="panel-tab-btn is-active" id="tab-btn-agendamentos" role="tab" aria-selected="true" onclick="switchPanelTab('agendamentos')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Agendamentos
+          <span class="tab-count-badge" id="tab-count-bookings">0</span>
+        </button>
+
+        <button type="button" class="panel-tab-btn" id="tab-btn-usuarios" role="tab" aria-selected="false" onclick="switchPanelTab('usuarios')" style="display: none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Usuários &amp; Senhas
+          <span class="tab-count-badge" id="tab-count-users">1</span>
+        </button>
+      </div>
+
+      <div class="logged-user-pill" id="logged-user-pill">
+        <span class="logged-user-dot"></span>
+        <span>Logado como <strong id="logged-user-label">adm</strong></span>
+      </div>
+    </nav>
+
+    <!-- ABA 01: AGENDAMENTOS -->
+    <div id="tab-agendamentos" class="tab-panel is-active">
+
+    <!-- 02. CARDS DE KPIS / RESUMO GERAL -->
+    <section class="kpis-grid">
+      <!-- Total -->
+      <div class="kpi-card" style="--kpi-accent: #f96a24;">
+        <div class="kpi-top">
+          <span class="kpi-title">Total Agendados</span>
+          <div class="kpi-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-number" id="kpi-total">0</div>
+        <div class="kpi-sub">Alunos registrados no sistema</div>
+      </div>
+
+      <!-- Aulas por Período (Dia / Semana / Mês) -->
+      <div class="kpi-card kpi-card-period" id="kpi-period-card" style="--kpi-accent: #ff5a00;">
+        <div class="kpi-accent-clip"></div>
+        <div class="kpi-top">
+          <span class="kpi-title" id="kpi-period-title">Aulas de Hoje</span>
+          <div class="kpi-period-dropdown">
+            <button type="button" class="kpi-icon-btn" id="kpi-period-btn" onclick="togglePeriodDropdown(event)" title="Escolher período: Dia, Semana ou Mês" aria-haspopup="true" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <div class="kpi-period-menu" id="kpi-period-menu" role="menu" onclick="event.stopPropagation()">
+              <div class="kpi-period-menu-header">Visualizar Aulas</div>
+              <button type="button" class="kpi-period-option is-active" data-period="day" onclick="selectKpiPeriod('day')" role="menuitem">
+                <span class="kpi-period-opt-left">
+                  <span class="kpi-period-opt-dot"></span>
+                  <span>Aulas do Dia</span>
+                </span>
+                <span class="kpi-period-opt-count" id="opt-count-day">0</span>
+              </button>
+              <button type="button" class="kpi-period-option" data-period="week" onclick="selectKpiPeriod('week')" role="menuitem">
+                <span class="kpi-period-opt-left">
+                  <span class="kpi-period-opt-dot"></span>
+                  <span>Aulas da Semana</span>
+                </span>
+                <span class="kpi-period-opt-count" id="opt-count-week">0</span>
+              </button>
+              <button type="button" class="kpi-period-option" data-period="month" onclick="selectKpiPeriod('month')" role="menuitem">
+                <span class="kpi-period-opt-left">
+                  <span class="kpi-period-opt-dot"></span>
+                  <span>Aulas do Mês</span>
+                </span>
+                <span class="kpi-period-opt-count" id="opt-count-month">0</span>
+              </button>
+              <div class="kpi-period-divider"></div>
+              <button type="button" class="kpi-period-option" data-period="custom" id="kpi-opt-custom" onclick="toggleKpiCustomCalendar(event)" role="menuitem">
+                <span class="kpi-period-opt-left">
+                  <span class="kpi-period-opt-dot"></span>
+                  <span id="opt-label-custom">Dia Específico</span>
+                </span>
+                <span class="kpi-period-opt-count" id="opt-count-custom" style="display:inline-flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </span>
+              </button>
+
+              <!-- Mini calendário embutido para escolher dia específico no Card KPI -->
+              <div class="kpi-inline-calendar-wrap" id="kpi-inline-calendar-wrap">
+                <div id="kpi-mini-cal-mount"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-number" id="kpi-today">0</div>
+        <div class="kpi-sub" id="kpi-today-sub">Agendamentos para a data de hoje</div>
+      </div>
+
+      <!-- Pendentes (Chamar WhatsApp) -->
+      <div class="kpi-card" style="--kpi-accent: #facc15;">
+        <div class="kpi-top">
+          <span class="kpi-title">Aguardando Contato</span>
+          <div class="kpi-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-number" id="kpi-pending" style="color: #facc15;">0</div>
+        <div class="kpi-sub">Precisam de confirmação no WhatsApp</div>
+      </div>
+
+      <!-- Confirmados -->
+      <div class="kpi-card" style="--kpi-accent: #4ade80;">
+        <div class="kpi-top">
+          <span class="kpi-title">Confirmados</span>
+          <div class="kpi-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-number" id="kpi-confirmed" style="color: #4ade80;">0</div>
+        <div class="kpi-sub">Presença confirmada pelo aluno</div>
+      </div>
+
+      <!-- Concluídos (Presença registrada) -->
+      <div class="kpi-card" style="--kpi-accent: #38bdf8;">
+        <div class="kpi-top">
+          <span class="kpi-title">Aulas Concluídas</span>
+          <div class="kpi-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-number" id="kpi-done" style="color: #38bdf8;">0</div>
+        <div class="kpi-sub">Check-in realizado na academia</div>
+      </div>
+    </section>
+
+    <!-- 03. BARRA DE PESQUISA & FILTROS INTELIGENTES -->
+    <section class="toolbar-card">
+      <div class="toolbar-row-top">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="filter-search" class="search-input" placeholder="Buscar por nome do aluno, WhatsApp ou código (#FITUP-)..." oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="toolbar-row-filters">
+        <div class="filters-group">
+          <!-- Filtro de Data -->
+          <div class="period-filter-wrap" id="period-filter-wrap">
+            <span class="filter-label">Período:</span>
+            <select id="filter-date" class="filter-select" onchange="onDateFilterChange()">
+              <option value="all">Todas as Datas</option>
+              <option value="today" selected>Hoje</option>
+              <option value="tomorrow">Amanhã</option>
+              <option value="week">Esta Semana</option>
+              <option value="month">Este Mês</option>
+              <option value="custom" id="filter-date-custom-opt" hidden>Dia Específico</option>
+            </select>
+            <button type="button" class="toolbar-cal-btn" id="toolbar-cal-btn" onclick="toggleToolbarCalendar(event)" title="Escolher um dia específico no calendário" aria-haspopup="true" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="toolbar-cal-date-label" id="toolbar-cal-date-label"></span>
+              <span class="toolbar-cal-clear" id="toolbar-cal-clear" onclick="clearCustomDateFilter(event)" title="Limpar dia específico">&times;</span>
+            </button>
+            <div class="toolbar-cal-popover" id="toolbar-cal-popover" onclick="event.stopPropagation()">
+              <div id="toolbar-mini-cal-mount"></div>
+            </div>
+          </div>
+
+          <!-- Filtro de Modalidade -->
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="filter-label">Modalidade:</span>
+            <select id="filter-modality" class="filter-select" onchange="applyFilters()">
+              <option value="all">Todas</option>
+              <option value="Musculação">Musculação</option>
+              <option value="Treinamento Funcional &amp; HIIT">Treinamento Funcional &amp; HIIT</option>
+              <option value="Muay Thai">Muay Thai</option>
+              <option value="Zumba &amp; Dança Livre">Zumba &amp; Dança Livre</option>
+              <option value="Jump &amp; Step">Jump &amp; Step</option>
+              <option value="Localizada, Abdominais &amp; Alongamento">Localizada, Abdominais &amp; Alongamento</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Status -->
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="filter-label">Status:</span>
+            <select id="filter-status" class="filter-select" onchange="applyFilters()">
+              <option value="all">Todos os Status</option>
+              <option value="Pendente">🟡 Pendente (Aguardando)</option>
+              <option value="Confirmado">🟢 Confirmado</option>
+              <option value="Concluído">🔵 Concluído (Check-in)</option>
+              <option value="Não Compareceu">🟠 Não Compareceu</option>
+              <option value="Cancelado">🔴 Cancelado</option>
+            </select>
+          </div>
+
+          <!-- Botão Reset -->
+          <button class="btn btn-secondary btn-sm" onclick="resetFilters()" title="Limpar todos os filtros">
+            Limpar Filtros
+          </button>
+        </div>
+
+        <div class="results-count" id="results-count">
+          Carregando...
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. TABELA DE ALUNOS AGENDADOS -->
+    <section class="table-container">
+      <div class="table-responsive">
+        <table class="students-table">
+          <thead>
+            <tr>
+              <th>Horário & Data</th>
+              <th>Aluno(a)</th>
+              <th>Modalidade</th>
+              <th>Contato WhatsApp</th>
+              <th>Experiência & Foco</th>
+              <th>Status do Agendamento</th>
+              <th style="text-align: right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <!-- Renderizado dinamicamente via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Estado Vazio -->
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="empty-state-title">Nenhum agendamento encontrado</div>
+        <div class="empty-state-desc">Nenhum aluno corresponde aos filtros selecionados. Tente alterar o período, modalidade ou termo de busca.</div>
+        <button class="btn btn-secondary btn-sm" onclick="resetFilters()" style="margin-top: 8px;">
+          Ver Todos os Agendamentos
+        </button>
+      </div>
+    </section>
+    </div><!-- /#tab-agendamentos -->
+
+    <!-- ABA 02: GESTÃO DE USUÁRIOS & SENHAS (EXCLUSIVO ADMINISTRADOR) -->
+    <div id="tab-usuarios" class="tab-panel">
+      <div class="users-layout">
+        <!-- Card Esquerdo: Adicionar Novo Usuário -->
+        <section class="users-card">
+          <div class="users-card-header">
+            <h2 class="users-card-title">Novo Usuário</h2>
+            <p class="users-card-sub">Cadastre funcionários da recepção ou novos administradores para acessar o painel.</p>
+          </div>
+
+          <form id="create-user-form" onsubmit="handleCreateUser(event)">
+            <div class="form-group">
+              <label class="form-label" for="new-user-name">Nome Completo *</label>
+              <input type="text" id="new-user-name" class="form-input" placeholder="Ex: Carla Silva (Recepção)" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="new-user-login">Login de Acesso *</label>
+              <input type="text" id="new-user-login" class="form-input" placeholder="Ex: carla" autocomplete="off" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="new-user-pass">Senha *</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="new-user-pass" class="form-input" style="padding-right: 42px;" placeholder="Defina uma senha de acesso" autocomplete="new-password" required />
+                <button type="button" class="auth-toggle-pw" onclick="toggleFieldPassword('new-user-pass', this)" aria-label="Mostrar ou ocultar senha">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="new-user-role">Nível de Permissão</label>
+              <select id="new-user-role" class="form-select">
+                <option value="Funcionário" selected>Funcionário (Apenas Agendamentos)</option>
+                <option value="Administrador">Administrador (Acesso Total + Usuários)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              Adicionar Usuário
+            </button>
+          </form>
+        </section>
+
+        <!-- Card Direito: Lista de Usuários, Senhas e Edição -->
+        <section class="users-card" style="padding: 0; overflow: hidden;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 24px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <div>
+              <h2 class="users-card-title" style="margin-bottom: 2px;">Usuários Cadastrados</h2>
+              <p class="users-card-sub">Visualize senhas, altere credenciais ou remova acessos da equipe.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-pw" onclick="toggleAllPasswordsVisibility()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span id="toggle-all-pw-label">Mostrar Todas as Senhas</span>
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="students-table" style="min-width: 620px;">
+              <thead>
+                <tr>
+                  <th>Usuário &amp; Permissão</th>
+                  <th>Login</th>
+                  <th>Senha</th>
+                  <th style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <!-- Preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div><!-- /#tab-usuarios -->
+
+    <!-- 05. RODAPÉ DO PAINEL -->
+    <footer class="panel-footer">
+      <div>
+        Fit Up Academia &bull; Painel de Gestão da Equipe &bull; Cidade São Mateus, SP
+      </div>
+      <div class="panel-footer-links">
+        <button class="panel-footer-link" style="background:none; border:none; cursor:pointer;" onclick="restoreDemoData()">
+          Restaurar Dados de Teste
+        </button>
+        <span>&bull;</span>
+        <button class="panel-footer-link" style="background:none; border:none; cursor:pointer; color: #ef4444;" onclick="clearAllData()">
+          Limpar Todos os Registros
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================
+       MODAL: NOVO AGENDAMENTO MANUAL (RECEPÇÃO / INSTRUTOR)
+       ======================================================== -->
+  <div class="modal-backdrop" id="new-booking-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeNewBookingModal()" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title">Novo Agendamento</h2>
+        <p class="modal-subtitle">Cadastre uma aula experimental manual para um aluno presencial ou via telefone.</p>
+      </div>
+
+      <form id="new-booking-form" onsubmit="handleManualBooking(event)">
+        <div class="form-group">
+          <label class="form-label" for="manual-name">Nome Completo do Aluno *</label>
+          <input type="text" id="manual-name" class="form-input" placeholder="Ex: Lucas Henrique Oliveira" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="manual-phone">WhatsApp / Telefone *</label>
+            <input type="text" id="manual-phone" class="form-input" placeholder="(11) 98765-4321" maxlength="15" oninput="formatPhoneInput(this)" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="manual-modality">Modalidade *</label>
+            <select id="manual-modality" class="form-select" required>
+              <option value="Musculação">Musculação</option>
+              <option value="Treinamento Funcional &amp; HIIT">Treinamento Funcional &amp; HIIT</option>
+              <option value="Muay Thai">Muay Thai</option>
+              <option value="Zumba &amp; Dança Livre">Zumba &amp; Dança Livre</option>
+              <option value="Jump &amp; Step">Jump &amp; Step</option>
+              <option value="Localizada, Abdominais &amp; Alongamento">Localizada, Abdominais &amp; Alongamento</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="manual-date">Data da Aula *</label>
+            <input type="date" id="manual-date" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="manual-time">Horário *</label>
+            <select id="manual-time" class="form-select" required>
+              <option value="06:00">06:00 (Manhã)</option>
+              <option value="07:00">07:00 (Manhã)</option>
+              <option value="08:00">08:00 (Manhã)</option>
+              <option value="09:00">09:00 (Manhã)</option>
+              <option value="10:00">10:00 (Manhã)</option>
+              <option value="11:00">11:00 (Manhã)</option>
+              <option value="12:00">12:00 (Tarde)</option>
+              <option value="13:00">13:00 (Tarde)</option>
+              <option value="14:00">14:00 (Tarde)</option>
+              <option value="15:00">15:00 (Tarde)</option>
+              <option value="16:00">16:00 (Tarde)</option>
+              <option value="17:00">17:00 (Tarde)</option>
+              <option value="18:00">18:00 (Noite)</option>
+              <option value="19:00" selected>19:00 (Noite)</option>
+              <option value="20:00">20:00 (Noite)</option>
+              <option value="21:00">21:00 (Noite)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="manual-experience">Nível de Experiência</label>
+            <select id="manual-experience" class="form-select">
+              <option value="Iniciante (Primeira vez)">Iniciante (Primeira vez)</option>
+              <option value="Já treinei antes (Parado)">Já treinei antes (Parado)</option>
+              <option value="Ativo / Já treino regularmente">Ativo / Já treino regularmente</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="manual-status">Status Inicial</label>
+            <select id="manual-status" class="form-select">
+              <option value="Pendente">🟡 Pendente</option>
+              <option value="Confirmado" selected>🟢 Confirmado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="manual-goal">Objetivo / Foco do Aluno</label>
+          <input type="text" id="manual-goal" class="form-input" placeholder="Ex: Emagrecimento, hipertrofia, postura..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="manual-notes">Observações Internas (Equipe)</label>
+          <textarea id="manual-notes" class="form-textarea" rows="2" placeholder="Ex: Aluno quer conhecer os professores da manhã..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeNewBookingModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Agendamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: DETALHES DO ALUNO E NOTAS INTERNAS
+       ======================================================== -->
+  <div class="modal-backdrop" id="details-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeDetailsModal()" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; padding-right: 48px;">
+          <h2 class="modal-title" id="det-name">Nome do Aluno</h2>
+          <span id="det-status-pill"></span>
+        </div>
+        <p class="modal-subtitle" id="det-code">Código do Voucher: #FITUP-0000</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 20px;">
+        <div>
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px;">Modalidade:</span>
+          <strong id="det-modality" style="font-size: 14px; color: var(--primary);">--</strong>
+        </div>
+        <div>
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px;">Horário da Aula:</span>
+          <strong id="det-datetime" style="font-size: 14px; color: #ffffff;">--</strong>
+        </div>
+        <div>
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px;">WhatsApp:</span>
+          <strong id="det-phone" style="font-size: 14px; color: #ffffff;">--</strong>
+        </div>
+        <div>
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px;">Nível Declarado:</span>
+          <strong id="det-experience" style="font-size: 14px; color: #ffffff;">--</strong>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px;">Objetivo Pessoal:</span>
+          <span id="det-goal" style="font-size: 13px; color: var(--text-main);">--</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="det-notes">Anotações da Recepção / Instrutor</label>
+        <textarea id="det-notes" class="form-textarea" rows="3" placeholder="Insira observações relevantes (ex: lesões, preferência de professor, interesse em fechar plano mensal/anual)..."></textarea>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+        <a id="det-whatsapp-btn" href="#" target="_blank" class="btn btn-secondary btn-sm" style="color: #25d366; border-color: rgba(37, 211, 102, 0.4);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.477-.15-.678.15-.2.301-.778.98-.954 1.18-.176.2-.351.226-.653.075-.301-.15-1.272-.469-2.423-1.496-.897-.799-1.503-1.786-1.68-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.237-.245-.588-.493-.508-.678-.518-.175-.01-.376-.01-.577-.01-.2 0-.527.075-.803.376s-1.054 1.03-1.054 2.515c0 1.485 1.08 2.921 1.23 3.122.151.2 2.126 3.246 5.15 4.553.72.31 1.282.495 1.72.634.724.23 1.382.197 1.902.12.58-.087 1.781-.728 2.032-1.431.251-.703.251-1.305.176-1.431-.076-.126-.277-.201-.578-.352z"/>
+          </svg>
+          Chamar no WhatsApp
+        </a>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-secondary" onclick="closeDetailsModal()">Fechar</button>
+          <button type="button" class="btn btn-primary" onclick="saveStudentNotes()">Salvar Anotações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: ALTERAR SENHA / EDITAR USUÁRIO DO PAINEL
+       ======================================================== -->
+  <div class="modal-backdrop" id="edit-user-modal">
+    <div class="modal-box" style="max-width: 460px;">
+      <button class="modal-close-btn" onclick="closeEditUserModal()" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title">Editar Usuário &amp; Senha</h2>
+        <p class="modal-subtitle" id="edit-user-subtitle">Atualize o nome, permissão ou senha de acesso deste usuário.</p>
+      </div>
+
+      <form id="edit-user-form" onsubmit="handleUpdateUser(event)">
+        <input type="hidden" id="edit-user-id" />
+
+        <div class="form-group">
+          <label class="form-label" for="edit-user-name">Nome Completo *</label>
+          <input type="text" id="edit-user-name" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-user-login">Login de Acesso *</label>
+          <input type="text" id="edit-user-login" class="form-input" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-user-pass">Senha *</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="edit-user-pass" class="form-input" style="padding-right: 42px;" autocomplete="new-password" required />
+            <button type="button" class="auth-toggle-pw" id="edit-user-pass-eye" onclick="toggleFieldPassword('edit-user-pass', this)" aria-label="Mostrar ou ocultar senha">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-user-role">Nível de Permissão</label>
+          <select id="edit-user-role" class="form-select">
+            <option value="Funcionário">Funcionário (Apenas Agendamentos)</option>
+            <option value="Administrador">Administrador (Acesso Total + Usuários)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeEditUserModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Menu Flutuante Personalizado de Status do Agendamento -->
+  <div class="status-floating-menu" id="status-floating-menu" role="menu" onclick="event.stopPropagation()"></div>
+
+  <!-- ========================================================
+       POPUP PERSONALIZADO ALVO02FIT (CONFIRMAÇÕES E AVISOS)
+       ======================================================== -->
+  <div class="alvo-dialog-backdrop" id="alvo-dialog-modal" onclick="handleAlvoDialogBackdropClick(event)">
+    <div class="alvo-dialog-card" id="alvo-dialog-card" role="dialog" aria-modal="true" aria-labelledby="alvo-dialog-title">
+      <div class="alvo-dialog-brand">
+        <span class="alvo-dialog-brand-dot"></span>
+        <span>Fit Up Academia • Painel</span>
+      </div>
+      <div class="alvo-dialog-icon" id="alvo-dialog-icon"></div>
+      <h3 class="alvo-dialog-title" id="alvo-dialog-title">Confirmar ação</h3>
+      <p class="alvo-dialog-message" id="alvo-dialog-message"></p>
+      <div class="alvo-dialog-detail" id="alvo-dialog-detail"></div>
+      <div class="alvo-dialog-actions">
+        <button type="button" class="alvo-dialog-btn alvo-dialog-btn-cancel" id="alvo-dialog-cancel" onclick="resolveAlvoDialog(false)">Cancelar</button>
+        <button type="button" class="alvo-dialog-btn alvo-dialog-btn-confirm" id="alvo-dialog-confirm" onclick="resolveAlvoDialog(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Notificações Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========================================================
+       SCRIPTS DE CONTROLE & GESTÃO DO PAINEL
+       ======================================================== -->
+  <script>
+    const STORAGE_KEY = "fitup_agendamentos";
+    const USERS_STORAGE_KEY = "fitup_painel_usuarios";
+    const AUTH_SESSION_KEY = "fitup_painel_auth";
+    const AUTH_USER_SESSION_KEY = "fitup_painel_auth_user";
+    let allBookings = [];
+    let panelUsers = [];
+    let revealedPasswordIds = new Set();
+    let currentSelectedStudentId = null;
+    let selectedKpiPeriod = "day"; // "day" | "week" | "month" | "custom"
+    let selectedCustomDate = null; // "YYYY-MM-DD" | null
+    let dashboardInitialized = false;
+    let alvoDialogResolver = null;
+    const _initNow = new Date();
+    const miniCalState = {
+      toolbar: { year: _initNow.getFullYear(), month: _initNow.getMonth() },
+      kpi: { year: _initNow.getFullYear(), month: _initNow.getMonth() }
+    };
+
+    const DIALOG_ICONS = {
+      danger: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>',
+      success: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+      warning: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+      info: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>'
+    };
+
+    function showAlvoDialog(opts = {}) {
+      return new Promise(resolve => {
+        if (alvoDialogResolver) {
+          alvoDialogResolver(false);
+          alvoDialogResolver = null;
+        }
+        alvoDialogResolver = resolve;
+
+        const backdrop = document.getElementById("alvo-dialog-modal");
+        const card = document.getElementById("alvo-dialog-card");
+        const iconEl = document.getElementById("alvo-dialog-icon");
+        const titleEl = document.getElementById("alvo-dialog-title");
+        const msgEl = document.getElementById("alvo-dialog-message");
+        const detailEl = document.getElementById("alvo-dialog-detail");
+        const cancelBtn = document.getElementById("alvo-dialog-cancel");
+        const confirmBtn = document.getElementById("alvo-dialog-confirm");
+
+        const variant = opts.variant || "warning";
+        card.className = "alvo-dialog-card variant-" + variant;
+        iconEl.innerHTML = DIALOG_ICONS[variant] || DIALOG_ICONS.warning;
+        titleEl.innerText = opts.title || "Confirmar ação";
+        msgEl.innerHTML = opts.messageHtml || escapeHtml(opts.message || "");
+
+        if (opts.detailHtml) {
+          detailEl.innerHTML = opts.detailHtml;
+          detailEl.classList.add("has-content");
+        } else {
+          detailEl.innerHTML = "";
+          detailEl.classList.remove("has-content");
+        }
+
+        const showCancel = opts.showCancel !== false;
+        cancelBtn.style.display = showCancel ? "inline-flex" : "none";
+        cancelBtn.innerText = opts.cancelText || "Cancelar";
+        confirmBtn.innerText = opts.confirmText || "Confirmar";
+
+        backdrop.classList.add("is-open");
+        setTimeout(() => confirmBtn.focus(), 40);
+      });
+    }
+
+    function showAlvoConfirm(opts) {
+      return showAlvoDialog({ ...opts, showCancel: true });
+    }
+
+    function showAlvoAlert(message, title = "Atenção", variant = "warning") {
+      return showAlvoDialog({
+        variant,
+        title,
+        message,
+        confirmText: "Entendi",
+        showCancel: false
+      });
+    }
+
+    function resolveAlvoDialog(result) {
+      const backdrop = document.getElementById("alvo-dialog-modal");
+      if (backdrop) backdrop.classList.remove("is-open");
+      if (alvoDialogResolver) {
+        const fn = alvoDialogResolver;
+        alvoDialogResolver = null;
+        fn(!!result);
+      }
+    }
+
+    function handleAlvoDialogBackdropClick(event) {
+      if (event.target && event.target.id === "alvo-dialog-modal") {
+        resolveAlvoDialog(false);
+      }
+    }
+
+    const EYE_OPEN_SVG = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    const EYE_CLOSED_SVG = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+
+    function getDefaultAdminUser() {
+      return {
+        id: "user_adm_master",
+        name: "Administrador Principal",
+        username: "adm",
+        password: "adm12",
+        role: "Administrador",
+        isMaster: true,
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function loadPanelUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            panelUsers = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao carregar usuários do painel:", e);
+      }
+      panelUsers = [getDefaultAdminUser()];
+      savePanelUsers();
+    }
+
+    function savePanelUsers() {
+      try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(panelUsers));
+      } catch (e) {
+        console.error("Erro ao salvar usuários do painel:", e);
+      }
+      fetch("/api/usuarios", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(panelUsers)
+      }).catch(() => {});
+    }
+
+    function getCurrentLoggedUser() {
+      try {
+        const raw = sessionStorage.getItem(AUTH_USER_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Sincroniza com a versão mais recente salva no localStorage
+          const fresh = panelUsers.find(u => u.id === parsed.id);
+          return fresh || parsed;
+        }
+      } catch (e) {}
+      if (isPanelAuthenticated()) {
+        return panelUsers.find(u => u.isMaster) || panelUsers[0] || getDefaultAdminUser();
+      }
+      return null;
+    }
+
+    function isCurrentUserAdmin() {
+      const user = getCurrentLoggedUser();
+      if (!user) return false;
+      return user.role === "Administrador" || user.isMaster === true || (user.username || "").toLowerCase() === "adm";
+    }
+
+    function isPanelAuthenticated() {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+    }
+
+    function applyUserPermissionsUI() {
+      const user = getCurrentLoggedUser();
+      const labelEl = document.getElementById("logged-user-label");
+      const usersTabBtn = document.getElementById("tab-btn-usuarios");
+      const usersCountEl = document.getElementById("tab-count-users");
+
+      if (labelEl && user) {
+        labelEl.innerText = `${user.username} (${user.role})`;
+      }
+      if (usersCountEl) {
+        usersCountEl.innerText = panelUsers.length;
+      }
+
+      if (isCurrentUserAdmin()) {
+        if (usersTabBtn) usersTabBtn.style.display = "inline-flex";
+        renderUsersTable();
+      } else {
+        if (usersTabBtn) usersTabBtn.style.display = "none";
+        switchPanelTab("agendamentos");
+      }
+    }
+
+    function switchPanelTab(tabName) {
+      if (tabName === "usuarios" && !isCurrentUserAdmin()) {
+        showToast("Acesso restrito a administradores.");
+        return;
+      }
+
+      const tabs = ["agendamentos", "usuarios"];
+      tabs.forEach(t => {
+        const panelEl = document.getElementById(`tab-${t}`);
+        const btnEl = document.getElementById(`tab-btn-${t}`);
+        const active = t === tabName;
+        if (panelEl) panelEl.classList.toggle("is-active", active);
+        if (btnEl) {
+          btnEl.classList.toggle("is-active", active);
+          btnEl.setAttribute("aria-selected", active ? "true" : "false");
+        }
+      });
+
+      if (tabName === "usuarios") {
+        loadPanelUsers();
+        renderUsersTable();
+      }
+    }
+
+    function initDashboardOnce() {
+      loadPanelUsers();
+      if (!dashboardInitialized) {
+        dashboardInitialized = true;
+        initClock();
+      }
+      loadBookings();
+      renderDashboard();
+      applyUserPermissionsUI();
+      syncBookingsFromServer();
+      syncUsersFromServer();
+      if (!window.__fitupSyncStarted) {
+        window.__fitupSyncStarted = true;
+        setInterval(() => {
+          if (isPanelAuthenticated()) syncBookingsFromServer();
+        }, 12000);
+      }
+    }
+
+    function handlePanelLogin(event) {
+      if (event) event.preventDefault();
+      loadPanelUsers();
+
+      const userInput = document.getElementById("auth-user");
+      const passInput = document.getElementById("auth-pass");
+      const errorEl = document.getElementById("auth-error");
+      const cardEl = document.getElementById("auth-card");
+
+      const login = (userInput.value || "").trim().toLowerCase();
+      const password = passInput.value || "";
+
+      const matchedUser = panelUsers.find(
+        u => (u.username || "").trim().toLowerCase() === login && u.password === password
+      );
+
+      if (matchedUser) {
+        errorEl.classList.remove("visible");
+        sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+        sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify({
+          id: matchedUser.id,
+          name: matchedUser.name,
+          username: matchedUser.username,
+          role: matchedUser.role,
+          isMaster: !!matchedUser.isMaster
+        }));
+        document.body.classList.add("is-authenticated");
+        userInput.value = "";
+        passInput.value = "";
+        initDashboardOnce();
+        switchPanelTab("agendamentos");
+        showToast(`Bem-vindo(a), ${matchedUser.name}!`);
+      } else {
+        errorEl.classList.add("visible");
+        cardEl.classList.remove("shake");
+        void cardEl.offsetWidth; // reinicia a animação de tremor
+        cardEl.classList.add("shake");
+        passInput.value = "";
+        passInput.focus();
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById("auth-pass");
+      const eyeIcon = document.getElementById("auth-eye-icon");
+      const isPassword = passInput.type === "password";
+      passInput.type = isPassword ? "text" : "password";
+      eyeIcon.innerHTML = isPassword ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+    }
+
+    function toggleFieldPassword(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      const svg = btnEl ? btnEl.querySelector("svg") : null;
+      if (svg) svg.innerHTML = isPassword ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+    }
+
+    function logoutPanel() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(AUTH_USER_SESSION_KEY);
+      revealedPasswordIds.clear();
+      document.body.classList.remove("is-authenticated");
+      closePeriodDropdown();
+      closeNewBookingModal();
+      closeDetailsModal();
+      closeEditUserModal();
+      switchPanelTab("agendamentos");
+      const errorEl = document.getElementById("auth-error");
+      if (errorEl) errorEl.classList.remove("visible");
+      const userInput = document.getElementById("auth-user");
+      const passInput = document.getElementById("auth-pass");
+      if (userInput) userInput.value = "";
+      if (passInput) {
+        passInput.value = "";
+        passInput.type = "password";
+      }
+      const eyeIcon = document.getElementById("auth-eye-icon");
+      if (eyeIcon) eyeIcon.innerHTML = EYE_OPEN_SVG;
+      if (userInput) userInput.focus();
+    }
+
+    // GESTÃO DE USUÁRIOS & SENHAS (ABA ADMINISTRADOR)
+    function renderUsersTable() {
+      const tbody = document.getElementById("users-tbody");
+      const usersCountEl = document.getElementById("tab-count-users");
+      if (usersCountEl) usersCountEl.innerText = panelUsers.length;
+      if (!tbody) return;
+
+      const currentUser = getCurrentLoggedUser();
+      const allRevealed = panelUsers.length > 0 && panelUsers.every(u => revealedPasswordIds.has(u.id));
+      const toggleAllLabel = document.getElementById("toggle-all-pw-label");
+      if (toggleAllLabel) {
+        toggleAllLabel.innerText = allRevealed ? "Ocultar Todas as Senhas" : "Mostrar Todas as Senhas";
+      }
+
+      let html = "";
+      panelUsers.forEach(u => {
+        const isMe = currentUser && currentUser.id === u.id;
+        const isAdmin = u.role === "Administrador" || u.isMaster;
+        const isVisible = revealedPasswordIds.has(u.id);
+        const canDelete = !u.isMaster && !isMe;
+
+        html += `
+          <tr>
+            <td>
+              <div class="cell-student" style="gap: 5px;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="student-name">${escapeHtml(u.name)}</span>
+                  ${isMe ? '<span class="role-you-tag">Você</span>' : ''}
+                </div>
+                <div>
+                  <span class="role-badge ${isAdmin ? 'role-admin' : 'role-staff'}">
+                    ${isAdmin ? 'Administrador' : 'Funcionário'}
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="user-login-chip">${escapeHtml(u.username)}</span>
+            </td>
+            <td>
+              <div class="password-cell">
+                <span class="password-value ${isVisible ? '' : 'is-masked'}">${isVisible ? escapeHtml(u.password) : '••••••••'}</span>
+                <button type="button" class="pw-eye-btn ${isVisible ? 'is-visible' : ''}" onclick="toggleRowPassword('${u.id}')" title="${isVisible ? 'Ocultar senha' : 'Ver senha'}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    ${isVisible ? EYE_CLOSED_SVG : EYE_OPEN_SVG}
+                  </svg>
+                </button>
+              </div>
+            </td>
+            <td>
+              <div class="actions-group" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openEditUserModal('${u.id}')" title="Alterar senha ou dados deste usuário" style="padding: 6px 11px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                  </svg>
+                  Alterar Senha
+                </button>
+                ${canDelete ? `
+                  <button type="button" class="action-icon-btn btn-delete" onclick="deletePanelUser('${u.id}')" title="Excluir este usuário">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                ` : `
+                  <button type="button" class="action-icon-btn" disabled style="opacity: 0.28; cursor: not-allowed;" title="${u.isMaster ? 'Administrador principal não pode ser excluído' : 'Você não pode excluir seu próprio usuário logado'}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </button>
+                `}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function toggleRowPassword(userId) {
+      if (revealedPasswordIds.has(userId)) {
+        revealedPasswordIds.delete(userId);
+      } else {
+        revealedPasswordIds.add(userId);
+      }
+      renderUsersTable();
+    }
+
+    function toggleAllPasswordsVisibility() {
+      const allRevealed = panelUsers.length > 0 && panelUsers.every(u => revealedPasswordIds.has(u.id));
+      if (allRevealed) {
+        revealedPasswordIds.clear();
+      } else {
+        panelUsers.forEach(u => revealedPasswordIds.add(u.id));
+      }
+      renderUsersTable();
+    }
+
+    function handleCreateUser(event) {
+      event.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+
+      const name = document.getElementById("new-user-name").value.trim();
+      const username = document.getElementById("new-user-login").value.trim();
+      const password = document.getElementById("new-user-pass").value;
+      const role = document.getElementById("new-user-role").value;
+
+      if (!name || !username || !password) {
+        showAlvoAlert("Preencha o nome, login e senha do usuário.", "Campos Obrigatórios");
+        return;
+      }
+      if (/\s/.test(username)) {
+        showAlvoAlert("O login não pode conter espaços. Ex: carla ou recepcao01", "Login Inválido");
+        document.getElementById("new-user-login").focus();
+        return;
+      }
+      if (password.length < 3) {
+        showAlvoAlert("A senha deve ter pelo menos 3 caracteres.", "Senha Muito Curta");
+        document.getElementById("new-user-pass").focus();
+        return;
+      }
+
+      const exists = panelUsers.some(u => u.username.toLowerCase() === username.toLowerCase());
+      if (exists) {
+        showAlvoAlert(`O login "${username}" já está em uso. Escolha outro login.`, "Login Indisponível");
+        document.getElementById("new-user-login").focus();
+        return;
+      }
+
+      const newUser = {
+        id: "user_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: name,
+        username: username,
+        password: password,
+        role: role,
+        isMaster: false,
+        createdAt: new Date().toISOString()
+      };
+
+      panelUsers.push(newUser);
+      savePanelUsers();
+      renderUsersTable();
+
+      document.getElementById("create-user-form").reset();
+      const passField = document.getElementById("new-user-pass");
+      if (passField) passField.type = "password";
+      showToast(`Usuário "${username}" criado com sucesso!`);
+    }
+
+    function openEditUserModal(userId) {
+      if (!isCurrentUserAdmin()) return;
+      const user = panelUsers.find(u => u.id === userId);
+      if (!user) return;
+
+      document.getElementById("edit-user-id").value = user.id;
+      document.getElementById("edit-user-name").value = user.name;
+      const loginInput = document.getElementById("edit-user-login");
+      loginInput.value = user.username;
+      loginInput.readOnly = !!user.isMaster;
+      loginInput.style.opacity = user.isMaster ? "0.65" : "1";
+
+      const passInput = document.getElementById("edit-user-pass");
+      passInput.value = user.password;
+      passInput.type = "text"; // já mostra a senha para facilitar conferência e edição
+      const eyeBtn = document.getElementById("edit-user-pass-eye");
+      if (eyeBtn && eyeBtn.querySelector("svg")) {
+        eyeBtn.querySelector("svg").innerHTML = EYE_CLOSED_SVG;
+      }
+
+      const roleSelect = document.getElementById("edit-user-role");
+      roleSelect.value = user.role;
+      roleSelect.disabled = !!user.isMaster;
+
+      document.getElementById("edit-user-subtitle").innerText = user.isMaster
+        ? "Administrador principal: você pode alterar o nome e a senha de acesso."
+        : `Atualize o nome, login, permissão ou senha de "${user.username}".`;
+
+      document.getElementById("edit-user-modal").classList.add("is-open");
+      passInput.focus();
+      passInput.select();
+    }
+
+    function closeEditUserModal() {
+      const modal = document.getElementById("edit-user-modal");
+      if (modal) modal.classList.remove("is-open");
+    }
+
+    function handleUpdateUser(event) {
+      event.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+
+      const userId = document.getElementById("edit-user-id").value;
+      const user = panelUsers.find(u => u.id === userId);
+      if (!user) return;
+
+      const name = document.getElementById("edit-user-name").value.trim();
+      const username = user.isMaster ? user.username : document.getElementById("edit-user-login").value.trim();
+      const password = document.getElementById("edit-user-pass").value;
+      const role = user.isMaster ? "Administrador" : document.getElementById("edit-user-role").value;
+
+      if (!name || !username || !password) {
+        showAlvoAlert("Preencha todos os campos obrigatórios.", "Campos Obrigatórios");
+        return;
+      }
+      if (/\s/.test(username)) {
+        showAlvoAlert("O login não pode conter espaços.", "Login Inválido");
+        return;
+      }
+      if (password.length < 3) {
+        showAlvoAlert("A senha deve ter pelo menos 3 caracteres.", "Senha Muito Curta");
+        return;
+      }
+
+      const duplicate = panelUsers.some(u => u.id !== userId && u.username.toLowerCase() === username.toLowerCase());
+      if (duplicate) {
+        showAlvoAlert(`O login "${username}" já está em uso por outro usuário.`, "Login Indisponível");
+        return;
+      }
+
+      user.name = name;
+      user.username = username;
+      user.password = password;
+      user.role = role;
+      savePanelUsers();
+
+      // Atualiza sessão se for o usuário logado
+      const current = getCurrentLoggedUser();
+      if (current && current.id === user.id) {
+        sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify({
+          id: user.id,
+          name: user.name,
+          username: user.username,
+          role: user.role,
+          isMaster: !!user.isMaster
+        }));
+      }
+
+      applyUserPermissionsUI();
+      closeEditUserModal();
+      showToast(`Dados e senha de "${user.username}" atualizados!`);
+    }
+
+    async function deletePanelUser(userId) {
+      if (!isCurrentUserAdmin()) return;
+      const user = panelUsers.find(u => u.id === userId);
+      if (!user || user.isMaster) return;
+
+      const current = getCurrentLoggedUser();
+      if (current && current.id === user.id) {
+        showAlvoAlert("Você não pode excluir o usuário que está logado no momento.", "Ação Bloqueada");
+        return;
+      }
+
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Excluir Usuário",
+        messageHtml: `Tem certeza que deseja remover o acesso de <strong>${escapeHtml(user.name)}</strong>?`,
+        detailHtml: `Login: <strong>${escapeHtml(user.username)}</strong> • Perfil: ${escapeHtml(user.role)}`,
+        confirmText: "Excluir Acesso",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
+        panelUsers = panelUsers.filter(u => u.id !== userId);
+        revealedPasswordIds.delete(userId);
+        savePanelUsers();
+        renderUsersTable();
+        showToast(`Usuário "${user.username}" removido.`);
+      }
+    }
+
+    // Utilitário: data local em formato YYYY-MM-DD (evita erro de fuso horário UTC)
+    function getLocalIsoDate(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // Utilitário: formata data exibindo apenas dia da semana completo e data (ex: Terça, 17 de Nov)
+    function formatWeekdayDate(dateIso, fallbackDisplay = "") {
+      if (dateIso && /^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+        const parts = dateIso.split("-");
+        const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        const weekdaysFull = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+        const monthsShort = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        return `${weekdaysFull[d.getDay()]}, ${d.getDate()} de ${monthsShort[d.getMonth()]}`;
+      }
+      if (fallbackDisplay) {
+        return fallbackDisplay.replace(/^(Hoje|Amanhã),\s*/i, "").trim();
+      }
+      return dateIso || "";
+    }
+
+    // Inicialização ao carregar a página
+    document.addEventListener("DOMContentLoaded", function () {
+      loadPanelUsers();
+      if (isPanelAuthenticated()) {
+        document.body.classList.add("is-authenticated");
+        initDashboardOnce();
+      } else {
+        const userInput = document.getElementById("auth-user");
+        if (userInput) userInput.focus();
+      }
+      syncUsersFromServer();
+
+      // Oculta mensagem de erro assim que o usuário voltar a digitar
+      ["auth-user", "auth-pass"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", function () {
+            const errorEl = document.getElementById("auth-error");
+            if (errorEl) errorEl.classList.remove("visible");
+          });
+        }
+      });
+
+      // Fecha a box de seleção de período, mini calendário, menu de status ou modais ao clicar fora ou pressionar ESC
+      document.addEventListener("click", function (e) {
+        const card = document.getElementById("kpi-period-card");
+        if (card && card.classList.contains("dropdown-open") && !card.contains(e.target)) {
+          closePeriodDropdown();
+        }
+        const periodWrap = document.getElementById("period-filter-wrap");
+        if (periodWrap && periodWrap.classList.contains("cal-open") && !periodWrap.contains(e.target)) {
+          closeToolbarCalendar();
+        }
+        const statusMenu = document.getElementById("status-floating-menu");
+        if (statusMenu && statusMenu.classList.contains("is-open") && !statusMenu.contains(e.target)) {
+          closeStatusDropdown();
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        closeStatusDropdown();
+      }, true);
+
+      window.addEventListener("resize", function () {
+        closeStatusDropdown();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          const dialogBackdrop = document.getElementById("alvo-dialog-modal");
+          if (dialogBackdrop && dialogBackdrop.classList.contains("is-open")) {
+            resolveAlvoDialog(false);
+            return;
+          }
+          closeStatusDropdown();
+          closePeriodDropdown();
+          closeToolbarCalendar();
+          closeEditUserModal();
+          closeDetailsModal();
+          closeNewBookingModal();
+        }
+      });
+    });
+
+    // Sincronização em tempo real entre abas (quando um novo agendamento ou usuário entra)
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_KEY && isPanelAuthenticated()) {
+        loadBookings();
+        renderDashboard();
+      }
+      if (e.key === USERS_STORAGE_KEY && isPanelAuthenticated()) {
+        loadPanelUsers();
+        applyUserPermissionsUI();
+      }
+    });
+
+    // 01. Relógio em tempo real
+    function initClock() {
+      function update() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('clock-time').innerText = `${hours}:${minutes}:${seconds}`;
+
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const fullDateStr = now.toLocaleDateString('pt-BR', options);
+        const isCompact = window.innerWidth <= 768;
+        document.getElementById('clock-date').innerText = isCompact
+          ? formatWeekdayDate(getLocalIsoDate(now))
+          : fullDateStr;
+        document.getElementById('print-date').innerText = fullDateStr;
+      }
+      update();
+      setInterval(update, 1000);
+      window.addEventListener('resize', update);
+    }
+
+    // 02. Carregamento dos Agendamentos do localStorage ou Inicialização com Dados Realistas
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          allBookings = JSON.parse(raw);
+        } else {
+          // Primeira vez abrindo o painel: popula apenas localmente antes de sincronizar com o servidor
+          allBookings = generateSeedData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(allBookings));
+        }
+      } catch (e) {
+        console.error("Erro ao carregar do localStorage:", e);
+        allBookings = generateSeedData();
+      }
+    }
+
+    function saveBookings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allBookings));
+      } catch (e) {
+        console.error("Erro ao salvar no localStorage:", e);
+      }
+      fetch("/api/agendamentos", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(allBookings)
+      }).catch(() => {});
+    }
+
+    async function syncBookingsFromServer() {
+      try {
+        const res = await fetch("/api/agendamentos", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.exists && Array.isArray(data.items)) {
+          const changed = JSON.stringify(data.items) !== JSON.stringify(allBookings);
+          allBookings = data.items;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(allBookings));
+          if (changed && isPanelAuthenticated()) {
+            renderDashboard();
+          }
+        } else if (Array.isArray(allBookings) && allBookings.length > 0) {
+          fetch("/api/agendamentos", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(allBookings)
+          }).catch(() => {});
+        }
+      } catch (e) {
+        // Modo estático puro sem API local
+      }
+    }
+
+    async function syncUsersFromServer() {
+      try {
+        const res = await fetch("/api/usuarios", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.exists && Array.isArray(data.items) && data.items.length > 0) {
+          panelUsers = data.items;
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(panelUsers));
+          if (isPanelAuthenticated()) applyUserPermissionsUI();
+        }
+      } catch (e) {}
+    }
+
+    // Gerador de Dados de Demonstração Inteligentes (relativos à data de hoje)
+    function generateSeedData() {
+      const today = new Date();
+      const formatIso = d => getLocalIsoDate(d);
+      const formatDisplay = d => formatWeekdayDate(formatIso(d));
+
+      const nextOpenDay = (base, offset) => {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+        if (dt.getDay() === 0) dt.setDate(dt.getDate() + 1);
+        return dt;
+      };
+      const safeTime = (dt, preferred) => {
+        if (dt.getDay() === 6) {
+          const h = parseInt(preferred.split(":")[0], 10);
+          if (h < 9 || h >= 14) return "10:00";
+        }
+        return preferred;
+      };
+
+      const d0 = nextOpenDay(today, 0); // Hoje (ou segunda se domingo)
+      const d1 = nextOpenDay(today, 1);
+      const d2 = nextOpenDay(today, 2);
+      const d3 = nextOpenDay(today, 3);
+      // Uma data mais adiante no mesmo mês (para demonstrar o filtro do mês)
+      const dMonth = new Date(today.getFullYear(), today.getMonth(), Math.min(today.getDate() + 10, new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate()));
+      if (dMonth.getDay() === 0) dMonth.setDate(dMonth.getDate() + 1);
+
+      return [
+        {
+          id: "fitup_seed_1",
+          code: "#FITUP-4821",
+          name: "Lucas Henrique Oliveira",
+          phone: "(11) 98452-1920",
+          modality: "Musculação",
+          dateIso: formatIso(d0),
+          dateDisplay: formatDisplay(d0),
+          time: "19:00",
+          experience: "Iniciante (Primeira vez)",
+          goal: "Perda de peso e fortalecimento da coluna",
+          status: "Confirmado",
+          createdAt: new Date().toISOString(),
+          notes: "Aluno informou que tem disponibilidade preferencial no período da noite."
+        },
+        {
+          id: "fitup_seed_2",
+          code: "#FITUP-3912",
+          name: "Mariana Costa Santos",
+          phone: "(11) 99123-4567",
+          modality: "Localizada, Abdominais & Alongamento",
+          dateIso: formatIso(d0),
+          dateDisplay: formatDisplay(d0),
+          time: "18:00",
+          experience: "Já treinei antes (Parada)",
+          goal: "Flexibilidade, alívio de estresse e postura",
+          status: "Pendente",
+          createdAt: new Date().toISOString(),
+          notes: ""
+        },
+        {
+          id: "fitup_seed_3",
+          code: "#FITUP-7734",
+          name: "Rafael Barbosa Mendes",
+          phone: "(11) 97654-3210",
+          modality: "Treinamento Funcional & HIIT",
+          dateIso: formatIso(d0),
+          dateDisplay: formatDisplay(d0),
+          time: "07:00",
+          experience: "Ativo / Já treino regularmente",
+          goal: "Resistência cardiovascular e agilidade",
+          status: "Concluído",
+          createdAt: new Date().toISOString(),
+          notes: "Compareceu no horário, gostou da estrutura e pediu informações sobre planos e TotalPass."
+        },
+        {
+          id: "fitup_seed_4",
+          code: "#FITUP-8819",
+          name: "Camila Rodrigues Silva",
+          phone: "(11) 98834-5512",
+          modality: "Zumba & Dança Livre",
+          dateIso: formatIso(d0),
+          dateDisplay: formatDisplay(d0),
+          time: "20:00",
+          experience: "Iniciante (Primeira vez)",
+          goal: "Queima calórica e condicionamento com dança",
+          status: "Confirmado",
+          createdAt: new Date().toISOString(),
+          notes: "Vem com uma amiga para a aula."
+        },
+        {
+          id: "fitup_seed_5",
+          code: "#FITUP-1204",
+          name: "Bruno Pereira de Castro",
+          phone: "(11) 97234-9081",
+          modality: "Jump & Step",
+          dateIso: formatIso(d1),
+          dateDisplay: formatDisplay(d1),
+          time: "19:00",
+          experience: "Iniciante (Primeira vez)",
+          goal: "Definição muscular e perda de peso",
+          status: "Pendente",
+          createdAt: new Date().toISOString(),
+          notes: ""
+        },
+        {
+          id: "fitup_seed_6",
+          code: "#FITUP-5591",
+          name: "Juliana Albuquerque Lima",
+          phone: "(11) 96541-2289",
+          modality: "Musculação",
+          dateIso: formatIso(d1),
+          dateDisplay: formatDisplay(d1),
+          time: "08:00",
+          experience: "Já treinei antes (Parada)",
+          goal: "Hipertrofia e saúde geral",
+          status: "Confirmado",
+          createdAt: new Date().toISOString(),
+          notes: "Já treinou há 2 anos, quer retomar com acompanhamento."
+        },
+        {
+          id: "fitup_seed_7",
+          code: "#FITUP-6642",
+          name: "Thiago Ramos Ferreira",
+          phone: "(11) 99876-1122",
+          modality: "Muay Thai",
+          dateIso: formatIso(d1),
+          dateDisplay: formatDisplay(d1),
+          time: "18:00",
+          experience: "Iniciante (Primeira vez)",
+          goal: "Condicionamento físico, técnica e defesa pessoal",
+          status: "Pendente",
+          createdAt: new Date().toISOString(),
+          notes: ""
+        },
+        {
+          id: "fitup_seed_8",
+          code: "#FITUP-9103",
+          name: "Beatriz Nogueira Soares",
+          phone: "(11) 98112-7744",
+          modality: "Localizada, Abdominais & Alongamento",
+          dateIso: formatIso(d2),
+          dateDisplay: formatDisplay(d2),
+          time: "10:00",
+          experience: "Iniciante (Primeira vez)",
+          goal: "Dores lombares e fortalecimento do core",
+          status: "Confirmado",
+          createdAt: new Date().toISOString(),
+          notes: "Busca fortalecimento abdominal, postura e alongamento orientado."
+        },
+        {
+          id: "fitup_seed_9",
+          code: "#FITUP-3488",
+          name: "Rodrigo Almeida Campos",
+          phone: "(11) 97455-8899",
+          modality: "Treinamento Funcional & HIIT",
+          dateIso: formatIso(d3),
+          dateDisplay: formatDisplay(d3),
+          time: safeTime(d3, "17:00"),
+          experience: "Ativo / Já treino regularmente",
+          goal: "Ganho de força e condicionamento",
+          status: "Pendente",
+          createdAt: new Date().toISOString(),
+          notes: ""
+        },
+        {
+          id: "fitup_seed_10",
+          code: "#FITUP-2915",
+          name: "Fernanda Teixeira Moura",
+          phone: "(11) 98210-6634",
+          modality: "Musculação",
+          dateIso: formatIso(dMonth),
+          dateDisplay: formatDisplay(dMonth),
+          time: safeTime(dMonth, "19:00"),
+          experience: "Iniciante (Primeira vez)",
+          goal: "Tonificação muscular e qualidade de vida",
+          status: "Confirmado",
+          createdAt: new Date().toISOString(),
+          notes: "Agendou com antecedência para o final do mês."
+        }
+      ];
+    }
+
+    // 03. Renderização Principal do Painel
+    function renderDashboard() {
+      updateKPIs();
+      applyFilters();
+    }
+
+    // Utilitários de data curta e Mini Calendário compartilhado
+    function formatShortDayMonth(dateIso) {
+      if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return "";
+      const parts = dateIso.split("-");
+      return `${parts[2]}/${parts[1]}`;
+    }
+
+    function getBookingCountsByDate() {
+      const map = {};
+      allBookings.forEach(b => {
+        if (b.dateIso) {
+          map[b.dateIso] = (map[b.dateIso] || 0) + 1;
+        }
+      });
+      return map;
+    }
+
+    function syncMiniCalMonthToDate(targetKey, dateIso) {
+      if (dateIso && /^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+        const parts = dateIso.split("-");
+        miniCalState[targetKey] = {
+          year: parseInt(parts[0], 10),
+          month: parseInt(parts[1], 10) - 1
+        };
+      } else {
+        const now = new Date();
+        miniCalState[targetKey] = { year: now.getFullYear(), month: now.getMonth() };
+      }
+    }
+
+    function renderMiniCalendar(targetKey) {
+      const mountId = targetKey === "kpi" ? "kpi-mini-cal-mount" : "toolbar-mini-cal-mount";
+      const mount = document.getElementById(mountId);
+      if (!mount) return;
+
+      const state = miniCalState[targetKey];
+      const year = state.year;
+      const month = state.month;
+      const monthNames = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+      const weekdays = ["D", "S", "T", "Q", "Q", "S", "S"];
+
+      const todayIso = getLocalIsoDate(new Date());
+      const countsByDate = getBookingCountsByDate();
+
+      const firstDayOfMonth = new Date(year, month, 1);
+      const startWeekday = firstDayOfMonth.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+      const cells = [];
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const d = new Date(year, month - 1, daysInPrevMonth - i);
+        cells.push({ dateIso: getLocalIsoDate(d), day: d.getDate(), outside: true });
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(year, month, day);
+        cells.push({ dateIso: getLocalIsoDate(d), day, outside: false });
+      }
+      const remaining = (7 - (cells.length % 7)) % 7;
+      for (let i = 1; i <= remaining; i++) {
+        const d = new Date(year, month + 1, i);
+        cells.push({ dateIso: getLocalIsoDate(d), day: d.getDate(), outside: true });
+      }
+
+      const dayButtonsHtml = cells.map(c => {
+        const count = countsByDate[c.dateIso] || 0;
+        const classes = ["mini-cal-day"];
+        if (c.outside) classes.push("is-outside");
+        if (c.dateIso === todayIso) classes.push("is-today");
+        if (selectedCustomDate === c.dateIso) classes.push("is-selected");
+        if (count > 0) classes.push("has-bookings");
+        const title = count > 0
+          ? `${formatShortDayMonth(c.dateIso)} • ${count} ${count === 1 ? "aula agendada" : "aulas agendadas"}`
+          : `${formatShortDayMonth(c.dateIso)} • Nenhuma aula agendada`;
+        return `<button type="button" class="${classes.join(" ")}" onclick="selectSpecificDate('${c.dateIso}', event)" title="${title}">${c.day}</button>`;
+      }).join("");
+
+      mount.innerHTML = `
+        <div class="mini-cal-header">
+          <button type="button" class="mini-cal-nav-btn" onclick="changeMiniCalMonth('${targetKey}', -1, event)" aria-label="Mês anterior" title="Mês anterior">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span class="mini-cal-month-label">${monthNames[month]} ${year}</span>
+          <button type="button" class="mini-cal-nav-btn" onclick="changeMiniCalMonth('${targetKey}', 1, event)" aria-label="Próximo mês" title="Próximo mês">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="mini-cal-weekdays">
+          ${weekdays.map(w => `<span class="mini-cal-weekday">${w}</span>`).join("")}
+        </div>
+        <div class="mini-cal-grid">
+          ${dayButtonsHtml}
+        </div>
+        <div class="mini-cal-footer">
+          <span class="mini-cal-legend">
+            <span class="mini-cal-legend-dot"></span>
+            Com aulas
+          </span>
+          <button type="button" class="mini-cal-quick-btn" onclick="selectSpecificDate('${todayIso}', event)">Hoje</button>
+        </div>
+      `;
+    }
+
+    function changeMiniCalMonth(targetKey, delta, event) {
+      if (event) event.stopPropagation();
+      const state = miniCalState[targetKey];
+      const next = new Date(state.year, state.month + delta, 1);
+      miniCalState[targetKey] = { year: next.getFullYear(), month: next.getMonth() };
+      renderMiniCalendar(targetKey);
+    }
+
+    function toggleToolbarCalendar(event) {
+      if (event) event.stopPropagation();
+      const wrap = document.getElementById("period-filter-wrap");
+      const btn = document.getElementById("toolbar-cal-btn");
+      if (!wrap || !btn) return;
+      const willOpen = !wrap.classList.contains("cal-open");
+      if (willOpen) {
+        closePeriodDropdown();
+        syncMiniCalMonthToDate("toolbar", selectedCustomDate);
+        renderMiniCalendar("toolbar");
+      }
+      wrap.classList.toggle("cal-open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    function closeToolbarCalendar() {
+      const wrap = document.getElementById("period-filter-wrap");
+      const btn = document.getElementById("toolbar-cal-btn");
+      if (wrap) wrap.classList.remove("cal-open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleKpiCustomCalendar(event) {
+      if (event) event.stopPropagation();
+      const wrap = document.getElementById("kpi-inline-calendar-wrap");
+      const menu = document.getElementById("kpi-period-menu");
+      if (!wrap || !menu) return;
+      const willOpen = !wrap.classList.contains("is-open");
+      if (willOpen) {
+        syncMiniCalMonthToDate("kpi", selectedCustomDate);
+        renderMiniCalendar("kpi");
+      }
+      wrap.classList.toggle("is-open", willOpen);
+      menu.classList.toggle("has-calendar-open", willOpen);
+    }
+
+    function updateToolbarCalendarButtonUI() {
+      const btn = document.getElementById("toolbar-cal-btn");
+      const label = document.getElementById("toolbar-cal-date-label");
+      const customOpt = document.getElementById("filter-date-custom-opt");
+      if (!btn || !label || !customOpt) return;
+
+      if (selectedCustomDate) {
+        const shortStr = formatShortDayMonth(selectedCustomDate);
+        btn.classList.add("has-date");
+        label.innerText = shortStr;
+        customOpt.hidden = false;
+        customOpt.textContent = `Dia ${shortStr}`;
+      } else {
+        btn.classList.remove("has-date");
+        label.innerText = "";
+        customOpt.hidden = true;
+        customOpt.textContent = "Dia Específico";
+      }
+    }
+
+    function selectSpecificDate(dateIso, event) {
+      if (event) event.stopPropagation();
+      selectedCustomDate = dateIso;
+      selectedKpiPeriod = "custom";
+
+      updateToolbarCalendarButtonUI();
+      const filterDateEl = document.getElementById("filter-date");
+      if (filterDateEl) filterDateEl.value = "custom";
+
+      updateKPIs();
+      applyFilters();
+      closeToolbarCalendar();
+      closePeriodDropdown();
+    }
+
+    function clearCustomDateFilter(event) {
+      if (event) event.stopPropagation();
+      selectedCustomDate = null;
+      selectedKpiPeriod = "day";
+      updateToolbarCalendarButtonUI();
+      const filterDateEl = document.getElementById("filter-date");
+      if (filterDateEl) filterDateEl.value = "today";
+      closeToolbarCalendar();
+      updateKPIs();
+      applyFilters();
+    }
+
+    // Contadores de período (Dia, Semana, Mês, Dia Específico)
+    function getPeriodCounts() {
+      const today = new Date();
+      const todayIso = getLocalIsoDate(today);
+
+      const nextWeek = new Date(today);
+      nextWeek.setDate(today.getDate() + 7);
+      const nextWeekIso = getLocalIsoDate(nextWeek);
+
+      const currentYearMonth = todayIso.slice(0, 7); // "YYYY-MM"
+
+      const dayCount = allBookings.filter(b => b.dateIso === todayIso).length;
+      const weekCount = allBookings.filter(b => b.dateIso >= todayIso && b.dateIso <= nextWeekIso).length;
+      const monthCount = allBookings.filter(b => (b.dateIso || "").startsWith(currentYearMonth)).length;
+      const customCount = selectedCustomDate
+        ? allBookings.filter(b => b.dateIso === selectedCustomDate).length
+        : 0;
+
+      return { dayCount, weekCount, monthCount, customCount };
+    }
+
+    // Controle da Box Seletora de Período no Card KPI
+    function togglePeriodDropdown(event) {
+      if (event) event.stopPropagation();
+      const card = document.getElementById("kpi-period-card");
+      const btn = document.getElementById("kpi-period-btn");
+      const willOpen = !card.classList.contains("dropdown-open");
+      if (willOpen) {
+        closeToolbarCalendar();
+        const inlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+        const menu = document.getElementById("kpi-period-menu");
+        if (selectedKpiPeriod === "custom" && inlineWrap && menu) {
+          syncMiniCalMonthToDate("kpi", selectedCustomDate);
+          renderMiniCalendar("kpi");
+          inlineWrap.classList.add("is-open");
+          menu.classList.add("has-calendar-open");
+        }
+      }
+      card.classList.toggle("dropdown-open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    function closePeriodDropdown() {
+      const card = document.getElementById("kpi-period-card");
+      const btn = document.getElementById("kpi-period-btn");
+      const inlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+      const menu = document.getElementById("kpi-period-menu");
+      if (card) card.classList.remove("dropdown-open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (inlineWrap) inlineWrap.classList.remove("is-open");
+      if (menu) menu.classList.remove("has-calendar-open");
+    }
+
+    function selectKpiPeriod(period) {
+      selectedKpiPeriod = period;
+      selectedCustomDate = null;
+      updateToolbarCalendarButtonUI();
+
+      // Sincroniza o filtro de período da tabela para exibir as aulas escolhidas
+      const filterDateEl = document.getElementById("filter-date");
+      if (period === "day") filterDateEl.value = "today";
+      else if (period === "week") filterDateEl.value = "week";
+      else if (period === "month") filterDateEl.value = "month";
+
+      updateKPIs();
+      applyFilters();
+      closePeriodDropdown();
+    }
+
+    function onDateFilterChange() {
+      const val = document.getElementById("filter-date").value;
+      if (val !== "custom") {
+        selectedCustomDate = null;
+        updateToolbarCalendarButtonUI();
+      }
+      if (val === "today") selectedKpiPeriod = "day";
+      else if (val === "week") selectedKpiPeriod = "week";
+      else if (val === "month") selectedKpiPeriod = "month";
+      else if (val === "custom" && selectedCustomDate) selectedKpiPeriod = "custom";
+      else if (selectedKpiPeriod === "custom") selectedKpiPeriod = "day";
+
+      updateKPIs();
+      applyFilters();
+    }
+
+    // Atualiza os cartões de indicadores
+    function updateKPIs() {
+      const { dayCount, weekCount, monthCount, customCount } = getPeriodCounts();
+
+      const total = allBookings.length;
+      const pendingCount = allBookings.filter(b => b.status === "Pendente").length;
+      const confirmedCount = allBookings.filter(b => b.status === "Confirmado").length;
+      const doneCount = allBookings.filter(b => b.status === "Concluído").length;
+
+      const todayIso = getLocalIsoDate(new Date());
+      const tomorrowObj = new Date();
+      tomorrowObj.setDate(tomorrowObj.getDate() + 1);
+      const tomorrowIso = getLocalIsoDate(tomorrowObj);
+
+      let customTitle = "Dia Específico";
+      let customSub = "Escolha um dia no calendário";
+      if (selectedCustomDate) {
+        const shortStr = formatShortDayMonth(selectedCustomDate);
+        if (selectedCustomDate === todayIso) customTitle = "Aulas de Hoje";
+        else if (selectedCustomDate === tomorrowIso) customTitle = "Aulas de Amanhã";
+        else customTitle = `Aulas de ${shortStr}`;
+        customSub = `Agendamentos para ${formatWeekdayDate(selectedCustomDate)}`;
+      }
+
+      // Atualiza o Card de Período (Dia / Semana / Mês / Dia Específico)
+      const periodConfig = {
+        day: {
+          title: "Aulas de Hoje",
+          count: dayCount,
+          sub: "Agendamentos para a data de hoje"
+        },
+        week: {
+          title: "Aulas da Semana",
+          count: weekCount,
+          sub: "Agendamentos nos próximos 7 dias"
+        },
+        month: {
+          title: "Aulas do Mês",
+          count: monthCount,
+          sub: "Agendamentos no mês atual"
+        },
+        custom: {
+          title: customTitle,
+          count: customCount,
+          sub: customSub
+        }
+      };
+
+      const cfg = periodConfig[selectedKpiPeriod] || periodConfig.day;
+      document.getElementById("kpi-period-title").innerText = cfg.title;
+      document.getElementById("kpi-today").innerText = cfg.count;
+      document.getElementById("kpi-today-sub").innerText = cfg.sub;
+
+      // Atualiza os contadores e o destaque ativo dentro da box de seleção
+      document.getElementById("opt-count-day").innerText = dayCount;
+      document.getElementById("opt-count-week").innerText = weekCount;
+      document.getElementById("opt-count-month").innerText = monthCount;
+
+      const optLabelCustom = document.getElementById("opt-label-custom");
+      const optCountCustom = document.getElementById("opt-count-custom");
+      if (optLabelCustom && optCountCustom) {
+        if (selectedCustomDate) {
+          optLabelCustom.innerText = `Dia ${formatShortDayMonth(selectedCustomDate)}`;
+          optCountCustom.innerText = customCount;
+        } else {
+          optLabelCustom.innerText = "Dia Específico";
+          optCountCustom.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
+        }
+      }
+
+      document.querySelectorAll(".kpi-period-option").forEach(btn => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-period") === selectedKpiPeriod);
+      });
+
+      // Mantém os pontinhos de dias com aulas atualizados caso algum calendário esteja aberto
+      const toolbarWrap = document.getElementById("period-filter-wrap");
+      if (toolbarWrap && toolbarWrap.classList.contains("cal-open")) {
+        renderMiniCalendar("toolbar");
+      }
+      const kpiInlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+      if (kpiInlineWrap && kpiInlineWrap.classList.contains("is-open")) {
+        renderMiniCalendar("kpi");
+      }
+
+      document.getElementById("kpi-total").innerText = total;
+      const tabBookingsBadge = document.getElementById("tab-count-bookings");
+      if (tabBookingsBadge) tabBookingsBadge.innerText = total;
+      document.getElementById("kpi-pending").innerText = pendingCount;
+      document.getElementById("kpi-confirmed").innerText = confirmedCount;
+      document.getElementById("kpi-done").innerText = doneCount;
+    }
+
+    // Aplica os filtros e monta a tabela
+    function applyFilters() {
+      const searchVal = document.getElementById("filter-search").value.trim().toLowerCase();
+      const dateFilter = document.getElementById("filter-date").value;
+      const modalityFilter = document.getElementById("filter-modality").value;
+      const statusFilter = document.getElementById("filter-status").value;
+
+      const today = new Date();
+      const todayIso = getLocalIsoDate(today);
+
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const tomorrowIso = getLocalIsoDate(tomorrow);
+
+      const nextWeek = new Date(today);
+      nextWeek.setDate(today.getDate() + 7);
+      const nextWeekIso = getLocalIsoDate(nextWeek);
+
+      const currentYearMonth = todayIso.slice(0, 7);
+
+      const filtered = allBookings.filter(b => {
+        // Busca textual
+        if (searchVal) {
+          const matchName = (b.name || "").toLowerCase().includes(searchVal);
+          const matchPhone = (b.phone || "").toLowerCase().includes(searchVal);
+          const matchCode = (b.code || "").toLowerCase().includes(searchVal);
+          const matchMod = (b.modality || "").toLowerCase().includes(searchVal);
+          if (!matchName && !matchPhone && !matchCode && !matchMod) return false;
+        }
+
+        // Filtro de Data
+        if (dateFilter === "today") {
+          if (b.dateIso !== todayIso) return false;
+        } else if (dateFilter === "tomorrow") {
+          if (b.dateIso !== tomorrowIso) return false;
+        } else if (dateFilter === "week") {
+          if (b.dateIso < todayIso || b.dateIso > nextWeekIso) return false;
+        } else if (dateFilter === "month") {
+          if (!(b.dateIso || "").startsWith(currentYearMonth)) return false;
+        } else if (dateFilter === "custom" && selectedCustomDate) {
+          if (b.dateIso !== selectedCustomDate) return false;
+        }
+
+        // Filtro de Modalidade
+        if (modalityFilter !== "all") {
+          if (b.modality !== modalityFilter) return false;
+        }
+
+        // Filtro de Status
+        if (statusFilter !== "all") {
+          if (b.status !== statusFilter) return false;
+        }
+
+        return true;
+      });
+
+      renderTable(filtered);
+    }
+
+    // Monta o corpo da tabela com os agendamentos filtrados
+    function renderTable(bookings) {
+      const tbody = document.getElementById("students-tbody");
+      const emptyState = document.getElementById("empty-state");
+      const resultsCount = document.getElementById("results-count");
+
+      resultsCount.innerHTML = `Mostrando <strong>${bookings.length}</strong> de <strong>${allBookings.length}</strong> agendamentos`;
+
+      if (bookings.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.style.display = "flex";
+        return;
+      }
+
+      emptyState.style.display = "none";
+
+      let html = "";
+      bookings.forEach(b => {
+        const modClass = getModalityClass(b.modality);
+        const statusClass = getStatusClass(b.status);
+        const zapLink = buildStaffWhatsAppLink(b);
+
+        html += `
+          <tr data-id="${b.id}">
+            <!-- Horário & Data -->
+            <td>
+              <div class="cell-datetime">
+                <div class="time-badge">
+                  ${b.time}
+                  <span class="time-period-tag">${getTimePeriod(b.time)}</span>
+                </div>
+                <div class="date-display">${formatWeekdayDate(b.dateIso, b.dateDisplay)}</div>
+              </div>
+            </td>
+
+            <!-- Aluno(a) -->
+            <td>
+              <div class="cell-student">
+                <span class="student-name">${escapeHtml(b.name)}</span>
+                <span class="student-code">${b.code}</span>
+              </div>
+            </td>
+
+            <!-- Modalidade -->
+            <td>
+              <span class="modality-badge ${modClass}">
+                ${escapeHtml(b.modality)}
+              </span>
+            </td>
+
+            <!-- WhatsApp -->
+            <td>
+              <a href="${zapLink}" target="_blank" class="whatsapp-cell-btn" title="Abrir conversa no WhatsApp com o aluno">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.477-.15-.678.15-.2.301-.778.98-.954 1.18-.176.2-.351.226-.653.075-.301-.15-1.272-.469-2.423-1.496-.897-.799-1.503-1.786-1.68-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.237-.245-.588-.493-.508-.678-.518-.175-.01-.376-.01-.577-.01-.2 0-.527.075-.803.376s-1.054 1.03-1.054 2.515c0 1.485 1.08 2.921 1.23 3.122.151.2 2.126 3.246 5.15 4.553.72.31 1.282.495 1.72.634.724.23 1.382.197 1.902.12.58-.087 1.781-.728 2.032-1.431.251-.703.251-1.305.176-1.431-.076-.126-.277-.201-.578-.352z"/>
+                </svg>
+                ${escapeHtml(b.phone)}
+              </a>
+            </td>
+
+            <!-- Nível / Foco -->
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 3px; max-width: 220px;">
+                <span style="font-size: 11px; font-weight: 700; color: #ffffff;">${escapeHtml(b.experience || "Iniciante")}</span>
+                <span style="font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(b.goal || '')}">
+                  ${escapeHtml(b.goal || "Condicionamento e saúde")}
+                </span>
+              </div>
+            </td>
+
+            <!-- Status (Dropdown personalizado exclusivo Fit Up Academia) -->
+            <td>
+              <button type="button" class="status-dropdown-btn" data-booking-id="${b.id}" onclick="toggleStatusDropdown('${b.id}', this, event)" aria-haspopup="true" aria-expanded="false" title="Alterar status do agendamento">
+                <span class="status-dropdown-btn-left">
+                  <span class="status-dot-sm ${getStatusDotClass(b.status)}"></span>
+                  <span>${escapeHtml(b.status || 'Pendente')}</span>
+                </span>
+                <svg class="status-dropdown-chevron" width="11" height="11" viewBox="0 0 10 6" fill="none">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+
+            <!-- Ações -->
+            <td>
+              <div class="actions-group" style="justify-content: flex-end;">
+                <!-- Check-in Rápido -->
+                <button class="action-icon-btn btn-checkin" onclick="quickCheckIn('${b.id}')" title="Registrar Presença do Aluno (Check-in)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+
+                <!-- Ver Detalhes / Anotações -->
+                <button class="action-icon-btn" onclick="openDetailsModal('${b.id}')" title="Ver detalhes e anotações do aluno">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+
+                <!-- Excluir -->
+                <button class="action-icon-btn btn-delete" onclick="deleteBooking('${b.id}')" title="Excluir este agendamento">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    // 04. Utilitários de Estilo e Dados
+    function getModalityClass(mod) {
+      if (!mod) return "modality-musculacao";
+      const m = mod.toLowerCase();
+      if (m.includes("muscul")) return "modality-musculacao";
+      if (m.includes("func") || m.includes("hiit")) return "modality-funcional";
+      if (m.includes("muay") || m.includes("thai") || m.includes("luta")) return "modality-muaythai";
+      if (m.includes("zumba") || m.includes("dan")) return "modality-zumba";
+      if (m.includes("jump") || m.includes("step")) return "modality-jump";
+      if (m.includes("local") || m.includes("abdom") || m.includes("along") || m.includes("core")) return "modality-localizada";
+      return "modality-musculacao";
+    }
+
+    function getStatusClass(status) {
+      if (status === "Confirmado") return "status-confirmado";
+      if (status === "Concluído") return "status-concluido";
+      if (status === "Não Compareceu") return "status-faltou";
+      if (status === "Cancelado") return "status-cancelado";
+      return "status-pendente";
+    }
+
+    function getStatusDotClass(status) {
+      if (status === "Confirmado") return "dot-confirmado";
+      if (status === "Concluído") return "dot-concluido";
+      if (status === "Não Compareceu") return "dot-faltou";
+      if (status === "Cancelado") return "dot-cancelado";
+      return "dot-pendente";
+    }
+
+    const STATUS_OPTIONS = [
+      { value: "Pendente", label: "Pendente", dotClass: "dot-pendente" },
+      { value: "Confirmado", label: "Confirmado", dotClass: "dot-confirmado" },
+      { value: "Concluído", label: "Concluído", dotClass: "dot-concluido" },
+      { value: "Não Compareceu", label: "Não Compareceu", dotClass: "dot-faltou" },
+      { value: "Cancelado", label: "Cancelado", dotClass: "dot-cancelado" }
+    ];
+
+    let activeStatusTriggerBtn = null;
+    let activeStatusBookingId = null;
+
+    function toggleStatusDropdown(bookingId, btnEl, event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById("status-floating-menu");
+      if (!menu || !btnEl) return;
+
+      const isSameOpen = menu.classList.contains("is-open") && activeStatusBookingId === bookingId;
+      closeStatusDropdown();
+      if (isSameOpen) return;
+
+      closePeriodDropdown();
+      closeToolbarCalendar();
+
+      const item = allBookings.find(b => b.id === bookingId);
+      if (!item) return;
+
+      activeStatusBookingId = bookingId;
+      activeStatusTriggerBtn = btnEl;
+      btnEl.classList.add("is-open");
+      btnEl.setAttribute("aria-expanded", "true");
+
+      menu.innerHTML = `
+        <div class="status-floating-header">Alterar Status</div>
+        ${STATUS_OPTIONS.map(opt => {
+          const isSelected = (item.status || "Pendente") === opt.value;
+          return `
+            <button type="button" class="status-menu-opt ${isSelected ? "is-selected" : ""}" onclick="selectStatusOption('${bookingId}', '${opt.value}', event)" role="menuitem">
+              <span class="status-menu-opt-left">
+                <span class="status-dot-sm ${opt.dotClass}"></span>
+                <span>${opt.label}</span>
+              </span>
+              <svg class="status-menu-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          `;
+        }).join("")}
+      `;
+
+      // Posicionamento inteligente relativo ao botão (nunca cortado por overflow da tabela)
+      menu.style.visibility = "hidden";
+      menu.classList.add("is-open");
+      const btnRect = btnEl.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = btnRect.left;
+      if (left + menuRect.width > vw - 12) {
+        left = Math.max(12, btnRect.right - menuRect.width);
+      }
+      let top = btnRect.bottom + 6;
+      if (top + menuRect.height > vh - 12) {
+        top = Math.max(12, btnRect.top - menuRect.height - 6);
+      }
+
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+      menu.style.visibility = "";
+    }
+
+    function closeStatusDropdown() {
+      const menu = document.getElementById("status-floating-menu");
+      if (menu) menu.classList.remove("is-open");
+      if (activeStatusTriggerBtn) {
+        activeStatusTriggerBtn.classList.remove("is-open");
+        activeStatusTriggerBtn.setAttribute("aria-expanded", "false");
+        activeStatusTriggerBtn = null;
+      }
+      activeStatusBookingId = null;
+    }
+
+    function selectStatusOption(bookingId, newStatus, event) {
+      if (event) event.stopPropagation();
+      closeStatusDropdown();
+      changeStatus(bookingId, newStatus);
+    }
+
+    function getTimePeriod(time) {
+      if (!time) return "Tarde";
+      const hour = parseInt(time.split(":")[0], 10);
+      if (hour < 12) return "Manhã";
+      if (hour < 18) return "Tarde";
+      return "Noite";
+    }
+
+    function buildStaffWhatsAppLink(b) {
+      const cleanPhone = (b.phone || "").replace(/\D/g, "");
+      const fullPhone = cleanPhone.startsWith("55") ? cleanPhone : "55" + cleanPhone;
+
+      const msg = `Olá ${b.name}! 👋
+Aqui é da equipe da *Fit Up Academia* (Rua Paulino Cursi, 256 - Cidade São Mateus).
+
+Estamos entrando em contato para confirmar sua *Aula Experimental Gratuita* de *${b.modality}*:
+📅 Data: ${formatWeekdayDate(b.dateIso, b.dateDisplay)}
+⏰ Horário: ${b.time}
+🎟️ Código: ${b.code}
+
+Você confirma sua presença? Caso precise de alguma orientação especial ou tenha dúvidas sobre o que trazer para a aula, estamos à disposição! Te esperamos! 💪🏋️`;
+
+      return `https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str.replace(/[&<>"']/g, function (m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        })[m];
+      });
+    }
+
+    // 05. Ações Rápidas (Alterar Status, Check-in, Excluir)
+    function changeStatus(id, newStatus) {
+      const item = allBookings.find(b => b.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveBookings();
+      renderDashboard();
+      showToast(`Status de ${item.name} atualizado para ${newStatus}!`);
+    }
+
+    async function quickCheckIn(id) {
+      const item = allBookings.find(b => b.id === id);
+      if (!item) return;
+
+      const confirmed = await showAlvoConfirm({
+        variant: "success",
+        title: "Confirmar Presença",
+        messageHtml: `Deseja confirmar a presença de <strong>${escapeHtml(item.name)}</strong> na aula experimental?`,
+        detailHtml: `<strong>${escapeHtml(item.modality)}</strong> • ${escapeHtml(formatWeekdayDate(item.dateIso, item.dateDisplay))} às ${escapeHtml(item.time)}`,
+        confirmText: "Confirmar Aula",
+        cancelText: "Cancelar"
+      });
+
+      if (!confirmed) return;
+
+      item.status = "Concluído";
+      saveBookings();
+      renderDashboard();
+      showToast(`✅ Presença de ${item.name} confirmada com sucesso!`);
+    }
+
+    async function deleteBooking(id) {
+      const item = allBookings.find(b => b.id === id);
+      if (!item) return;
+
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Excluir Agendamento",
+        messageHtml: `Tem certeza que deseja excluir o agendamento de <strong>${escapeHtml(item.name)}</strong>?`,
+        detailHtml: `<strong>${escapeHtml(item.modality)}</strong> • ${escapeHtml(formatWeekdayDate(item.dateIso, item.dateDisplay))} às ${escapeHtml(item.time)}`,
+        confirmText: "Excluir",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
+        allBookings = allBookings.filter(b => b.id !== id);
+        saveBookings();
+        renderDashboard();
+        showToast(`Agendamento de ${item.name} removido.`);
+      }
+    }
+
+    function resetFilters() {
+      selectedCustomDate = null;
+      if (selectedKpiPeriod === "custom") selectedKpiPeriod = "day";
+      updateToolbarCalendarButtonUI();
+      closeToolbarCalendar();
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-date").value = "all";
+      document.getElementById("filter-modality").value = "all";
+      document.getElementById("filter-status").value = "all";
+      updateKPIs();
+      applyFilters();
+      showToast("Filtros redefinidos.");
+    }
+
+    // 06. Modal de Novo Agendamento Manual
+    function openNewBookingModal() {
+      const modal = document.getElementById("new-booking-modal");
+      modal.classList.add("is-open");
+      // Define a data padrão para hoje
+      document.getElementById("manual-date").value = getLocalIsoDate();
+      document.getElementById("manual-name").focus();
+    }
+
+    function closeNewBookingModal() {
+      document.getElementById("new-booking-modal").classList.remove("is-open");
+    }
+
+    function formatPhoneInput(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else {
+        input.value = v;
+      }
+    }
+
+    function handleManualBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("manual-name").value.trim();
+      const phone = document.getElementById("manual-phone").value.trim();
+      const modality = document.getElementById("manual-modality").value;
+      const dateVal = document.getElementById("manual-date").value;
+      const time = document.getElementById("manual-time").value;
+      const experience = document.getElementById("manual-experience").value;
+      const status = document.getElementById("manual-status").value;
+      const goal = document.getElementById("manual-goal").value.trim() || "Condicionamento físico e saúde";
+      const notes = document.getElementById("manual-notes").value.trim();
+
+      if (!name || !phone || !dateVal || !time) {
+        showAlvoAlert("Preencha todos os campos obrigatórios.", "Campos Obrigatórios");
+        return;
+      }
+
+      // Formatação da data para exibição (ex: Terça, 17 de Nov)
+      const dateDisplay = formatWeekdayDate(dateVal);
+
+      const randomCode = "#FITUP-" + Math.floor(1000 + Math.random() * 9000);
+
+      const newBooking = {
+        id: "fitup_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        code: randomCode,
+        name: name,
+        phone: phone,
+        modality: modality,
+        dateIso: dateVal,
+        dateDisplay: dateDisplay,
+        time: time,
+        experience: experience,
+        goal: goal,
+        status: status,
+        createdAt: new Date().toISOString(),
+        notes: notes
+      };
+
+      allBookings.unshift(newBooking);
+      saveBookings();
+      renderDashboard();
+      closeNewBookingModal();
+      document.getElementById("new-booking-form").reset();
+      showToast(`✅ Agendamento de ${name} cadastrado com sucesso!`);
+    }
+
+    // 07. Modal de Detalhes do Aluno & Anotações
+    function openDetailsModal(id) {
+      const item = allBookings.find(b => b.id === id);
+      if (!item) return;
+
+      currentSelectedStudentId = id;
+      document.getElementById("det-name").innerText = item.name;
+      document.getElementById("det-code").innerText = `Código do Voucher: ${item.code}`;
+      document.getElementById("det-modality").innerText = item.modality;
+      document.getElementById("det-datetime").innerText = `${formatWeekdayDate(item.dateIso, item.dateDisplay)} às ${item.time}`;
+      document.getElementById("det-phone").innerText = item.phone;
+      document.getElementById("det-experience").innerText = item.experience || "Iniciante";
+      document.getElementById("det-goal").innerText = item.goal || "Não informado";
+      document.getElementById("det-notes").value = item.notes || "";
+
+      // Badge de status
+      const statusPill = document.getElementById("det-status-pill");
+      statusPill.className = `status-pill ${getStatusClass(item.status)}`;
+      statusPill.innerHTML = `<span class="status-pill-dot"></span> ${item.status}`;
+
+      // Botão WhatsApp
+      document.getElementById("det-whatsapp-btn").href = buildStaffWhatsAppLink(item);
+
+      document.getElementById("details-modal").classList.add("is-open");
+    }
+
+    function closeDetailsModal() {
+      document.getElementById("details-modal").classList.remove("is-open");
+      currentSelectedStudentId = null;
+    }
+
+    function saveStudentNotes() {
+      if (!currentSelectedStudentId) return;
+      const item = allBookings.find(b => b.id === currentSelectedStudentId);
+      if (!item) return;
+
+      const notes = document.getElementById("det-notes").value.trim();
+      item.notes = notes;
+      saveBookings();
+      closeDetailsModal();
+      showToast(`Anotações de ${item.name} salvas com sucesso!`);
+    }
+
+    // 08. Exportação CSV (Excel UTF-8 BOM)
+    function exportToCSV() {
+      if (allBookings.length === 0) {
+        showAlvoAlert("Nenhum agendamento disponível para exportar.", "Lista Vazia", "info");
+        return;
+      }
+
+      let csv = "\uFEFF"; // BOM para o Excel ler caracteres acentuados corretamente em pt-BR
+      csv += "Código,Nome do Aluno,Telefone,Modalidade,Data da Aula,Horário,Experiência,Objetivo,Status,Observações\r\n";
+
+      allBookings.forEach(b => {
+        const row = [
+          `"${(b.code || '').replace(/"/g, '""')}"`,
+          `"${(b.name || '').replace(/"/g, '""')}"`,
+          `"${(b.phone || '').replace(/"/g, '""')}"`,
+          `"${(b.modality || '').replace(/"/g, '""')}"`,
+          `"${formatWeekdayDate(b.dateIso, b.dateDisplay).replace(/"/g, '""')}"`,
+          `"${(b.time || '').replace(/"/g, '""')}"`,
+          `"${(b.experience || '').replace(/"/g, '""')}"`,
+          `"${(b.goal || '').replace(/"/g, '""')}"`,
+          `"${(b.status || '').replace(/"/g, '""')}"`,
+          `"${(b.notes || '').replace(/"/g, '""')}"`,
+        ];
+        csv += row.join(",") + "\r\n";
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Fit Up Academia_Agendamentos_${getLocalIsoDate()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("📥 Planilha CSV exportada com sucesso!");
+    }
+
+    // 09. Impressão da Folha Diária
+    function printDailySheet() {
+      window.print();
+    }
+
+    // 10. Restaurar Demonstração e Limpar Dados
+    async function restoreDemoData() {
+      const confirmed = await showAlvoConfirm({
+        variant: "warning",
+        title: "Restaurar Demonstração",
+        messageHtml: "Deseja restaurar os agendamentos de teste de demonstração?",
+        detailHtml: "Os agendamentos de exemplo substituirão a lista atual salva neste navegador.",
+        confirmText: "Restaurar",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
+        allBookings = generateSeedData();
+        saveBookings();
+        renderDashboard();
+        showToast("Dados de demonstração restaurados.");
+      }
+    }
+
+    async function clearAllData() {
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Apagar Todos os Dados",
+        messageHtml: "Deseja apagar <strong>TODOS</strong> os agendamentos salvos?",
+        detailHtml: "Esta ação é permanente e não poderá ser desfeita.",
+        confirmText: "Apagar Tudo",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
+        allBookings = [];
+        saveBookings();
+        renderDashboard();
+        showToast("Todos os registros foram excluídos.");
+      }
+    }
+
+    // 11. Toast de Feedback Flutuante
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f96a24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      // Animação de entrada
+      setTimeout(() => toast.classList.add("show"), 10);
+
+      // Remoção automática após 3.5s
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 350);
+      }, 3500);
+    }
+  </script>
+</body>
+
+</html>
