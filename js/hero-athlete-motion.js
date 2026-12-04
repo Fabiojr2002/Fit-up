@@ -190,6 +190,8 @@
   var startTime = performance.now();
   var manualPhase = null;
   var isVisible = true;
+  var isScrolling = false;
+  var scrollPauseTimer = null;
   var ready = false;
 
   function renderFrame(phase) {
@@ -212,7 +214,7 @@
   }
 
   function tick(now) {
-    if (isVisible && ready) {
+    if (isVisible && !isScrolling && ready) {
       var phase = manualPhase !== null
         ? manualPhase
         : (((now - startTime) % LOOP_DURATION_MS) / LOOP_DURATION_MS);
@@ -238,14 +240,27 @@
     requestAnimationFrame(tick);
   }
 
-  // Pause rendering when hero is covered by lower sections (sticky curtain) to save GPU
+  // Pause rendering when hero is covered or while actively scrolling (frees 100% mobile GPU for 60fps scroll)
   var heroEl = document.getElementById('hero');
   function updateVisibility() {
-    var limit = heroEl ? heroEl.offsetHeight + 120 : 1200;
-    isVisible = (window.scrollY || window.pageYOffset || 0) < limit;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var heroH = heroEl ? heroEl.offsetHeight : 900;
+    var isMobile = window.innerWidth <= 767;
+    var limit = isMobile ? Math.min(heroH * 0.72, 620) : (heroH + 80);
+    isVisible = sy < limit;
+
+    if (isMobile) {
+      isScrolling = true;
+      if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
+      scrollPauseTimer = setTimeout(function () {
+        isScrolling = false;
+      }, 140);
+    }
   }
   window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
   updateVisibility();
+  isScrolling = false;
 
   // Expose debug/inspection hook for exact frame verification
   window.__fitupAthleteAnim = {

@@ -1144,11 +1144,17 @@
     padding-right: 18px !important;
   }
 
-  /* Barra de navegação mobile mais compacta e sem cortar o botão de menu ao rolar */
+  /* Barra de navegação mobile mais compacta, leve (sem backdrop-filter pesado no scroll) e sem cortar o menu */
   .navbar.w-nav,
   .navbar.w-nav.navbar-scrolled {
     padding-top: 8px !important;
     padding-bottom: 8px !important;
+  }
+
+  .navbar.w-nav.navbar-scrolled {
+    background-color: rgba(12, 8, 6, 0.96) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   .navbar.w-nav .container.navbar-container,
@@ -1753,7 +1759,9 @@
   .section-modalidades .sf-modalidade-card {
     transition: none !important;
     transform-origin: center top !important;
-    will-change: transform, opacity, filter !important;
+    will-change: transform, opacity !important;
+    contain: layout paint style !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45) !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
   }

@@ -497,7 +497,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Muscula%C3%A7%C3%A3o" data-modality="Musculação" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Musculação">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-musculacao.jpg" alt="Musculação - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-musculacao.jpg" alt="Musculação - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -519,7 +519,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Treinamento%20Funcional%20%26%20HIIT" data-modality="Treinamento Funcional & HIIT" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Treinamento Funcional e HIIT">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-funcional.jpg" alt="Treinamento Funcional e HIIT - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-funcional.jpg" alt="Treinamento Funcional e HIIT - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -541,7 +541,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Muay%20Thai" data-modality="Muay Thai" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Muay Thai">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/estrutura/estrutura-3.jpg" alt="Muay Thai - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/estrutura/estrutura-3.jpg" alt="Muay Thai - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -563,7 +563,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Zumba%20%26%20Dan%C3%A7a%20Livre" data-modality="Zumba & Dança Livre" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Zumba e Dança Livre">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-zumba.jpg" alt="Zumba e Dança Livre - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-zumba.jpg" alt="Zumba e Dança Livre - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -585,7 +585,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Jump%20%26%20Step" data-modality="Jump & Step" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Jump e Step">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-ritbox.jpg" alt="Jump e Step - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-ritbox.jpg" alt="Jump e Step - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -607,7 +607,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="./agendamento.html?modalidade=Localizada%2C%20Abdominais%20%26%20Alongamento" data-modality="Localizada, Abdominais & Alongamento" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Localizada, Abdominais e Alongamento">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-pilates.jpg" alt="Localizada, Abdominais e Alongamento - Fit Up Academia" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-pilates.jpg" alt="Localizada, Abdominais e Alongamento - Fit Up Academia" class="sf-card-bg-img" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -2305,83 +2305,117 @@
       }
     })();
   </script>
-  <!-- Script 5: Sincronização Mobile de Modalidades (Empilhamento Smart Fit sem tremer + fade intenso nos cards anteriores) -->
+  <!-- Script 5: Sincronização Mobile de Modalidades (100% Compositor GPU — sem filter, sem travar ao subir/descer) -->
   <script id="alvo-modalidades-unpin-sync">
     (function () {
       var ticking = false;
+      var sectionEl = null;
       var titleEl = null;
       var items = null;
       var innerCards = null;
+      var lastTitleStr = '';
+      var lastOp = [];
+      var lastTr = [];
+      var lastVis = [];
 
       function cacheNodes() {
-        titleEl = document.querySelector('.section-modalidades .service-title-wrap');
-        items = Array.prototype.slice.call(document.querySelectorAll('.section-modalidades .service-co-item'));
+        sectionEl = document.querySelector('.section-modalidades');
+        titleEl = sectionEl ? sectionEl.querySelector('.service-title-wrap') : null;
+        items = sectionEl ? Array.prototype.slice.call(sectionEl.querySelectorAll('.service-co-item')) : [];
         innerCards = items.map(function (it) { return it.querySelector('.sf-modalidade-card') || it; });
+      }
+
+      function resetAll() {
+        if (titleEl && lastTitleStr) {
+          titleEl.style.transform = '';
+          lastTitleStr = '';
+        }
+        for (var d = 0; d < items.length; d++) {
+          if (items[d].style.opacity) items[d].style.opacity = '';
+          var c = innerCards[d];
+          if (c) {
+            if (lastOp[d]) { c.style.opacity = ''; lastOp[d] = ''; }
+            if (lastTr[d]) { c.style.transform = ''; lastTr[d] = ''; }
+            if (lastVis[d]) { c.style.visibility = ''; lastVis[d] = ''; }
+            if (c.style.filter) c.style.filter = '';
+          }
+        }
       }
 
       function updateModalidadesSync() {
         ticking = false;
-        if (!titleEl || !items || !items.length) cacheNodes();
-        if (!titleEl || !items.length) return;
+        if (!items || !items.length) cacheNodes();
+        if (!titleEl || !items.length || !sectionEl) return;
 
         if (window.innerWidth > 767) {
-          if (titleEl.style.transform) titleEl.style.transform = '';
-          for (var d = 0; d < items.length; d++) {
-            if (items[d].style.opacity) items[d].style.opacity = '';
-            if (innerCards[d]) {
-              if (innerCards[d].style.opacity) innerCards[d].style.opacity = '';
-              if (innerCards[d].style.transform) innerCards[d].style.transform = '';
-              if (innerCards[d].style.filter) innerCards[d].style.filter = '';
-            }
-          }
+          resetAll();
           return;
         }
 
-        // 1. Lê todas as posições em um único lote (evita layout thrashing / tremor)
-        var rects = new Array(items.length);
-        for (var r = 0; r < items.length; r++) {
+        // Ignora processamento quando a seção está totalmente fora da tela (zero CPU/GPU desperdiçado)
+        var secRect = sectionEl.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (secRect.bottom < -120 || secRect.top > vh + 120) {
+          return;
+        }
+
+        // 1. Lê todas as posições em um único lote (zero layout thrashing)
+        var numCards = items.length;
+        var rects = new Array(numCards);
+        for (var r = 0; r < numCards; r++) {
           rects[r] = items[r].getBoundingClientRect();
         }
 
-        // 2. Desfixa e sobe o título em sincronia exata sub-pixel (sem tremor de arredondamento)
-        var firstStickyTop = 232;
+        // 2. Desfixa o título SOMENTE quando o último card começa a subir para fora (sem salto ao subir/descer os cards)
         var lastStickyTop = 272;
-        var diff = Math.min(0, rects[0].top - firstStickyTop, rects[rects.length - 1].top - lastStickyTop);
-        if (diff < -0.25) {
-          titleEl.style.transform = 'translate3d(0,' + diff.toFixed(2) + 'px,0)';
-        } else if (titleEl.style.transform) {
-          titleEl.style.transform = '';
+        var diff = Math.min(0, rects[numCards - 1].top - lastStickyTop);
+        var nextTitleStr = diff < -0.5 ? ('translate3d(0,' + diff.toFixed(1) + 'px,0)') : '';
+        if (nextTitleStr !== lastTitleStr) {
+          titleEl.style.transform = nextTitleStr;
+          lastTitleStr = nextTitleStr;
         }
 
-        // 3. Efeito Smart Fit intenso nos cards anteriores: escala para trás, escurece e some suavemente
-        // Aplicado apenas no card interno (.sf-modalidade-card) sem alterar a caixa sticky do pai (zero tremor!)
-        var numCards = items.length;
+        // 3. Efeito Smart Fit ultra-leve (apenas opacity + transform no compositor GPU, ZERO filter/blur)
         for (var i = 0; i < numCards; i++) {
           var card = innerCards[i];
           if (!card) continue;
-          if (items[i].style.opacity) items[i].style.opacity = '';
 
           if (i === numCards - 1) {
-            card.style.opacity = '1';
-            card.style.transform = 'translate3d(0,0,0) scale(1)';
-            card.style.filter = 'brightness(1)';
+            if (lastOp[i] !== '1') { card.style.opacity = '1'; lastOp[i] = '1'; }
+            if (lastTr[i] !== '') { card.style.transform = ''; lastTr[i] = ''; }
+            if (lastVis[i] !== 'visible') { card.style.visibility = 'visible'; lastVis[i] = 'visible'; }
             continue;
           }
 
           var cur = rects[i];
           var next = rects[i + 1];
           var cardHeight = cur.height || 340;
-          var rawOverlap = Math.max(0, Math.min(1, (cur.bottom - next.top) / (cardHeight * 0.92)));
-          // Curva suave estilo Smart Fit: começa cedo e desaparece por completo antes do próximo card terminar de cobrir
-          var eased = rawOverlap * rawOverlap * (3 - 2 * rawOverlap);
-          var opacity = Math.max(0, 1 - (eased * 1.12));
-          var scale = 1 - (eased * 0.14);
-          var liftY = -(eased * 18);
-          var bright = 1 - (eased * 0.65);
+          var raw = Math.max(0, Math.min(1, (cur.bottom - next.top) / (cardHeight * 0.88)));
+          var eased = raw * raw * (3 - 2 * raw);
 
-          card.style.opacity = opacity.toFixed(3);
-          card.style.transform = 'translate3d(0,' + liftY.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
-          card.style.filter = 'brightness(' + bright.toFixed(3) + ')';
+          var opVal = Math.max(0, 1 - (eased * 1.15));
+          var opStr = opVal < 0.01 ? '0' : (opVal > 0.995 ? '1' : opVal.toFixed(2));
+          var visStr = opVal < 0.01 ? 'hidden' : 'visible';
+
+          var trStr = '';
+          if (eased > 0.005) {
+            var scale = (1 - (eased * 0.14)).toFixed(3);
+            var liftY = (-(eased * 16)).toFixed(1);
+            trStr = 'translate3d(0,' + liftY + 'px,0) scale(' + scale + ')';
+          }
+
+          if (opStr !== lastOp[i]) {
+            card.style.opacity = opStr;
+            lastOp[i] = opStr;
+          }
+          if (trStr !== lastTr[i]) {
+            card.style.transform = trStr;
+            lastTr[i] = trStr;
+          }
+          if (visStr !== lastVis[i]) {
+            card.style.visibility = visStr;
+            lastVis[i] = visStr;
+          }
         }
       }
 
