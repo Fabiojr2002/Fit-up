@@ -83,7 +83,7 @@
 .hero-cross.br { bottom: 26px; right: max(4vw, 32px); transform: translate(50%, 0); }
 
 /* Marca d'água monumental "FIT UP" ATRÁS da atleta
-   Textura diagonal fina animada (deslizamento contínuo + expansão suave) restrita às letras */
+   Cinza fosco limpo com degradê suave para baixo (igual à versão mobile, sem efeitos internos) */
 .hero-fitup-watermark {
   position: absolute;
   top: clamp(98px, 14.5vh, 152px);
@@ -98,39 +98,15 @@
   letter-spacing: -0.015em;
   word-spacing: -0.06em;
   text-transform: uppercase;
-  background-image:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 242, 228, 0.13) 0%,
-      rgba(255, 242, 228, 0.13) 13%,
-      rgba(56, 16, 4, 0.085) 16%,
-      rgba(56, 16, 4, 0.085) 47%,
-      rgba(255, 242, 228, 0.13) 50%
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 246, 236, 0.065) 0%,
-      rgba(255, 246, 236, 0.065) 10%,
-      transparent 16%,
-      transparent 44%,
-      rgba(255, 246, 236, 0.065) 50%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 244, 232, 0.2) 0%,
-      rgba(255, 206, 166, 0.1) 58%,
-      rgba(82, 22, 4, 0.14) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 238, 220, 0.36) 0%,
-      rgba(255, 198, 154, 0.27) 34%,
-      rgba(176, 68, 20, 0.28) 66%,
-      rgba(66, 18, 4, 0.38) 100%
-    );
-  background-size: 10px 10px, 24px 24px, 100% 100%, 100% 100%;
-  background-position: 0px 0px, 0px 0px, 0% 0%, 0% 0%;
-  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-image: linear-gradient(
+    180deg,
+    rgba(242, 238, 235, 0.28) 0%,
+    rgba(218, 212, 208, 0.17) 56%,
+    rgba(175, 168, 164, 0.05) 100%
+  );
+  background-size: 100% 100%;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -138,34 +114,7 @@
   pointer-events: none;
   user-select: none;
   z-index: 2;
-  animation:
-    fitup-watermark-drift 18s linear infinite,
-    fitup-watermark-breathe 18s ease-in-out infinite;
-}
-
-@keyframes fitup-watermark-drift {
-  0% {
-    background-position: 0px 0px, 0px 0px, 0% 0%, 0% 0%;
-  }
-  100% {
-    /* Múltiplos exatos de 10px e 24px para loop 100% contínuo sem salto */
-    background-position: 40px -40px, -24px 24px, 0% 0%, 0% 0%;
-  }
-}
-
-@keyframes fitup-watermark-breathe {
-  0%, 100% {
-    background-size: 10px 10px, 24px 24px, 100% 100%, 100% 100%;
-  }
-  50% {
-    background-size: 12.6px 12.6px, 30px 30px, 100% 100%, 100% 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-fitup-watermark {
-    animation: none;
-  }
+  animation: none;
 }
 
 /* Camada da Atleta recortada EM FRENTE à tipografia FIT UP */
