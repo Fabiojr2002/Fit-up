@@ -1134,8 +1134,8 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    height: 100dvh;
-    min-height: 100dvh;
+    height: 100svh;
+    min-height: 100svh;
   }
 
   /* Logo da Fit Up maior na barra de navegação mobile */
@@ -1241,7 +1241,7 @@
   /* Marca d'água "FIT UP" grande até próximo às bordas, cinza fosco em degradê suave (sem listras no mobile) */
   .hero-fitup-watermark {
     top: auto;
-    bottom: clamp(268px, 33dvh, 322px);
+    bottom: clamp(268px, 33svh, 322px);
     font-size: clamp(10.2rem, 53vw, 13.4rem);
     line-height: 0.85;
     letter-spacing: -0.025em;
@@ -1265,7 +1265,7 @@
   .hero-athlete-cutout-wrap {
     left: 55%;
     bottom: 0;
-    height: clamp(540px, 73dvh, 650px);
+    height: clamp(540px, 73svh, 650px);
     max-height: none;
     opacity: 1;
     z-index: 3;
@@ -1734,44 +1734,86 @@
 
 
 /* ==========================================================================
-   MODALIDADES MOBILE: EMPILHAMENTO SMART FIT SEM TREMOR + FADE INTENSO
+   MODALIDADES MOBILE: STICKY 100% NATIVO (ZERO TRANSFORM / ZERO TREMOR iOS & ANDROID)
+   + VÉU DE FADE INTERNO ESTILO SMART FIT
    ========================================================================== */
 @media screen and (max-width: 767px) {
   .section-modalidades .service-title-wrap {
+    position: -webkit-sticky !important;
+    position: sticky !important;
     top: 82px !important;
+    z-index: 30 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
     padding-top: 6px !important;
-    padding-bottom: 10px !important;
-    margin-bottom: 14px !important;
-    will-change: transform !important;
-    backface-visibility: hidden !important;
+    padding-bottom: 415px !important;
+    margin-bottom: 0px !important;
+    pointer-events: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .section-modalidades .service-co-list {
+    display: block !important;
+    position: relative !important;
+    overflow: visible !important;
+    margin-top: -401px !important;
   }
 
   .section-modalidades .service-co-list::after {
-    height: 150px !important;
+    content: "" !important;
+    display: block !important;
+    height: 24px !important;
+    width: 100% !important;
+    clear: both !important;
   }
 
+  /* IMPORTANTE: nunca aplicar transform/opacity/will-change no wrapper sticky (elimina travamento ao subir/descer no celular) */
   .section-modalidades .service-co-item {
-    margin-bottom: 86px !important;
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    margin-bottom: 84px !important;
+    max-width: 420px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     will-change: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
 
+  .section-modalidades .service-co-item:nth-child(1) { top: 232px !important; z-index: 10 !important; }
+  .section-modalidades .service-co-item:nth-child(2) { top: 240px !important; z-index: 11 !important; }
+  .section-modalidades .service-co-item:nth-child(3) { top: 248px !important; z-index: 12 !important; }
+  .section-modalidades .service-co-item:nth-child(4) { top: 256px !important; z-index: 13 !important; }
+  .section-modalidades .service-co-item:nth-child(5) { top: 264px !important; z-index: 14 !important; }
+  .section-modalidades .service-co-item:nth-child(6) { top: 272px !important; z-index: 15 !important; margin-bottom: 0px !important; }
+
+  /* Sem transform/3D dentro de position:sticky; fade intenso via véu interno (#0f0503) */
   .section-modalidades .sf-modalidade-card {
+    height: 345px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.4) !important;
     transition: none !important;
-    transform-origin: center top !important;
-    will-change: transform, opacity !important;
-    contain: layout paint style !important;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45) !important;
-    backface-visibility: hidden !important;
-    -webkit-backface-visibility: hidden !important;
+    transform: none !important;
+    will-change: auto !important;
   }
 
-  .section-modalidades .service-co-item:nth-child(1) { top: 232px !important; }
-  .section-modalidades .service-co-item:nth-child(2) { top: 240px !important; }
-  .section-modalidades .service-co-item:nth-child(3) { top: 248px !important; }
-  .section-modalidades .service-co-item:nth-child(4) { top: 256px !important; }
-  .section-modalidades .service-co-item:nth-child(5) { top: 264px !important; }
-  .section-modalidades .service-co-item:nth-child(6) { top: 272px !important; margin-bottom: 0px !important; }
+  .section-modalidades .sf-card-fade-veil {
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: #0f0503 !important;
+    opacity: 0;
+    pointer-events: none !important;
+    z-index: 6 !important;
+  }
+
+  .section-modalidades .sf-card-bg-img {
+    transition: none !important;
+  }
 }
 
 

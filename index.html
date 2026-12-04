@@ -2305,131 +2305,143 @@
       }
     })();
   </script>
-  <!-- Script 5: Sincronização Mobile de Modalidades (100% Compositor GPU — sem filter, sem travar ao subir/descer) -->
+  <!-- Script 5: Fade intenso Smart Fit nos cards de Modalidades no Mobile (Zero getBoundingClientRect no scroll / 100% iOS & Android Safe) -->
   <script id="alvo-modalidades-unpin-sync">
     (function () {
       var ticking = false;
-      var sectionEl = null;
-      var titleEl = null;
-      var items = null;
-      var innerCards = null;
-      var lastTitleStr = '';
-      var lastOp = [];
-      var lastTr = [];
-      var lastVis = [];
+      var sectionEl = document.querySelector('.section-modalidades');
+      var stickyItems = Array.prototype.slice.call(document.querySelectorAll('.section-modalidades .service-co-item'));
+      var innerCards = stickyItems.map(function (item) {
+        return item.querySelector('.sf-modalidade-card');
+      });
 
-      function cacheNodes() {
-        sectionEl = document.querySelector('.section-modalidades');
-        titleEl = sectionEl ? sectionEl.querySelector('.service-title-wrap') : null;
-        items = sectionEl ? Array.prototype.slice.call(sectionEl.querySelectorAll('.service-co-item')) : [];
-        innerCards = items.map(function (it) { return it.querySelector('.sf-modalidade-card') || it; });
+      // Cria um véu de fade interno (#0f0503) em cada card (exceto o último) para efeito Smart Fit intenso sem alpha-blending nem transform dentro de sticky
+      var fadeVeils = innerCards.map(function (card, idx) {
+        if (!card || idx === innerCards.length - 1) return null;
+        var existing = card.querySelector('.sf-card-fade-veil');
+        if (existing) return existing;
+        var veil = document.createElement('div');
+        veil.className = 'sf-card-fade-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        card.appendChild(veil);
+        return veil;
+      });
+
+      var lastVeilOpacities = fadeVeils.map(function () { return -1; });
+      var metrics = null;
+
+      // Calcula posições naturais estáticas APENAS no carregamento / resize (ZERO leitura de layout durante o scroll!)
+      function measureStaticMetrics() {
+        if (!sectionEl || stickyItems.length === 0 || window.innerWidth > 767) {
+          metrics = null;
+          return;
+        }
+        var listEl = sectionEl.querySelector('.service-co-list');
+        if (!listEl) return;
+
+        var listDocTop = 0;
+        var node = listEl;
+        while (node) {
+          listDocTop += node.offsetTop || 0;
+          node = node.offsetParent;
+        }
+
+        var cardHeight = (innerCards[0] && innerCards[0].offsetHeight) || 345;
+        var itemMarginBottom = 84;
+        var step = cardHeight + itemMarginBottom;
+        var stickyTops = [];
+        var naturalTops = [];
+
+        for (var i = 0; i < stickyItems.length; i++) {
+          var st = parseFloat(window.getComputedStyle(stickyItems[i]).top);
+          stickyTops.push(isNaN(st) ? (232 + i * 8) : st);
+          naturalTops.push(listDocTop + i * step);
+        }
+
+        metrics = {
+          secStart: listDocTop - 400,
+          secEnd: listDocTop + listEl.offsetHeight + 400,
+          cardHeight: cardHeight,
+          stickyTops: stickyTops,
+          naturalTops: naturalTops
+        };
       }
 
-      function resetAll() {
-        if (titleEl && lastTitleStr) {
-          titleEl.style.transform = '';
-          lastTitleStr = '';
-        }
-        for (var d = 0; d < items.length; d++) {
-          if (items[d].style.opacity) items[d].style.opacity = '';
-          var c = innerCards[d];
-          if (c) {
-            if (lastOp[d]) { c.style.opacity = ''; lastOp[d] = ''; }
-            if (lastTr[d]) { c.style.transform = ''; lastTr[d] = ''; }
-            if (lastVis[d]) { c.style.visibility = ''; lastVis[d] = ''; }
-            if (c.style.filter) c.style.filter = '';
+      function resetDesktop() {
+        for (var i = 0; i < fadeVeils.length; i++) {
+          if (fadeVeils[i] && lastVeilOpacities[i] !== 0) {
+            fadeVeils[i].style.opacity = '0';
+            lastVeilOpacities[i] = 0;
+          }
+          if (innerCards[i]) {
+            if (innerCards[i].style.opacity) innerCards[i].style.opacity = '';
+            if (innerCards[i].style.transform) innerCards[i].style.transform = '';
           }
         }
       }
 
       function updateModalidadesSync() {
         ticking = false;
-        if (!items || !items.length) cacheNodes();
-        if (!titleEl || !items.length || !sectionEl) return;
+        if (!sectionEl || stickyItems.length === 0) return;
 
         if (window.innerWidth > 767) {
-          resetAll();
+          resetDesktop();
           return;
         }
 
-        // Ignora processamento quando a seção está totalmente fora da tela (zero CPU/GPU desperdiçado)
-        var secRect = sectionEl.getBoundingClientRect();
-        var vh = window.innerHeight || 800;
-        if (secRect.bottom < -120 || secRect.top > vh + 120) {
+        if (!metrics) {
+          measureStaticMetrics();
+          if (!metrics) return;
+        }
+
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (scrollY + window.innerHeight < metrics.secStart || scrollY > metrics.secEnd) {
           return;
         }
 
-        // 1. Lê todas as posições em um único lote (zero layout thrashing)
-        var numCards = items.length;
-        var rects = new Array(numCards);
-        for (var r = 0; r < numCards; r++) {
-          rects[r] = items[r].getBoundingClientRect();
-        }
+        var numCards = stickyItems.length;
+        var h = metrics.cardHeight;
 
-        // 2. Desfixa o título SOMENTE quando o último card começa a subir para fora (sem salto ao subir/descer os cards)
-        var lastStickyTop = 272;
-        var diff = Math.min(0, rects[numCards - 1].top - lastStickyTop);
-        var nextTitleStr = diff < -0.5 ? ('translate3d(0,' + diff.toFixed(1) + 'px,0)') : '';
-        if (nextTitleStr !== lastTitleStr) {
-          titleEl.style.transform = nextTitleStr;
-          lastTitleStr = nextTitleStr;
-        }
+        for (var i = 0; i < numCards - 1; i++) {
+          var veil = fadeVeils[i];
+          if (!veil) continue;
 
-        // 3. Efeito Smart Fit ultra-leve (apenas opacity + transform no compositor GPU, ZERO filter/blur)
-        for (var i = 0; i < numCards; i++) {
-          var card = innerCards[i];
-          if (!card) continue;
+          // Posições exatas calculadas por aritmética pura de scrollY (zero getBoundingClientRect!)
+          var curScreenTop = Math.max(metrics.stickyTops[i], metrics.naturalTops[i] - scrollY);
+          var nextScreenTop = Math.max(metrics.stickyTops[i + 1], metrics.naturalTops[i + 1] - scrollY);
+          var curScreenBottom = curScreenTop + h;
 
-          if (i === numCards - 1) {
-            if (lastOp[i] !== '1') { card.style.opacity = '1'; lastOp[i] = '1'; }
-            if (lastTr[i] !== '') { card.style.transform = ''; lastTr[i] = ''; }
-            if (lastVis[i] !== 'visible') { card.style.visibility = 'visible'; lastVis[i] = 'visible'; }
-            continue;
-          }
+          var overlap = Math.max(0, Math.min(1, (curScreenBottom - nextScreenTop) / h));
+          // Efeito Smart Fit intenso: o card debaixo some rápido e quase por completo (até 95%) conforme o próximo sobe
+          var targetVeil = overlap <= 0.01 ? 0 : Math.min(0.95, Math.pow(overlap, 0.72) * 1.18);
+          targetVeil = Math.round(targetVeil * 100) / 100;
 
-          var cur = rects[i];
-          var next = rects[i + 1];
-          var cardHeight = cur.height || 340;
-          var raw = Math.max(0, Math.min(1, (cur.bottom - next.top) / (cardHeight * 0.88)));
-          var eased = raw * raw * (3 - 2 * raw);
-
-          var opVal = Math.max(0, 1 - (eased * 1.15));
-          var opStr = opVal < 0.01 ? '0' : (opVal > 0.995 ? '1' : opVal.toFixed(2));
-          var visStr = opVal < 0.01 ? 'hidden' : 'visible';
-
-          var trStr = '';
-          if (eased > 0.005) {
-            var scale = (1 - (eased * 0.14)).toFixed(3);
-            var liftY = (-(eased * 16)).toFixed(1);
-            trStr = 'translate3d(0,' + liftY + 'px,0) scale(' + scale + ')';
-          }
-
-          if (opStr !== lastOp[i]) {
-            card.style.opacity = opStr;
-            lastOp[i] = opStr;
-          }
-          if (trStr !== lastTr[i]) {
-            card.style.transform = trStr;
-            lastTr[i] = trStr;
-          }
-          if (visStr !== lastVis[i]) {
-            card.style.visibility = visStr;
-            lastVis[i] = visStr;
+          if (lastVeilOpacities[i] !== targetVeil) {
+            veil.style.opacity = String(targetVeil);
+            lastVeilOpacities[i] = targetVeil;
           }
         }
       }
 
-      function onScrollOrResize() {
+      function onScroll() {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(updateModalidadesSync);
         }
       }
 
-      window.addEventListener('scroll', onScrollOrResize, { passive: true });
-      window.addEventListener('resize', onScrollOrResize, { passive: true });
-      window.addEventListener('orientationchange', onScrollOrResize, { passive: true });
-      window.addEventListener('load', onScrollOrResize, { passive: true });
+      function onResize() {
+        measureStaticMetrics();
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(onResize, 150);
+      }, { passive: true });
+      window.addEventListener('load', onResize, { passive: true });
+      measureStaticMetrics();
       updateModalidadesSync();
     })();
   </script>
