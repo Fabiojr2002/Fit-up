@@ -1144,20 +1144,92 @@
     padding-right: 18px !important;
   }
 
+  /* Barra de navegação mobile mais compacta e sem cortar o botão de menu ao rolar */
+  .navbar.w-nav,
+  .navbar.w-nav.navbar-scrolled {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .navbar.w-nav .container.navbar-container,
+  .navbar.w-nav .w-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .navbar.w-nav .navbar-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .navbar.w-nav .navbar-logo-link {
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+
   .navbar.w-nav .navbar-logo-link .fitup-nav-logo-img {
-    height: 52px !important;
-    max-height: 56px !important;
-    max-width: 198px !important;
+    height: 36px !important;
+    max-height: 38px !important;
+    max-width: 118px !important;
+    width: auto !important;
+  }
+
+  .navbar.w-nav .nav-button-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
+  .navbar.w-nav .nav-button-wrap {
+    flex-shrink: 0 !important;
+  }
+
+  .navbar.w-nav .fitup-nav-comecar-btn {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.35px !important;
+    white-space: nowrap !important;
+  }
+
+  .navbar.w-nav .menu-button.w-nav-button,
+  .navbar.w-nav #radial-menu-trigger {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .navbar.w-nav .custom-hamburger-ball {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
   }
 
   .hero-grid-line-top {
-    top: 82px;
+    top: 62px;
   }
 
   .hero-cross.tl,
   .hero-cross.tc,
   .hero-cross.tr {
-    top: 82px;
+    top: 62px;
   }
 
   /* Marca d'água "FIT UP" grande até próximo às bordas, cinza fosco em degradê suave (sem listras no mobile) */
@@ -1656,31 +1728,42 @@
 
 
 /* ==========================================================================
-   MODALIDADES MOBILE: RESPIRO ENTRE TÍTULO E CARDS EMPILHADOS (SEM CONFLITO)
+   MODALIDADES MOBILE: EMPILHAMENTO SMART FIT SEM TREMOR + FADE INTENSO
    ========================================================================== */
 @media screen and (max-width: 767px) {
   .section-modalidades .service-title-wrap {
-    top: 108px !important;
-    padding-top: 8px !important;
+    top: 82px !important;
+    padding-top: 6px !important;
     padding-bottom: 10px !important;
-    margin-bottom: 16px !important;
+    margin-bottom: 14px !important;
     will-change: transform !important;
+    backface-visibility: hidden !important;
   }
 
   .section-modalidades .service-co-list::after {
-    height: 160px !important;
+    height: 150px !important;
   }
 
   .section-modalidades .service-co-item {
-    margin-bottom: 84px !important;
+    margin-bottom: 86px !important;
+    will-change: auto !important;
+    transition: none !important;
   }
 
-  .section-modalidades .service-co-item:nth-child(1) { top: 276px !important; }
-  .section-modalidades .service-co-item:nth-child(2) { top: 286px !important; }
-  .section-modalidades .service-co-item:nth-child(3) { top: 296px !important; }
-  .section-modalidades .service-co-item:nth-child(4) { top: 306px !important; }
-  .section-modalidades .service-co-item:nth-child(5) { top: 316px !important; }
-  .section-modalidades .service-co-item:nth-child(6) { top: 326px !important; margin-bottom: 0px !important; }
+  .section-modalidades .sf-modalidade-card {
+    transition: none !important;
+    transform-origin: center top !important;
+    will-change: transform, opacity, filter !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+
+  .section-modalidades .service-co-item:nth-child(1) { top: 232px !important; }
+  .section-modalidades .service-co-item:nth-child(2) { top: 240px !important; }
+  .section-modalidades .service-co-item:nth-child(3) { top: 248px !important; }
+  .section-modalidades .service-co-item:nth-child(4) { top: 256px !important; }
+  .section-modalidades .service-co-item:nth-child(5) { top: 264px !important; }
+  .section-modalidades .service-co-item:nth-child(6) { top: 272px !important; margin-bottom: 0px !important; }
 }
 
 
@@ -1893,4 +1976,365 @@
 .loc-maps-title-wrap {
   width: 100%;
   align-items: flex-start;
+}
+
+/* ==========================================================================
+   ESTRUTURA 3D CARROSSEL: SUPORTE A SWIPE POR TOUCH HORIZONTAL
+   ========================================================================== */
+#estrutura-cards-track,
+#carousel-3d-container {
+  touch-action: pan-y !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grab;
+}
+
+#estrutura-cards-track:active,
+#carousel-3d-container:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   BOTÃO FLUTUANTE WHATSAPP (BALÃO VERDE FIXO NO CANTO INFERIOR DIREITO)
+   ========================================================================== */
+.fitup-whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9950;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2ee672 0%, #25d366 55%, #16a34a 100%);
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  box-shadow:
+    0 12px 28px rgba(37, 211, 102, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.fitup-whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 16px 36px rgba(37, 211, 102, 0.56),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.fitup-wa-icon {
+  width: 31px;
+  height: 31px;
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.fitup-wa-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.55);
+  z-index: 1;
+  pointer-events: none;
+  animation: fitupWaPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes fitupWaPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  75%, 100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+.fitup-wa-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(15, 8, 6, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fitup-whatsapp-float:hover .fitup-wa-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+body.radial-menu-locked .fitup-whatsapp-float,
+body.alvo-modal-locked .fitup-whatsapp-float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 767px) {
+  .fitup-whatsapp-float {
+    right: 16px;
+    bottom: 18px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .fitup-wa-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .fitup-wa-tooltip {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   FOOTER ORGANIZADO E MODERNO (DESKTOP E MOBILE)
+   ========================================================================== */
+#contato.fitup-footer-clean {
+  border-top: 1px solid rgba(249, 106, 36, 0.2);
+  padding-top: 64px !important;
+  padding-bottom: 36px !important;
+  background: linear-gradient(180deg, #120604 0%, #0b0402 100%) !important;
+}
+
+#contato.fitup-footer-clean .footer-block {
+  gap: 0 !important;
+}
+
+.fitup-footer-top {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.15fr) minmax(0, 2fr);
+  gap: 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: start;
+}
+
+.fitup-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fitup-footer-brand .footer-logo-image {
+  height: 46px !important;
+  width: auto !important;
+  max-width: 175px !important;
+}
+
+.fitup-footer-tagline {
+  margin: 0;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 300px;
+}
+
+.fitup-footer-socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 4px !important;
+}
+
+.fitup-footer-socials .social-media-link-cover {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+
+.fitup-footer-socials .social-media-link-cover:hover {
+  background: rgba(249, 106, 36, 0.22) !important;
+  border-color: rgba(249, 106, 36, 0.65) !important;
+  transform: translateY(-2px);
+}
+
+.fitup-footer-cols {
+  display: grid;
+  grid-template-columns: 0.85fr 0.95fr 1.35fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.fitup-footer-col-title {
+  margin: 0 0 16px 0 !important;
+  font-family: 'Anton', Impact, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+.fitup-footer-list,
+.fitup-footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.fitup-footer-list a {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.fitup-footer-list a:hover {
+  color: #f96a24;
+  transform: translateX(3px);
+}
+
+.fitup-footer-list a.fitup-footer-highlight {
+  color: #ff7e36;
+  font-weight: 700;
+}
+
+.fitup-footer-contact-list li a,
+.fitup-footer-contact-list li.fitup-fc-hours {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.fitup-footer-contact-list li a:hover {
+  color: #ffffff;
+}
+
+.fitup-fc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(249, 106, 36, 0.14);
+  border: 1px solid rgba(249, 106, 36, 0.28);
+  color: #ff8c4c;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.fitup-footer-bottom {
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.fitup-footer-copy {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.fitup-footer-copy .copyright-text {
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  line-height: 1.5 !important;
+}
+
+@media screen and (max-width: 991px) {
+  .fitup-footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .fitup-footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #contato.fitup-footer-clean {
+    padding-top: 44px !important;
+    padding-bottom: 84px !important;
+  }
+
+  .fitup-footer-top {
+    gap: 26px;
+    padding-bottom: 28px;
+  }
+
+  .fitup-footer-brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fitup-footer-tagline {
+    max-width: 320px;
+    font-size: 13px;
+  }
+
+  .fitup-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .fitup-footer-col-contact {
+    grid-column: 1 / -1;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .fitup-footer-col-title {
+    font-size: 15px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .fitup-footer-list a {
+    font-size: 13.5px;
+  }
+
+  .fitup-footer-contact-list li a,
+  .fitup-footer-contact-list li.fitup-fc-hours {
+    font-size: 13px;
+  }
+
+  .fitup-footer-wordmark {
+    font-size: clamp(3.8rem, 21vw, 6.2rem) !important;
+  }
 }
