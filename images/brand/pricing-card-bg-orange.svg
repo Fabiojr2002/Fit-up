@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="540" viewBox="0 0 400 540" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fitupOrangeCardFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF833D"/>
+      <stop offset="50%" stop-color="#F25B1C"/>
+      <stop offset="100%" stop-color="#C93F06"/>
+    </linearGradient>
+    <radialGradient id="fitupOrangeSheen" cx="25%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F25B1C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fitupNotchClipOrange">
+      <path d="M 24 0 L 244 0 C 260 0 266 10 272 26 C 278 42 284 52 300 52 L 376 52 C 389.255 52 400 62.745 400 76 L 400 516 C 400 529.255 389.255 540 376 540 L 24 540 C 10.745 540 0 529.255 0 516 L 0 24 C 0 10.745 10.745 0 24 0 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fitupNotchClipOrange)">
+    <rect width="400" height="540" fill="url(#fitupOrangeCardFill)"/>
+    <rect width="400" height="540" fill="url(#fitupOrangeSheen)"/>
+    <circle cx="345" cy="490" r="140" stroke="#1A0802" stroke-opacity="0.12" stroke-width="26"/>
+  </g>
+  <path d="M 24 0.75 L 244 0.75 C 259.6 0.75 265.4 10.4 271.3 26.2 C 277.3 42.3 283.6 52.75 300 52.75 L 376 52.75 C 388.84 52.75 399.25 63.16 399.25 76 L 399.25 516 C 399.25 528.84 388.84 539.25 376 539.25 L 24 539.25 C 11.16 539.25 0.75 528.84 0.75 516 L 0.75 24 C 0.75 11.16 11.16 0.75 24 0.75 Z" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+</svg>

@@ -192,7 +192,21 @@
   var isVisible = true;
   var isScrolling = false;
   var scrollPauseTimer = null;
+  var rafId = null;
   var ready = false;
+
+  function ensureRunning() {
+    if (!rafId && ready && isVisible && !isScrolling) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
 
   function renderFrame(phase) {
     if (!ready) return;
@@ -214,13 +228,15 @@
   }
 
   function tick(now) {
-    if (isVisible && !isScrolling && ready) {
-      var phase = manualPhase !== null
-        ? manualPhase
-        : (((now - startTime) % LOOP_DURATION_MS) / LOOP_DURATION_MS);
-      renderFrame(phase);
+    rafId = null;
+    if (!isVisible || isScrolling || !ready) {
+      return;
     }
-    requestAnimationFrame(tick);
+    var phase = manualPhase !== null
+      ? manualPhase
+      : (((now - startTime) % LOOP_DURATION_MS) / LOOP_DURATION_MS);
+    renderFrame(phase);
+    rafId = requestAnimationFrame(tick);
   }
 
   function initTexture(imgEl) {
@@ -237,10 +253,10 @@
     wrap.appendChild(canvas);
     renderFrame(0);
     fallbackImg.classList.add('is-canvas-active');
-    requestAnimationFrame(tick);
+    ensureRunning();
   }
 
-  // Pause rendering when hero is covered or while actively scrolling (frees 100% mobile GPU for 60fps scroll)
+  // Completely stop rAF + WebGL whenever hero is off-screen or scrolling on mobile (zero GPU contention!)
   var heroEl = document.getElementById('hero');
   function updateVisibility() {
     var sy = window.scrollY || window.pageYOffset || 0;
@@ -249,18 +265,28 @@
     var limit = isMobile ? Math.min(heroH * 0.72, 620) : (heroH + 80);
     isVisible = sy < limit;
 
+    if (!isVisible) {
+      stopLoop();
+      return;
+    }
+
     if (isMobile) {
       isScrolling = true;
+      stopLoop();
       if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
       scrollPauseTimer = setTimeout(function () {
         isScrolling = false;
-      }, 140);
+        ensureRunning();
+      }, 180);
+    } else {
+      ensureRunning();
     }
   }
   window.addEventListener('scroll', updateVisibility, { passive: true });
   window.addEventListener('resize', updateVisibility, { passive: true });
   updateVisibility();
   isScrolling = false;
+  ensureRunning();
 
   // Expose debug/inspection hook for exact frame verification
   window.__fitupAthleteAnim = {

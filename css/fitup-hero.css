@@ -1131,24 +1131,21 @@
 
 @media screen and (max-width: 767px) {
   .fitup-hero {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
     z-index: 1;
     height: 100svh;
     min-height: 100svh;
-  }
-
-  /* Logo da Fit Up maior na barra de navegação mobile */
-  .navbar.w-nav .container.w-container {
-    padding-left: 18px !important;
-    padding-right: 18px !important;
+    max-height: 100svh;
+    will-change: auto;
   }
 
   /* Barra de navegação mobile mais compacta, leve (sem backdrop-filter pesado no scroll) e sem cortar o menu */
   .navbar.w-nav,
   .navbar.w-nav.navbar-scrolled {
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
   }
 
   .navbar.w-nav.navbar-scrolled {
@@ -1180,10 +1177,11 @@
     min-width: 0 !important;
   }
 
+  /* Logo um pouco maior na barra mobile sem apertar os botões da direita */
   .navbar.w-nav .navbar-logo-link .fitup-nav-logo-img {
-    height: 36px !important;
-    max-height: 38px !important;
-    max-width: 118px !important;
+    height: 44px !important;
+    max-height: 46px !important;
+    max-width: 146px !important;
     width: auto !important;
   }
 
@@ -1191,7 +1189,7 @@
     display: flex !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 8px !important;
+    gap: 7px !important;
     flex-shrink: 0 !important;
     margin-left: auto !important;
   }
@@ -1203,9 +1201,9 @@
   .navbar.w-nav .fitup-nav-comecar-btn {
     height: 34px !important;
     min-height: 34px !important;
-    padding: 0 12px !important;
+    padding: 0 11px !important;
     font-size: 10px !important;
-    letter-spacing: 0.35px !important;
+    letter-spacing: 0.3px !important;
     white-space: nowrap !important;
   }
 
@@ -1229,13 +1227,13 @@
   }
 
   .hero-grid-line-top {
-    top: 62px;
+    top: 64px;
   }
 
   .hero-cross.tl,
   .hero-cross.tc,
   .hero-cross.tr {
-    top: 62px;
+    top: 64px;
   }
 
   /* Marca d'água "FIT UP" grande até próximo às bordas, cinza fosco em degradê suave (sem listras no mobile) */
@@ -1271,13 +1269,14 @@
     z-index: 3;
   }
 
+  /* Títulos, subtítulo e botões mais próximos da linha da navbar (com respiro elegante, sem colar) */
   .hero-ref-container {
-    padding: 92px 14px 0;
+    padding: 74px 14px 0;
     justify-content: flex-start;
   }
 
   .hero-ref-main-grid {
-    padding-top: 4px;
+    padding-top: 2px;
     padding-bottom: 0;
     align-items: center;
     justify-content: flex-start;
@@ -1440,18 +1439,41 @@
 
 @media screen and (max-width: 767px) {
   .fitup-hero ~ .section.marque {
-    margin-top: -54px !important;
+    margin-top: -42px !important;
+  }
+  /* Faixas de modalidades mais finas e elegantes no mobile */
+  .fitup-hero ~ .section.marque .marque-single-card {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    min-height: 0 !important;
+  }
+  .fitup-hero ~ .section.marque .marque-content-wrap {
+    gap: 12px !important;
+    padding-right: 12px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-text {
+    font-size: 15px !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.3px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-logo-image {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-content-wrapper {
+    animation-duration: 36s !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card._01 {
-    transform: rotate(2.4deg) !important;
+    transform: rotate(2.2deg) !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    transform: rotate(-2.4deg) !important;
+    transform: rotate(-2.2deg) !important;
     margin-top: -4px !important;
   }
   .fitup-hero ~ .section.section-modalidades {
-    margin-top: -112px !important;
-    padding-top: 196px !important;
+    margin-top: -78px !important;
+    padding-top: 152px !important;
+    box-shadow: none !important;
   }
 }
 
@@ -1715,21 +1737,204 @@
   flex-shrink: 0;
 }
 
-/* Estilo fallback elegante para Pricing cards caso imagem subtração externa não carregue */
-.pricing-single-card.one {
-  background: linear-gradient(155deg, #1b120e 0%, #0f0705 100%);
-  border: 1px solid rgba(110, 83, 72, 0.45);
-  border-radius: 24px;
-}
-
+/* ==========================================================================
+   CARDS DE PLANOS ESTILO FERRO BRUTO (SVG COM ENCAIXE NOTCH + BOTÃO CÍRCULO)
+   ========================================================================== */
+.pricing-single-card.one,
 .pricing-single-card.three {
-  background: linear-gradient(155deg, #e85712 0%, #c13b05 55%, #8f2600 100%);
-  border: 1px solid rgba(255, 140, 80, 0.45);
-  border-radius: 24px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+  overflow: visible !important;
 }
 
 .pricing-single-card .price-bg-image-wrap {
-  opacity: 0.25;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.pricing-single-card .price-bg-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  display: block !important;
+}
+
+.pricing-single-card .pricing-content-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.pricing-single-card .save-text-wrap {
+  position: absolute !important;
+  top: 4px !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 31% !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 12 !important;
+}
+
+.pricing-single-card .save-text-wrap .paragraph-small.price {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.pricing-button {
+  width: auto !important;
+  max-width: fit-content !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding: 4px 4px 4px 26px !important;
+}
+
+.pricing-button .button-box {
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.pricing-button .button-arrow-wrap {
+  flex-shrink: 0 !important;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+@media screen and (max-width: 991px) {
+  .pricing-single-card .save-text-wrap {
+    height: 48px !important;
+    width: 31% !important;
+  }
+  .pricing-single-card .save-text-wrap .paragraph-small.price {
+    font-size: 13px !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .pricing-single-card .save-text-wrap {
+    height: 46px !important;
+    width: 32% !important;
+  }
+  .pricing-single-card .save-text-wrap .paragraph-small.price {
+    font-size: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   DÚVIDAS FREQUENTES (FAQ): ABERTURA E FECHAMENTO SUAVES VISÍVEIS
+   ========================================================================== */
+.faq-single-card {
+  cursor: pointer;
+}
+
+.faq-single-card .faq-answer {
+  height: auto !important;
+  max-height: 0px;
+  opacity: 0;
+  overflow: hidden !important;
+  transition:
+    max-height 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease !important;
+  will-change: max-height, opacity;
+}
+
+.faq-single-card .faq-ans-text {
+  transform: translateY(-8px);
+  padding-top: 4px !important;
+  padding-bottom: 16px !important;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.faq-single-card.is-faq-open .faq-ans-text {
+  transform: translateY(0);
+}
+
+.faq-single-card .faq-que-arrow-2 {
+  transform: rotate(90deg);
+  opacity: 1;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease !important;
+}
+
+.faq-single-card.is-faq-open .faq-que-arrow-2 {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   DIFERENCIAIS: FUNDO DO CARD ACOMPANHA 100% A ALTURA DO CONTEÚDO (ALVO02)
+   ========================================================================== */
+.award-single-card-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.award-ab-bg-color-wrap {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.award-ab-bg-color {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media screen and (max-width: 767px) {
+  .award-content-padding {
+    padding: 24px 20px !important;
+  }
+
+  .award-content-wrap {
+    gap: 12px !important;
+  }
+
+  .award-medium-text {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  .award-date-text {
+    margin-top: 2px !important;
+  }
 }
 
 
