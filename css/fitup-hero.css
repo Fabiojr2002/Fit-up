@@ -1474,6 +1474,7 @@
     margin-top: -78px !important;
     padding-top: 152px !important;
     box-shadow: none !important;
+    overflow: visible !important;
   }
 }
 
@@ -2001,7 +2002,7 @@
   .section-modalidades .sf-modalidade-card {
     height: 345px !important;
     border-radius: 20px !important;
-    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.55) !important;
     transition: none !important;
     transform: none !important;
     will-change: auto !important;

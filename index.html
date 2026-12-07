@@ -2131,18 +2131,37 @@
       var hero = document.getElementById('hero');
       if (!navbar || !trigger || !menu) return;
 
+      var lastNavScrolled = null;
+      var navThreshold = 300;
+      var lastNavWidth = window.innerWidth;
+
+      function measureNavThreshold() {
+        var heroH = hero ? hero.offsetHeight : 700;
+        navThreshold = Math.min(320, Math.round(heroH * 0.4));
+      }
+
       function updateNavbarOnScroll() {
         var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-        var heroH = hero ? hero.offsetHeight : 700;
-        if (scrollY >= Math.min(320, Math.round(heroH * 0.4))) {
-          navbar.classList.add('navbar-scrolled');
-        } else {
-          navbar.classList.remove('navbar-scrolled');
+        var shouldScroll = scrollY >= navThreshold;
+        if (shouldScroll !== lastNavScrolled) {
+          lastNavScrolled = shouldScroll;
+          if (shouldScroll) {
+            navbar.classList.add('navbar-scrolled');
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+          }
         }
       }
 
+      measureNavThreshold();
       window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
-      window.addEventListener('resize', updateNavbarOnScroll, { passive: true });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastNavWidth) {
+          lastNavWidth = window.innerWidth;
+          measureNavThreshold();
+          updateNavbarOnScroll();
+        }
+      }, { passive: true });
       updateNavbarOnScroll();
 
       function updateRevealOrigin() {
@@ -2445,7 +2464,14 @@
         }
       }
 
+      var lastMeasuredWidth = window.innerWidth;
+
       function onResize() {
+        if (window.innerWidth === lastMeasuredWidth && metrics) {
+          // Ignora resize apenas de altura da barra de endereço do iOS Safari durante o scroll
+          return;
+        }
+        lastMeasuredWidth = window.innerWidth;
         measureStaticMetrics();
         onScroll();
       }
@@ -2453,9 +2479,15 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onResize, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(onResize, 150);
+        setTimeout(function () {
+          lastMeasuredWidth = -1;
+          onResize();
+        }, 180);
       }, { passive: true });
-      window.addEventListener('load', onResize, { passive: true });
+      window.addEventListener('load', function () {
+        lastMeasuredWidth = -1;
+        onResize();
+      }, { passive: true });
       measureStaticMetrics();
       updateModalidadesSync();
     })();

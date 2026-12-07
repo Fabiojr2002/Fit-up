@@ -23,7 +23,7 @@
     alpha: true,
     antialias: true,
     premultipliedAlpha: true,
-    preserveDrawingBuffer: true
+    preserveDrawingBuffer: false
   });
   if (!gl) return; // Fallback to static PNG seamlessly
 
@@ -240,8 +240,10 @@
   }
 
   function initTexture(imgEl) {
-    canvas.width = imgEl.naturalWidth || 1024;
-    canvas.height = imgEl.naturalHeight || 1024;
+    var isMobileDevice = window.innerWidth <= 767;
+    var maxDim = isMobileDevice ? 512 : 1024;
+    canvas.width = Math.min(imgEl.naturalWidth || maxDim, maxDim);
+    canvas.height = Math.min(imgEl.naturalHeight || maxDim, maxDim);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -256,34 +258,51 @@
     ensureRunning();
   }
 
-  // Completely stop rAF + WebGL whenever hero is off-screen or scrolling on mobile (zero GPU contention!)
+  // Completely stop rAF + hide off-screen sticky Hero layer on mobile (zero layout read during scroll, zero iOS Safari GPU contention!)
   var heroEl = document.getElementById('hero');
+  var cachedIsMobile = window.innerWidth <= 767;
+  var cachedLimit = 720;
+  var lastHeroWidth = window.innerWidth;
+  var heroLayerHidden = false;
+
+  function measureHeroBounds() {
+    cachedIsMobile = window.innerWidth <= 767;
+    var heroH = heroEl ? heroEl.offsetHeight : 820;
+    cachedLimit = cachedIsMobile ? Math.max(heroH + 40, 740) : (heroH + 80);
+  }
+
   function updateVisibility() {
     var sy = window.scrollY || window.pageYOffset || 0;
-    var heroH = heroEl ? heroEl.offsetHeight : 900;
-    var isMobile = window.innerWidth <= 767;
-    var limit = isMobile ? Math.min(heroH * 0.72, 620) : (heroH + 80);
-    isVisible = sy < limit;
+    isVisible = sy < cachedLimit;
 
     if (!isVisible) {
       stopLoop();
+      if (cachedIsMobile && heroEl && !heroLayerHidden) {
+        heroEl.style.visibility = 'hidden';
+        heroLayerHidden = true;
+      }
       return;
     }
 
-    if (isMobile) {
-      isScrolling = true;
-      stopLoop();
-      if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
-      scrollPauseTimer = setTimeout(function () {
-        isScrolling = false;
-        ensureRunning();
-      }, 180);
-    } else {
-      ensureRunning();
+    if (heroLayerHidden && heroEl) {
+      heroEl.style.visibility = '';
+      heroLayerHidden = false;
+      if (ready) {
+        renderFrame((((performance.now() - startTime) % LOOP_DURATION_MS) / LOOP_DURATION_MS));
+      }
     }
+    ensureRunning();
   }
+
+  measureHeroBounds();
   window.addEventListener('scroll', updateVisibility, { passive: true });
-  window.addEventListener('resize', updateVisibility, { passive: true });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastHeroWidth) {
+      lastHeroWidth = window.innerWidth;
+      measureHeroBounds();
+      updateVisibility();
+    }
+  }, { passive: true });
   updateVisibility();
   isScrolling = false;
   ensureRunning();
