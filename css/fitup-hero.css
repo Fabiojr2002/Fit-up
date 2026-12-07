@@ -1405,26 +1405,32 @@
   z-index: 50 !important;
   background: transparent !important;
   background-color: transparent !important;
-  margin-top: -76px !important;
+  margin-top: -102px !important;
   padding-top: 0px !important;
   padding-bottom: 0px !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
 }
 
-/* Faixas marquee proporcionais no Desktop (>= 992px): altura enxuta + tipografia forte */
+/* Faixas marquee idênticas à Alvo02 no Desktop (>= 992px) */
 .fitup-hero ~ .section.marque .marque-single-card,
 .fitup-hero ~ .section.marque .marque-single-card._01,
 .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-  height: auto !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
   min-height: 0 !important;
-  padding-top: 13px !important;
-  padding-bottom: 13px !important;
   box-sizing: border-box !important;
 }
 
+.fitup-hero ~ .section.marque .marque-single-card._01 {
+  height: clamp(54px, 6vh, 62px) !important;
+  transform: rotate(1.1deg) !important;
+}
+
 .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-  margin-top: 6px !important;
+  height: clamp(56px, 6.3vh, 64px) !important;
+  margin-top: 2px !important;
+  transform: rotate(-1.1deg) !important;
 }
 
 .fitup-hero ~ .section.marque .marque-text-wrap {
@@ -1435,25 +1441,29 @@
 }
 
 .fitup-hero ~ .section.marque .marque-text {
-  font-size: clamp(34px, 2.7vw, 42px) !important;
+  font-size: clamp(25px, 2vw, 31px) !important;
   line-height: 1 !important;
-  margin: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   padding: 0 !important;
-  letter-spacing: 0.4px !important;
 }
 
 .fitup-hero ~ .section.marque .marque-logo-image {
-  width: clamp(27px, 2.15vw, 33px) !important;
-  height: clamp(27px, 2.15vw, 33px) !important;
+  width: clamp(21px, 1.65vw, 25px) !important;
+  height: auto !important;
   flex: none !important;
 }
 
 .fitup-hero ~ .section.marque .marque-content-wrap {
+  grid-column-gap: 24px !important;
+  grid-row-gap: 24px !important;
   gap: 24px !important;
   padding-right: 0 !important;
 }
 
 .fitup-hero ~ .section.marque .marque-content-wrapper {
+  grid-column-gap: 24px !important;
+  grid-row-gap: 24px !important;
   gap: 24px !important;
   padding-right: 24px !important;
 }
@@ -1462,94 +1472,85 @@
   position: relative !important;
   z-index: 10 !important;
   background-color: rgb(15, 5, 3) !important;
-  margin-top: -96px !important;
-  padding-top: 185px !important;
+  margin-top: -60px !important;
+  padding-top: 170px !important;
   box-shadow: 0 -28px 64px rgba(0, 0, 0, 0.5) !important;
 }
 
 @media screen and (max-width: 991px) {
   .fitup-hero ~ .section.marque {
-    margin-top: -46px !important;
+    margin-top: -86px !important;
   }
-  .fitup-hero ~ .section.marque .marque-single-card,
-  .fitup-hero ~ .section.marque .marque-single-card._01,
+  .fitup-hero ~ .section.marque .marque-single-card._01 {
+    height: 56px !important;
+    transform: rotate(1.4deg) !important;
+  }
   .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-top: 11px !important;
-    padding-bottom: 11px !important;
+    height: 58px !important;
+    margin-top: 2px !important;
+    transform: rotate(-1.4deg) !important;
   }
   .fitup-hero ~ .section.marque .marque-text {
-    font-size: 28px !important;
+    font-size: 24px !important;
     line-height: 1 !important;
-    letter-spacing: 0.4px !important;
+    margin: 0 !important;
   }
   .fitup-hero ~ .section.marque .marque-logo-image {
-    width: 22px !important;
-    height: 22px !important;
+    width: 20px !important;
+    height: auto !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrap {
+    grid-column-gap: 20px !important;
     gap: 20px !important;
     padding-right: 0 !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrapper {
+    grid-column-gap: 20px !important;
     gap: 20px !important;
     padding-right: 20px !important;
   }
-  .fitup-hero ~ .section.marque .marque-single-card._01 {
-    transform: rotate(1.5deg) !important;
-  }
-  .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    transform: rotate(-1.5deg) !important;
-    margin-top: 4px !important;
-  }
   .fitup-hero ~ .section.section-modalidades {
-    margin-top: -62px !important;
-    padding-top: 132px !important;
+    margin-top: -55px !important;
+    padding-top: 140px !important;
   }
 }
 
 @media screen and (max-width: 767px) {
+  /* Faixas de modalidades 1:1 com a Alvo02 no Mobile */
   .fitup-hero ~ .section.marque {
-    margin-top: -30px !important;
+    margin-top: -78px !important;
   }
-  /* Faixas de modalidades finas e proporcionais no mobile (override explícito de height: 86px / 70px) */
-  .fitup-hero ~ .section.marque .marque-single-card,
-  .fitup-hero ~ .section.marque .marque-single-card._01,
+  .fitup-hero ~ .section.marque .marque-single-card._01 {
+    height: 50px !important;
+    transform: rotate(1.6deg) !important;
+  }
   .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-top: 9px !important;
-    padding-bottom: 9px !important;
+    height: 52px !important;
+    margin-top: 2px !important;
+    transform: rotate(-1.6deg) !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrap {
-    gap: 16px !important;
+    grid-column-gap: 18px !important;
+    gap: 18px !important;
     padding-right: 0 !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrapper {
-    gap: 16px !important;
-    padding-right: 16px !important;
-    animation-duration: 34s !important;
+    grid-column-gap: 18px !important;
+    gap: 18px !important;
+    padding-right: 18px !important;
   }
   .fitup-hero ~ .section.marque .marque-text {
-    font-size: 23px !important;
+    font-size: 22px !important;
     line-height: 1 !important;
-    letter-spacing: 0.4px !important;
+    margin: 0 !important;
   }
   .fitup-hero ~ .section.marque .marque-logo-image {
     width: 18px !important;
-    height: 18px !important;
-  }
-  .fitup-hero ~ .section.marque .marque-single-card._01 {
-    transform: rotate(1.5deg) !important;
-  }
-  .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    transform: rotate(-1.5deg) !important;
-    margin-top: 3px !important;
+    height: auto !important;
   }
   .fitup-hero ~ .section.section-modalidades {
-    margin-top: -44px !important;
-    padding-top: 98px !important;
+    margin-top: -40px !important;
+    padding-top: 105px !important;
     box-shadow: none !important;
     overflow: visible !important;
   }

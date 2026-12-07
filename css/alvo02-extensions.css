@@ -1,4 +1,4 @@
-﻿
+
     /* ==========================================================================
        CARREGAMENTO INSTANTANEO & ZERO FOUC / ATRASO INICIAL
        Elimina ocultacao artificial do Webflow IX3. Hero, cards, botoes e marquee
@@ -2773,48 +2773,47 @@
       right: auto !important;
     }
 
-    /* Desktop (>= 992px): proporção igual ao Mobile — espessura encorpada, cruzamento suave sem cortar texto e ambas visíveis sem rolar */
+    /* Desktop (>= 992px): faixas exatamente iguais à Alvo02 — finas e posicionadas mais abaixo na base da Hero */
     @media screen and (min-width: 992px) {
       .section.marque {
-        margin-top: -12px !important;
+        margin-top: -102px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
       }
 
       .section.marque .marque-single-card._01 {
-        height: clamp(72px, 8vh, 80px) !important;
-        transform: rotate(1.15deg) !important;
+        height: clamp(54px, 6vh, 62px) !important;
+        transform: rotate(1.1deg) !important;
       }
 
       .section.marque .marque-single-card.primary-color {
-        height: clamp(78px, 8.6vh, 86px) !important;
+        height: clamp(56px, 6.3vh, 64px) !important;
         margin-top: 2px !important;
-        transform: rotate(-1.15deg) !important;
+        transform: rotate(-1.1deg) !important;
       }
 
       .section.marque .marque-text {
-        font-size: clamp(32px, 2.5vw, 38px) !important;
+        font-size: clamp(25px, 2vw, 31px) !important;
         line-height: 1 !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
       }
 
       .section.marque .marque-logo-image {
-        width: clamp(26px, 2.05vw, 31px) !important;
+        width: clamp(21px, 1.65vw, 25px) !important;
         height: auto !important;
       }
 
       .section.marque .marque-content-wrap {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
+        grid-column-gap: 24px !important;
+        grid-row-gap: 24px !important;
       }
 
       .section.marque .marque-content-wrapper {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
-        padding-right: 28px !important;
+        grid-column-gap: 24px !important;
+        grid-row-gap: 24px !important;
+        padding-right: 24px !important;
       }
 
       .section.marque .maque-content-block {
@@ -2828,26 +2827,80 @@
 
     @media screen and (max-width: 991px) {
       .section.marque {
-        margin-top: -10px !important;
+        margin-top: -86px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
+      }
+
+      .section.marque .marque-single-card._01 {
+        height: 56px !important;
+        transform: rotate(1.4deg) !important;
+      }
+
+      .section.marque .marque-single-card.primary-color {
+        height: 58px !important;
+        margin-top: 2px !important;
+        transform: rotate(-1.4deg) !important;
+      }
+
+      .section.marque .marque-text {
+        font-size: 24px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+      }
+
+      .section.marque .marque-logo-image {
+        width: 20px !important;
+        height: auto !important;
+      }
+
+      .section.marque .marque-content-wrap,
+      .section.marque .marque-content-wrapper {
+        grid-column-gap: 20px !important;
+        gap: 20px !important;
       }
     }
 
     @media screen and (max-width: 767px) {
       .section.home-hero {
-        padding-bottom: clamp(240px, 34vh, 330px) !important;
+        padding-bottom: clamp(190px, 26vh, 260px) !important;
       }
 
-      /* No Mobile: posiciona as duas faixas mais acima na base da Hero, visíveis sem subir no Monitor */
+      /* No Mobile: faixas exatamente iguais à Alvo02 — finas e posicionadas mais abaixo na base da Hero */
       .section.marque {
-        margin-top: -10px !important;
+        margin-top: -78px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
+      }
+
+      .section.marque .marque-single-card._01 {
+        height: 50px !important;
+        transform: rotate(1.6deg) !important;
+      }
+
+      .section.marque .marque-single-card.primary-color {
+        height: 52px !important;
+        margin-top: 2px !important;
+        transform: rotate(-1.6deg) !important;
+      }
+
+      .section.marque .marque-text {
+        font-size: 22px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+      }
+
+      .section.marque .marque-logo-image {
+        width: 18px !important;
+        height: auto !important;
+      }
+
+      .section.marque .marque-content-wrap,
+      .section.marque .marque-content-wrapper {
+        grid-column-gap: 18px !important;
+        gap: 18px !important;
       }
 
       .section.marque .maque-content-block {
@@ -2858,5 +2911,3 @@
         animation-duration: 36s !important;
       }
     }
-  
-
