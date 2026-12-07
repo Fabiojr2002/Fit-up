@@ -1405,74 +1405,151 @@
   z-index: 50 !important;
   background: transparent !important;
   background-color: transparent !important;
-  margin-top: -96px !important;
+  margin-top: -76px !important;
   padding-top: 0px !important;
   padding-bottom: 0px !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
 }
 
+/* Faixas marquee proporcionais no Desktop (>= 992px): altura enxuta + tipografia forte */
+.fitup-hero ~ .section.marque .marque-single-card,
+.fitup-hero ~ .section.marque .marque-single-card._01,
+.fitup-hero ~ .section.marque .marque-single-card.primary-color {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 13px !important;
+  padding-bottom: 13px !important;
+  box-sizing: border-box !important;
+}
+
+.fitup-hero ~ .section.marque .marque-single-card.primary-color {
+  margin-top: 6px !important;
+}
+
+.fitup-hero ~ .section.marque .marque-text-wrap {
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.fitup-hero ~ .section.marque .marque-text {
+  font-size: clamp(34px, 2.7vw, 42px) !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  letter-spacing: 0.4px !important;
+}
+
+.fitup-hero ~ .section.marque .marque-logo-image {
+  width: clamp(27px, 2.15vw, 33px) !important;
+  height: clamp(27px, 2.15vw, 33px) !important;
+  flex: none !important;
+}
+
+.fitup-hero ~ .section.marque .marque-content-wrap {
+  gap: 24px !important;
+  padding-right: 0 !important;
+}
+
+.fitup-hero ~ .section.marque .marque-content-wrapper {
+  gap: 24px !important;
+  padding-right: 24px !important;
+}
+
 .fitup-hero ~ .section.section-modalidades {
   position: relative !important;
   z-index: 10 !important;
   background-color: rgb(15, 5, 3) !important;
-  margin-top: -126px !important;
-  padding-top: 225px !important;
+  margin-top: -96px !important;
+  padding-top: 185px !important;
   box-shadow: 0 -28px 64px rgba(0, 0, 0, 0.5) !important;
 }
 
 @media screen and (max-width: 991px) {
   .fitup-hero ~ .section.marque {
-    margin-top: -72px !important;
+    margin-top: -46px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-single-card,
+  .fitup-hero ~ .section.marque .marque-single-card._01,
+  .fitup-hero ~ .section.marque .marque-single-card.primary-color {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-text {
+    font-size: 28px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.4px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-logo-image {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-content-wrap {
+    gap: 20px !important;
+    padding-right: 0 !important;
+  }
+  .fitup-hero ~ .section.marque .marque-content-wrapper {
+    gap: 20px !important;
+    padding-right: 20px !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card._01 {
-    transform: rotate(2.1deg) !important;
+    transform: rotate(1.5deg) !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    transform: rotate(-2.1deg) !important;
+    transform: rotate(-1.5deg) !important;
+    margin-top: 4px !important;
   }
   .fitup-hero ~ .section.section-modalidades {
-    margin-top: -102px !important;
-    padding-top: 190px !important;
+    margin-top: -62px !important;
+    padding-top: 132px !important;
   }
 }
 
 @media screen and (max-width: 767px) {
   .fitup-hero ~ .section.marque {
-    margin-top: -42px !important;
+    margin-top: -30px !important;
   }
-  /* Faixas de modalidades mais finas e elegantes no mobile */
-  .fitup-hero ~ .section.marque .marque-single-card {
-    padding-top: 7px !important;
-    padding-bottom: 7px !important;
+  /* Faixas de modalidades finas e proporcionais no mobile (override explícito de height: 86px / 70px) */
+  .fitup-hero ~ .section.marque .marque-single-card,
+  .fitup-hero ~ .section.marque .marque-single-card._01,
+  .fitup-hero ~ .section.marque .marque-single-card.primary-color {
+    height: auto !important;
     min-height: 0 !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrap {
-    gap: 12px !important;
-    padding-right: 12px !important;
-  }
-  .fitup-hero ~ .section.marque .marque-text {
-    font-size: 15px !important;
-    line-height: 1.05 !important;
-    letter-spacing: 0.3px !important;
-  }
-  .fitup-hero ~ .section.marque .marque-logo-image {
-    width: 15px !important;
-    height: 15px !important;
+    gap: 16px !important;
+    padding-right: 0 !important;
   }
   .fitup-hero ~ .section.marque .marque-content-wrapper {
-    animation-duration: 36s !important;
+    gap: 16px !important;
+    padding-right: 16px !important;
+    animation-duration: 34s !important;
+  }
+  .fitup-hero ~ .section.marque .marque-text {
+    font-size: 23px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.4px !important;
+  }
+  .fitup-hero ~ .section.marque .marque-logo-image {
+    width: 18px !important;
+    height: 18px !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card._01 {
-    transform: rotate(2.2deg) !important;
+    transform: rotate(1.5deg) !important;
   }
   .fitup-hero ~ .section.marque .marque-single-card.primary-color {
-    transform: rotate(-2.2deg) !important;
-    margin-top: -4px !important;
+    transform: rotate(-1.5deg) !important;
+    margin-top: 3px !important;
   }
   .fitup-hero ~ .section.section-modalidades {
-    margin-top: -78px !important;
-    padding-top: 152px !important;
+    margin-top: -44px !important;
+    padding-top: 98px !important;
     box-shadow: none !important;
     overflow: visible !important;
   }
