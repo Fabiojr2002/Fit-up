@@ -463,14 +463,10 @@
             img.loading = 'eager';
             img.decoding = 'async';
           });
-          for (var i = 0; i < 2; i++) {
-            var before = track.cloneNode(true);
-            before.setAttribute('aria-hidden', 'true');
-            block.insertBefore(before, track);
-            var after = track.cloneNode(true);
-            after.setAttribute('aria-hidden', 'true');
-            block.appendChild(after);
-          }
+          /* Duplica exatamente em 2 blocos idênticos (modelo Castelinho) para loop contínuo 0% <-> -50% */
+          var clone = track.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          block.appendChild(clone);
           block.dataset.marqueeCloned = '1';
         });
       })();
