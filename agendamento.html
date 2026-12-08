@@ -1706,7 +1706,118 @@
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
       }
+    }
+
+    /* ==========================================================================
+       PARIDADE 100% DE EFEITOS VISUAIS DE BOTÕES NO MOBILE (TOQUE DESLIZANTE)
+       ========================================================================== */
+    .back-home-btn,
+    .modality-option,
+    .date-card-btn,
+    .period-tab-btn,
+    .time-pill-btn,
+    .exp-radio-label,
+    .confirm-booking-btn,
+    .whatsapp-confirm-btn,
+    .close-modal-btn,
+    .mw-btn,
+    .mobile-summary-edit-btn,
+    .footer-logo-link,
+    .footer-link {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-home-btn:active,
+    .back-home-btn.is-touch-hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .modality-option:active,
+    .modality-option.is-touch-hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(249, 106, 36, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .date-card-btn:active:not(.disabled),
+    .date-card-btn.is-touch-hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(249, 106, 36, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .period-tab-btn:active,
+    .period-tab-btn.is-touch-hover {
+      background: rgba(249, 106, 36, 0.15);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .time-pill-btn:active:not(.disabled),
+    .time-pill-btn.is-touch-hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(249, 106, 36, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .exp-radio-label:active,
+    .exp-radio-label.is-touch-hover {
+      border-color: rgba(249, 106, 36, 0.35);
+    }
+
+    .confirm-booking-btn:active,
+    .confirm-booking-btn.is-touch-hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(249, 106, 36, 0.55);
+    }
+
+    .whatsapp-confirm-btn:active,
+    .whatsapp-confirm-btn.is-touch-hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+    }
+
+    .close-modal-btn:active,
+    .close-modal-btn.is-touch-hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .mw-btn-prev:hover,
+    .mw-btn-prev.is-touch-hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .mw-btn-next:hover,
+    .mw-btn-next.is-touch-hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(249, 106, 36, 0.52);
+    }
+
+    .mobile-summary-edit-btn:hover,
+    .mobile-summary-edit-btn:active,
+    .mobile-summary-edit-btn.is-touch-hover {
+      background: rgba(249, 106, 36, 0.12);
+      border-color: rgba(249, 106, 36, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .footer-logo-link:active .footer-logo-image,
+    .footer-logo-link.is-touch-hover .footer-logo-image {
+      transform: scale(1.03);
+    }
+
+    .footer-link:active .nav-text,
+    .footer-link.is-touch-hover .nav-text {
+      transform: translate3d(0, -100%, 0);
     }
   </style>
 </head>
@@ -2904,6 +3015,124 @@ Podem confirmar minha vaga e me passar as orientações para o treino?`;
     function closeModal() {
       window.location.href = "./index.html";
     }
+  </script>
+
+  <!-- Controlador Passivo de Touch-Hover (ativa efeitos de botões ao deslizar o dedo sem clicar) -->
+  <script id="fitup-touch-hover-controller-agendamento">
+    (function () {
+      var BTN_SELECTOR = [
+        '.back-home-btn',
+        '.modality-option',
+        '.date-card-btn:not(.disabled)',
+        '.period-tab-btn',
+        '.time-pill-btn:not(.disabled)',
+        '.exp-radio-label',
+        '.confirm-booking-btn',
+        '.whatsapp-confirm-btn',
+        '.close-modal-btn',
+        '.mw-btn',
+        '.mobile-summary-edit-btn',
+        '.footer-logo-link',
+        '.footer-link'
+      ].join(',');
+
+      var activeEl = null;
+      var decayTimer = null;
+      var rafId = 0;
+      var pendingX = 0;
+      var pendingY = 0;
+      var moved = false;
+
+      function clearDecay() {
+        if (decayTimer) {
+          clearTimeout(decayTimer);
+          decayTimer = null;
+        }
+      }
+
+      function updateSpotlightVars(el, clientX, clientY) {
+        if (!el || typeof el.getBoundingClientRect !== 'function') return;
+        var rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          var rx = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+          var ry = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+          el.style.setProperty('--mouse-x', rx.toFixed(1) + '%');
+          el.style.setProperty('--mouse-y', ry.toFixed(1) + '%');
+        }
+      }
+
+      function setActive(el, clientX, clientY) {
+        clearDecay();
+        if (activeEl && activeEl !== el) {
+          activeEl.classList.remove('is-touch-hover');
+        }
+        activeEl = el || null;
+        if (activeEl) {
+          activeEl.classList.add('is-touch-hover');
+          if (typeof clientX === 'number' && typeof clientY === 'number') {
+            updateSpotlightVars(activeEl, clientX, clientY);
+          }
+        }
+      }
+
+      function clearActive(immediate) {
+        clearDecay();
+        if (!activeEl) return;
+        if (immediate) {
+          activeEl.classList.remove('is-touch-hover');
+          activeEl = null;
+        } else {
+          var targetToClear = activeEl;
+          decayTimer = setTimeout(function () {
+            targetToClear.classList.remove('is-touch-hover');
+            if (activeEl === targetToClear) activeEl = null;
+            decayTimer = null;
+          }, 180);
+        }
+      }
+
+      function resolveTarget(node) {
+        if (!node || !node.closest) return null;
+        return node.closest(BTN_SELECTOR);
+      }
+
+      document.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        moved = false;
+        var t = e.touches[0];
+        setActive(resolveTarget(e.target), t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        moved = true;
+        var t = e.touches[0];
+        pendingX = t.clientX;
+        pendingY = t.clientY;
+        if (rafId) return;
+        rafId = requestAnimationFrame(function () {
+          rafId = 0;
+          var under = document.elementFromPoint(pendingX, pendingY);
+          setActive(resolveTarget(under), pendingX, pendingY);
+        });
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        clearActive(moved);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        clearActive(true);
+      }, { passive: true });
+    })();
   </script>
 </body>
 

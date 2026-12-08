@@ -2753,3 +2753,665 @@ body.alvo-modal-locked .fitup-whatsapp-float {
     font-size: clamp(3.8rem, 21vw, 6.2rem) !important;
   }
 }
+
+/* ==========================================================================
+   PARIDADE 100% DE EFEITOS VISUAIS DE BOTÕES NO MOBILE (TOQUE DESLIZANTE)
+   Espelha todos os :hover em :active e .is-touch-hover + ativa animações
+   que dependiam de hover/mouseenter (Planos, Modalidades, Diferenciais, FAQ)
+   ========================================================================== */
+.fitup-nav-comecar-btn,
+.fitup-nav-link,
+.fitup-scroll-cta,
+.fitup-hamburger-btn,
+.custom-hamburger-ball,
+.nav-link-warp,
+.navbar-logo-link,
+.radial-menu-link,
+.radial-menu-cta-button,
+.radial-social-btn,
+.fitup-btn-agendar,
+.fitup-btn-planos,
+.fitup-alvo-card,
+.fitup-alvo-review,
+.hero-ref-card-white,
+.hero-ref-card-dark,
+.hero-modalidades-btn,
+.hero-review-button,
+.star-text-block.hero-review-link,
+.sf-card-btn,
+.pricing-button,
+.pricing-single-card,
+.carousel-3d-nav-btn,
+.carousel-3d-dot,
+.design-card-zoom-btn,
+.gallery-lightbox-close,
+.gallery-lightbox-nav,
+.fitup-sobre-stat-card,
+.faq-single-card,
+.faq-convenio-card,
+.award-single-card-wrap,
+.review-logo-single-card,
+.loc-card-maps,
+.loc-action-btn,
+.loc-maps-brand-logo,
+.loc-social-btn,
+.fitup-whatsapp-float,
+.alvo-modal-close,
+.alvo-modal-option-card,
+.fitup-form-submit,
+.fitup-back-choice-btn,
+.footer-logo-link,
+.social-media-link-cover,
+.fitup-footer-list a,
+.fitup-footer-contact-list li a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 1. Navbar & Menu Radial */
+.fitup-nav-link:active,
+.fitup-nav-link.is-touch-hover {
+  color: #ffffff;
+}
+
+.fitup-scroll-cta:active,
+.fitup-scroll-cta.is-touch-hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(249, 106, 36, 0.58);
+}
+
+.fitup-hamburger-btn:active,
+.fitup-hamburger-btn.is-touch-hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.custom-hamburger-ball:active,
+.custom-hamburger-ball.is-touch-hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 22px rgba(241, 90, 36, 0.35) !important;
+}
+
+.navbar-logo-link:active .image,
+.navbar-logo-link.is-touch-hover .image {
+  transform: scale(1.03);
+}
+
+.navbar.navbar-scrolled .fitup-nav-comecar-btn:active,
+.navbar.navbar-scrolled .fitup-nav-comecar-btn.is-touch-hover {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.fitup-nav-comecar-btn:active,
+.fitup-nav-comecar-btn.is-touch-hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 28px rgba(24, 6, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.fitup-nav-comecar-btn:active:before,
+.fitup-nav-comecar-btn.is-touch-hover:before {
+  --progress: 0%;
+}
+
+.fitup-nav-comecar-btn:active .fitup-text,
+.fitup-nav-comecar-btn.is-touch-hover .fitup-text {
+  color: #ffffff;
+  -webkit-animation: fitup-move-up-alternate 0.3s ease forwards;
+  animation: fitup-move-up-alternate 0.3s ease forwards;
+}
+
+.nav-link-warp:active .nav.circle-1,
+.nav-link-warp:active .nav.circle-2,
+.nav-link-warp.is-touch-hover .nav.circle-1,
+.nav-link-warp.is-touch-hover .nav.circle-2 {
+  transform: translate3d(0, 0, 0) scale3d(40, 40, 1) !important;
+}
+
+.nav-link-warp:active .nav-text,
+.nav-link-warp.is-touch-hover .nav-text {
+  transform: translate3d(0, -100%, 0) !important;
+}
+
+.radial-menu-link:active,
+.radial-menu-link.is-touch-hover {
+  color: #f15a24;
+  transform: translateX(8px);
+}
+
+.radial-menu-cta-button:active,
+.radial-menu-cta-button.is-touch-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(241, 90, 36, 0.55);
+}
+
+.radial-social-btn:active,
+.radial-social-btn.is-touch-hover {
+  background: rgba(241, 90, 36, 0.15);
+  border-color: rgba(241, 90, 36, 0.4);
+  color: #f15a24;
+}
+
+/* 2. Hero CTAs & Cards */
+.fitup-btn-agendar:active,
+.fitup-btn-agendar.is-touch-hover {
+  border-color: #ffffff;
+  box-shadow: 0 14px 32px rgba(45, 14, 2, 0.48);
+  transform: translateY(-1px);
+}
+
+.fitup-btn-agendar:active:before,
+.fitup-btn-agendar.is-touch-hover:before {
+  --progress: 0%;
+}
+
+.fitup-btn-agendar:active .fitup-text,
+.fitup-btn-agendar.is-touch-hover .fitup-text {
+  color: #3a1708;
+  -webkit-animation: fitup-move-up-alternate 0.3s ease forwards;
+  animation: fitup-move-up-alternate 0.3s ease forwards;
+}
+
+.fitup-btn-agendar:active .fitup-btn-arrow-circle,
+.fitup-btn-agendar.is-touch-hover .fitup-btn-arrow-circle {
+  background-color: #3a1708;
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.fitup-btn-planos:active,
+.fitup-btn-planos.is-touch-hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(58, 23, 8, 0.78);
+}
+
+.fitup-btn-planos:active .fitup-planos-icon,
+.fitup-btn-planos.is-touch-hover .fitup-planos-icon {
+  transform: translate(4px);
+}
+
+.fitup-btn-planos:active::before,
+.fitup-btn-planos.is-touch-hover::before {
+  animation: fitup-shine 1.5s ease-out infinite;
+}
+
+@media screen and (max-width: 767px) {
+  .fitup-btn-agendar:active .fitup-text,
+  .fitup-btn-agendar.is-touch-hover .fitup-text {
+    color: #ffffff;
+  }
+
+  .fitup-btn-agendar:active .fitup-btn-arrow-circle,
+  .fitup-btn-agendar.is-touch-hover .fitup-btn-arrow-circle {
+    background-color: #ffffff;
+    color: #3a1708;
+  }
+}
+
+.hero-ref-right .fitup-alvo-card:active,
+.hero-ref-right .fitup-alvo-card.is-touch-hover {
+  transform: translateY(-4px) !important;
+}
+
+.hero-ref-right .fitup-alvo-review:active .hero-star-spin,
+.hero-ref-right .fitup-alvo-review.is-touch-hover .hero-star-spin,
+.hero-review-button:active .hero-star-spin,
+.hero-review-button.is-touch-hover .hero-star-spin,
+.home-hero-right-card:active .hero-star-spin,
+.home-hero-right-card.is-touch-hover .hero-star-spin {
+  transform: rotate(360deg) !important;
+}
+
+.hero-ref-right .fitup-alvo-review:active .hero-star-icon,
+.hero-ref-right .fitup-alvo-review.is-touch-hover .hero-star-icon,
+.hero-review-button:active .hero-star-icon,
+.hero-review-button.is-touch-hover .hero-star-icon,
+.home-hero-right-card:active .hero-star-icon,
+.home-hero-right-card.is-touch-hover .hero-star-icon {
+  fill: #ffffff !important;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85)) !important;
+}
+
+.hero-ref-card-white:active,
+.hero-ref-card-white.is-touch-hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.42);
+}
+
+.hero-ref-card-dark:active,
+.hero-ref-card-dark.is-touch-hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 106, 36, 0.55);
+}
+
+.hero-ref-card-dark:active .hero-ref-dark-btn,
+.hero-ref-card-dark.is-touch-hover .hero-ref-dark-btn {
+  background: #f96a24;
+  color: #ffffff;
+}
+
+.hero-modalidades-btn:active,
+.hero-modalidades-btn.is-touch-hover {
+  transform: scale(1.15) !important;
+  filter: brightness(1.12) drop-shadow(0 4px 14px rgba(249, 106, 36, 0.55));
+}
+
+.hero-review-button:active,
+.hero-review-button.is-touch-hover {
+  transform: scale(1.08) !important;
+  filter: drop-shadow(0 8px 24px rgba(249, 106, 36, 0.65)) !important;
+}
+
+.star-text-block.hero-review-link:active ._4-8-text,
+.star-text-block.hero-review-link.is-touch-hover ._4-8-text {
+  color: #f95700 !important;
+}
+
+/* 3. Modalidades — CTA circular .sf-card-btn (habilitado também no Mobile sem transform no card sticky!) */
+.section-modalidades .sf-card-btn {
+  transition: background-color 0.26s ease, color 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease !important;
+}
+
+.section-modalidades .sf-card-btn:hover,
+.section-modalidades .sf-card-btn:active,
+.section-modalidades .sf-card-btn.is-touch-hover,
+.section-modalidades .service-co-item.is-touch-hover .sf-card-btn {
+  background-color: #ff5a00 !important;
+  color: #ffffff !important;
+  transform: scale(1.08) !important;
+  box-shadow: 0 8px 22px rgba(255, 90, 0, 0.45) !important;
+}
+
+.section-modalidades .sf-card-btn:hover .sf-card-btn-icon path,
+.section-modalidades .sf-card-btn:active .sf-card-btn-icon path,
+.section-modalidades .sf-card-btn.is-touch-hover .sf-card-btn-icon path,
+.section-modalidades .service-co-item.is-touch-hover .sf-card-btn-icon path {
+  stroke: #ffffff !important;
+}
+
+@media screen and (min-width: 768px) {
+  .section-modalidades .service-co-item.is-touch-hover .sf-modalidade-card {
+    transform: translateY(-8px) !important;
+    border-color: rgba(255, 90, 0, 0.65) !important;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 90, 0, 0.22) !important;
+  }
+
+  .section-modalidades .service-co-item.is-touch-hover .sf-card-bg-img {
+    transform: scale(1.06) !important;
+  }
+}
+
+/* 4. Planos (estilo Ferro Bruto) & Botão CTA Sobre (.pricing-button) — Flood radial + rolagem de texto + seta */
+.pricing-button {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+.pricing-button .button-bg {
+  transform: scale3d(0, 0, 1);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: none !important;
+}
+
+.pricing-button .primary-button-text,
+.pricing-button .primary-button-text-bottom {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease !important;
+}
+
+.pricing-button .button-arrow-wrap {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease !important;
+}
+
+.pricing-button .button-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.pricing-button:hover,
+.pricing-button:active,
+.pricing-button.is-touch-hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 30px rgba(249, 106, 36, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.pricing-button:hover .button-bg,
+.pricing-button:active .button-bg,
+.pricing-button.is-touch-hover .button-bg {
+  transform: scale3d(28, 28, 1) !important;
+}
+
+.pricing-button:hover .primary-button-text,
+.pricing-button:active .primary-button-text,
+.pricing-button.is-touch-hover .primary-button-text,
+.pricing-button:hover .primary-button-text-bottom,
+.pricing-button:active .primary-button-text-bottom,
+.pricing-button.is-touch-hover .primary-button-text-bottom {
+  transform: translate3d(0, -100%, 0) !important;
+}
+
+.pricing-button:hover .primary-button-text-bottom,
+.pricing-button:active .primary-button-text-bottom,
+.pricing-button.is-touch-hover .primary-button-text-bottom {
+  color: #ffffff !important;
+}
+
+.pricing-button:hover .button-arrow-wrap,
+.pricing-button:active .button-arrow-wrap,
+.pricing-button.is-touch-hover .button-arrow-wrap {
+  transform: scale(1.06) !important;
+  background-color: #160b07 !important;
+}
+
+.pricing-button:hover .button-icon,
+.pricing-button:active .button-icon,
+.pricing-button.is-touch-hover .button-icon {
+  transform: translate(2px, -2px) scale(1.08) !important;
+  filter: brightness(0) invert(1) !important;
+}
+
+.pricing-single-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+.pricing-single-card:hover,
+.pricing-single-card.is-touch-hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 18px 34px rgba(249, 106, 36, 0.18));
+}
+
+/* 5. Estrutura — Carrossel 3D & Lightbox */
+.carousel-3d-nav-btn:active,
+.carousel-3d-nav-btn.is-touch-hover {
+  background: #f96a24;
+  color: #0b0807;
+  border-color: #f96a24;
+  transform: translateY(-50%) scale(1.12);
+}
+
+.carousel-3d-dot:active,
+.carousel-3d-dot.is-touch-hover {
+  background: rgba(249, 106, 36, 0.65);
+}
+
+.design-card.is-touch-hover .design-card-zoom-btn,
+.design-card-zoom-btn:active,
+.design-card-zoom-btn.is-touch-hover {
+  opacity: 1;
+  transform: scale(1.12);
+  background: #f96a24;
+  color: #0b0807;
+  border-color: #f96a24;
+}
+
+.gallery-lightbox-close:active,
+.gallery-lightbox-close.is-touch-hover {
+  background: #f96a24;
+  color: #0b0807;
+  border-color: #f96a24;
+  transform: scale(1.12) rotate(90deg);
+}
+
+.gallery-lightbox-nav:active,
+.gallery-lightbox-nav.is-touch-hover {
+  background: #f96a24;
+  color: #0b0807;
+  border-color: #f96a24;
+  transform: translateY(-50%) scale(1.12);
+}
+
+/* 6. Sobre — Cards de estatísticas */
+.fitup-sobre-stat-card:active,
+.fitup-sobre-stat-card.is-touch-hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 106, 36, 0.62);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(249, 106, 36, 0.22);
+}
+
+.fitup-sobre-stat-card:active .fitup-stat-star,
+.fitup-sobre-stat-card.is-touch-hover .fitup-stat-star {
+  transform: rotate(180deg) scale(1.12);
+}
+
+/* 7. FAQ & Convênios */
+.faq-single-card {
+  transition: border-color 0.26s ease, background-color 0.26s ease, transform 0.24s ease;
+}
+
+.faq-single-card:hover,
+.faq-single-card:active,
+.faq-single-card.is-touch-hover {
+  border-color: rgba(249, 106, 36, 0.55) !important;
+  background-color: rgba(249, 106, 36, 0.06) !important;
+}
+
+.faq-single-card:hover .faq-que-arrow,
+.faq-single-card:active .faq-que-arrow,
+.faq-single-card.is-touch-hover .faq-que-arrow,
+.faq-single-card:hover .faq-que-arrow-2,
+.faq-single-card:active .faq-que-arrow-2,
+.faq-single-card.is-touch-hover .faq-que-arrow-2 {
+  background-color: #f96a24 !important;
+}
+
+.faq-convenio-card:active,
+.faq-convenio-card.is-touch-hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 106, 36, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(249, 106, 36, 0.2);
+}
+
+.faq-convenio-card:active .faq-convenio-img,
+.faq-convenio-card.is-touch-hover .faq-convenio-img {
+  transform: scale(1.05);
+}
+
+/* 8. Diferenciais (.award-single-card-wrap) — revela moldura gradiente + destaque no ícone ao tocar/deslizar */
+.award-single-card-wrap .award-ab-bg-color-wrap {
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.award-single-card-wrap .fitup-award-icon-box {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+
+.award-single-card-wrap:hover .award-ab-bg-color-wrap,
+.award-single-card-wrap:active .award-ab-bg-color-wrap,
+.award-single-card-wrap.is-touch-hover .award-ab-bg-color-wrap {
+  opacity: 1 !important;
+}
+
+.award-single-card-wrap:hover .fitup-award-icon-box,
+.award-single-card-wrap:active .fitup-award-icon-box,
+.award-single-card-wrap.is-touch-hover .fitup-award-icon-box {
+  transform: scale(1.08);
+  background: rgba(249, 106, 36, 0.26);
+  border-color: rgba(249, 106, 36, 0.65);
+  color: #ffffff;
+}
+
+/* 9. Localização (Google Maps / Waze / Instagram / WhatsApp / Telefone) */
+.loc-card-maps:active,
+.loc-card-maps.is-touch-hover {
+  border-color: rgba(249, 106, 36, 0.45);
+}
+
+.loc-action-btn.primary:active,
+.loc-action-btn.primary.is-touch-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(249, 106, 36, 0.45);
+}
+
+.loc-action-btn.secondary:active,
+.loc-action-btn.secondary.is-touch-hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.loc-maps-brand-logo:active,
+.loc-maps-brand-logo.is-touch-hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.loc-social-btn:active,
+.loc-social-btn.is-touch-hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.loc-social-btn.instagram:active,
+.loc-social-btn.instagram.is-touch-hover {
+  background: linear-gradient(135deg, rgba(225, 48, 108, 0.15) 0%, rgba(253, 29, 29, 0.12) 50%, rgba(245, 96, 64, 0.1) 100%);
+  border-color: rgba(225, 48, 108, 0.45);
+  box-shadow: 0 10px 24px rgba(225, 48, 108, 0.25);
+}
+
+.loc-social-btn.whatsapp:active,
+.loc-social-btn.whatsapp.is-touch-hover {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.4);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.22);
+}
+
+.loc-social-btn.google:active,
+.loc-social-btn.google.is-touch-hover {
+  background: rgba(249, 106, 36, 0.12);
+  border-color: rgba(249, 106, 36, 0.4);
+  box-shadow: 0 10px 24px rgba(249, 106, 36, 0.22);
+}
+
+.loc-social-btn:active .loc-social-icon,
+.loc-social-btn.is-touch-hover .loc-social-icon {
+  transform: scale(1.08);
+}
+
+.loc-social-btn:active .loc-social-arrow,
+.loc-social-btn.is-touch-hover .loc-social-arrow {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* 10. WhatsApp Flutuante (com tooltip aparecendo ao passar o dedo também no mobile) */
+.fitup-whatsapp-float:active,
+.fitup-whatsapp-float.is-touch-hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 16px 36px rgba(37, 211, 102, 0.56),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.fitup-whatsapp-float:active .fitup-wa-tooltip,
+.fitup-whatsapp-float.is-touch-hover .fitup-wa-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media screen and (max-width: 767px) {
+  .fitup-wa-tooltip {
+    display: block;
+    right: calc(100% + 10px);
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+}
+
+/* 11. Modal "Começar Agora" & Formulário */
+.alvo-modal-close:active,
+.alvo-modal-close.is-touch-hover {
+  background: rgba(255, 90, 0, 0.22) !important;
+  border-color: rgba(255, 90, 0, 0.55) !important;
+  color: #ff5a00 !important;
+}
+
+.alvo-modal-option-card:active,
+.alvo-modal-option-card.is-touch-hover {
+  transform: translateY(-2px) !important;
+}
+
+.alvo-modal-option-card.option-whatsapp:active,
+.alvo-modal-option-card.option-whatsapp.is-touch-hover {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.12) 0%, rgba(37, 211, 102, 0.03) 100%) !important;
+  border-color: rgba(37, 211, 102, 0.55) !important;
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.18), inset 0 0 20px rgba(37, 211, 102, 0.06) !important;
+}
+
+.alvo-modal-option-card.option-whatsapp:active .alvo-option-icon-box.whatsapp-box,
+.alvo-modal-option-card.option-whatsapp.is-touch-hover .alvo-option-icon-box.whatsapp-box {
+  transform: scale(1.06) !important;
+  background: rgba(37, 211, 102, 0.22) !important;
+}
+
+.alvo-modal-option-card.option-agendamento:active,
+.alvo-modal-option-card.option-agendamento.is-touch-hover {
+  background: linear-gradient(135deg, rgba(255, 90, 0, 0.14) 0%, rgba(255, 90, 0, 0.03) 100%) !important;
+  border-color: rgba(255, 90, 0, 0.6) !important;
+  box-shadow: 0 12px 30px rgba(255, 90, 0, 0.22), inset 0 0 20px rgba(255, 90, 0, 0.06) !important;
+}
+
+.alvo-modal-option-card.option-agendamento:active .alvo-option-icon-box.agendamento-box,
+.alvo-modal-option-card.option-agendamento.is-touch-hover .alvo-option-icon-box.agendamento-box {
+  transform: scale(1.06) !important;
+  background: rgba(255, 90, 0, 0.24) !important;
+}
+
+.alvo-modal-option-card:active .alvo-option-arrow,
+.alvo-modal-option-card.is-touch-hover .alvo-option-arrow {
+  transform: translateX(3px) !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #160b07 !important;
+}
+
+.fitup-form-submit:active,
+.fitup-form-submit.is-touch-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(249, 106, 36, 0.58);
+}
+
+.fitup-back-choice-btn:active,
+.fitup-back-choice-btn.is-touch-hover {
+  color: #f96a24;
+}
+
+/* 12. Footer & Avaliações */
+.review-logo-single-card:active,
+.review-logo-single-card.is-touch-hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(110, 83, 72, 0.3) !important;
+}
+
+.review-logo-single-card:active .review-logo,
+.review-logo-single-card.is-touch-hover .review-logo {
+  transform: scale(1.05) !important;
+  filter: brightness(1.22) !important;
+}
+
+.footer-logo-link:active .footer-logo-image,
+.footer-logo-link.is-touch-hover .footer-logo-image {
+  transform: scale(1.03);
+}
+
+.social-media-link-cover:active,
+.social-media-link-cover.is-touch-hover {
+  background-color: var(--_color---primary-color);
+  transform: scale(1.1);
+}
+
+.fitup-footer-socials .social-media-link-cover:active,
+.fitup-footer-socials .social-media-link-cover.is-touch-hover {
+  background: rgba(249, 106, 36, 0.22) !important;
+  border-color: rgba(249, 106, 36, 0.65) !important;
+  transform: translateY(-2px);
+}
+
+.fitup-footer-list a:active,
+.fitup-footer-list a.is-touch-hover {
+  color: #f96a24;
+  transform: translateX(3px);
+}
+
+.fitup-footer-contact-list li a:active,
+.fitup-footer-contact-list li a.is-touch-hover {
+  color: #ffffff;
+}

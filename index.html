@@ -2600,6 +2600,158 @@
   <!-- Script 6: Hero Athlete Living Cinemagraph (Respiração, Piscada e Vento no Cabelo em Loop Perfeito) -->
   <script src="./js/hero-athlete-motion.js" defer></script>
 
+  <!-- Script 7: Controlador Passivo de Touch-Hover (ativa efeitos de botões ao deslizar o dedo sem clicar) -->
+  <script id="fitup-touch-hover-controller">
+    (function () {
+      var BTN_SELECTOR = [
+        '.fitup-nav-comecar-btn',
+        '.fitup-nav-link',
+        '.fitup-scroll-cta',
+        '.fitup-hamburger-btn',
+        '.custom-hamburger-ball',
+        '.nav-link-warp',
+        '.navbar-logo-link',
+        '.radial-menu-link',
+        '.radial-menu-cta-button',
+        '.radial-social-btn',
+        '.fitup-btn-agendar',
+        '.fitup-btn-planos',
+        '.fitup-alvo-card',
+        '.fitup-alvo-review',
+        '.hero-ref-card-white',
+        '.hero-ref-card-dark',
+        '.hero-modalidades-btn',
+        '.hero-review-button',
+        '.star-text-block.hero-review-link',
+        '.sf-card-btn',
+        '.pricing-button',
+        '.pricing-single-card',
+        '.carousel-3d-nav-btn',
+        '.carousel-3d-dot',
+        '.design-card-zoom-btn',
+        '.gallery-lightbox-close',
+        '.gallery-lightbox-nav',
+        '.fitup-sobre-stat-card',
+        '.faq-single-card',
+        '.faq-convenio-card',
+        '.award-single-card-wrap',
+        '.review-logo-single-card',
+        '.loc-card-maps',
+        '.loc-action-btn',
+        '.loc-maps-brand-logo',
+        '.loc-social-btn',
+        '.fitup-whatsapp-float',
+        '.alvo-modal-close',
+        '.alvo-modal-option-card',
+        '.fitup-form-submit',
+        '.fitup-back-choice-btn',
+        '.footer-logo-link',
+        '.social-media-link-cover',
+        '.fitup-footer-list a',
+        '.fitup-footer-contact-list li a'
+      ].join(',');
+
+      var activeEl = null;
+      var decayTimer = null;
+      var rafId = 0;
+      var pendingX = 0;
+      var pendingY = 0;
+      var moved = false;
+
+      function clearDecay() {
+        if (decayTimer) {
+          clearTimeout(decayTimer);
+          decayTimer = null;
+        }
+      }
+
+      function updateSpotlightVars(el, clientX, clientY) {
+        if (!el || typeof el.getBoundingClientRect !== 'function') return;
+        var rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          var rx = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+          var ry = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+          el.style.setProperty('--mouse-x', rx.toFixed(1) + '%');
+          el.style.setProperty('--mouse-y', ry.toFixed(1) + '%');
+        }
+      }
+
+      function setActive(el, clientX, clientY) {
+        clearDecay();
+        if (activeEl && activeEl !== el) {
+          activeEl.classList.remove('is-touch-hover');
+        }
+        activeEl = el || null;
+        if (activeEl) {
+          activeEl.classList.add('is-touch-hover');
+          if (typeof clientX === 'number' && typeof clientY === 'number') {
+            updateSpotlightVars(activeEl, clientX, clientY);
+          }
+        }
+      }
+
+      function clearActive(immediate) {
+        clearDecay();
+        if (!activeEl) return;
+        if (immediate) {
+          activeEl.classList.remove('is-touch-hover');
+          activeEl = null;
+        } else {
+          var targetToClear = activeEl;
+          decayTimer = setTimeout(function () {
+            targetToClear.classList.remove('is-touch-hover');
+            if (activeEl === targetToClear) activeEl = null;
+            decayTimer = null;
+          }, 180);
+        }
+      }
+
+      function resolveTarget(node) {
+        if (!node || !node.closest) return null;
+        return node.closest(BTN_SELECTOR);
+      }
+
+      document.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        moved = false;
+        var t = e.touches[0];
+        var hit = resolveTarget(e.target);
+        setActive(hit, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        moved = true;
+        var t = e.touches[0];
+        pendingX = t.clientX;
+        pendingY = t.clientY;
+        if (rafId) return;
+        rafId = requestAnimationFrame(function () {
+          rafId = 0;
+          var under = document.elementFromPoint(pendingX, pendingY);
+          var hit = resolveTarget(under);
+          setActive(hit, pendingX, pendingY);
+        });
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        clearActive(moved);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        clearActive(true);
+      }, { passive: true });
+    })();
+  </script>
+
 </body>
 
 </html>
