@@ -1358,6 +1358,22 @@
       display: none;
     }
 
+    .mobile-wizard-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #fca5a5;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .mobile-wizard-error.is-visible {
+      display: block !important;
+    }
+
     @keyframes mobileWizardSlideIn {
       from {
         opacity: 0;
@@ -1912,7 +1928,7 @@
       <div class="mobile-wizard-stepper" id="mobile-wizard-stepper" aria-label="Progresso do agendamento">
         <div class="mobile-stepper-top">
           <div class="mobile-stepper-label">Etapa <span id="mw-step-num">1</span> de 5 &bull; <span id="mw-step-name">Modalidade</span></div>
-          <div class="mobile-stepper-chip" id="mw-live-chip">Musculação</div>
+          <div class="mobile-stepper-chip" id="mw-live-chip">Selecione...</div>
         </div>
         <div class="mobile-stepper-track" aria-hidden="true">
           <div class="mobile-stepper-fill" id="mw-progress-fill"></div>
@@ -1957,7 +1973,7 @@
 
             <div class="modalities-grid" id="modalities-container">
               <!-- Musculação -->
-              <div class="modality-option selected" data-modality="Musculação" data-icon="dumbbell" onclick="selectModality(this)">
+              <div class="modality-option" data-modality="Musculação" data-icon="dumbbell" onclick="selectModality(this)">
                 <div class="modality-top-row">
                   <div class="modality-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2043,6 +2059,8 @@
                 <p class="modality-desc">Ginástica localizada, abdominais e alongamento para força e postura.</p>
               </div>
             </div>
+
+            <div class="mobile-wizard-error" id="mw-err-1"></div>
 
             <div class="mobile-wizard-nav">
               <button type="button" class="mw-btn mw-btn-next" onclick="nextMobileStep()">
@@ -2225,7 +2243,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"></path></svg>
                     Modalidade:
                   </span>
-                  <span class="voucher-row-val highlight" id="sum-modality">Musculação</span>
+                  <span class="voucher-row-val highlight" id="sum-modality">A escolher</span>
                 </div>
 
                 <div class="voucher-row">
@@ -2233,7 +2251,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     Data:
                   </span>
-                  <span class="voucher-row-val" id="sum-date">Carregando...</span>
+                  <span class="voucher-row-val" id="sum-date">A escolher</span>
                 </div>
 
                 <div class="voucher-row">
@@ -2241,7 +2259,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     Horário:
                   </span>
-                  <span class="voucher-row-val highlight" id="sum-time">19:00</span>
+                  <span class="voucher-row-val highlight" id="sum-time">A escolher</span>
                 </div>
 
                 <div class="voucher-row" id="sum-name-row" style="display: none;">
@@ -2557,9 +2575,9 @@
     const STORAGE_KEY = "fitup_agendamentos";
 
     const state = {
-      modality: "Musculação",
+      modality: null,
       selectedDate: null,
-      selectedTime: "19:00",
+      selectedTime: null,
       userName: "",
       userPhone: "",
       experience: "Iniciante (Primeira vez)",
@@ -2604,15 +2622,16 @@
       generateDateCards();
       renderTimeSlots();
 
-      // Suporte para URL params (?modalidade=...)
+      // Suporte para URL params (?modalidade=...) — SOMENTE pré-seleciona modalidade se vier na URL
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const modParam = urlParams.get("modalidade");
-        if (modParam) {
-          const cleanMod = decodeURIComponent(modParam).trim().toLowerCase();
+        if (modParam && modParam.trim()) {
+          const normalize = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+          const cleanMod = normalize(decodeURIComponent(modParam));
           const target = Array.from(document.querySelectorAll(".modality-option")).find(el => {
-            const m = (el.dataset.modality || "").toLowerCase();
-            return m.includes(cleanMod) || cleanMod.includes(m);
+            const m = normalize(el.dataset.modality);
+            return m && (m.includes(cleanMod) || cleanMod.includes(m));
           });
           if (target) {
             selectModality(target);
@@ -2632,7 +2651,6 @@
 
       const today = new Date();
       const startOffset = today.getHours() >= 20 ? 1 : 0;
-      let firstOpenSelected = false;
 
       for (let i = startOffset; i < startOffset + 14; i++) {
         const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
@@ -2644,22 +2662,11 @@
         const isoString = formatLocalIso(d);
 
         const card = document.createElement("div");
-        const shouldSelect = !isSunday && !firstOpenSelected;
-        if (shouldSelect) firstOpenSelected = true;
-
-        card.className = "date-card-btn" + (shouldSelect ? " selected" : "") + (isSunday ? " disabled" : "");
+        // NUNCA pré-selecionar data automaticamente — usuário deve escolher explicitamente
+        card.className = "date-card-btn" + (isSunday ? " disabled" : "");
         card.dataset.dateIso = isoString;
         card.dataset.dateDisplay = `${dayName}, ${dayNumber} de ${monthName}`;
         card.dataset.dayOfWeek = dow;
-
-        if (shouldSelect) {
-          state.selectedDate = {
-            iso: isoString,
-            display: `${dayName}, ${dayNumber} de ${monthName}`,
-            dayOfWeek: dow
-          };
-          document.getElementById("date-custom-picker").value = isoString;
-        }
 
         card.innerHTML = `
           <div class="date-weekday">${dayName}</div>
@@ -2677,6 +2684,7 @@
               dayOfWeek: dow
             };
             document.getElementById("date-custom-picker").value = isoString;
+            clearMobileErrors();
             renderTimeSlots();
             updateSummary();
           };
@@ -2710,6 +2718,7 @@
         }
       });
 
+      clearMobileErrors();
       renderTimeSlots();
       updateSummary();
     }
@@ -2723,7 +2732,7 @@
       const dayOfWeek = state.selectedDate ? state.selectedDate.dayOfWeek : 1;
 
       if (dayOfWeek === 0) {
-        state.selectedTime = "";
+        state.selectedTime = null;
         container.innerHTML = `
           <div class="schedule-closed-banner">
             <strong>Aos domingos a Fit Up Academia está fechada.</strong><br />
@@ -2732,6 +2741,14 @@
         `;
         updateSummary();
         return;
+      }
+
+      // Se o horário selecionado anteriormente ficou indisponível no novo dia (ex.: Sábado fora 09h-13h), limpa sem pré-selecionar outro
+      if (state.selectedTime) {
+        const selHour = parseInt(state.selectedTime.split(":")[0], 10);
+        if (dayOfWeek === 6 && (selHour < 9 || selHour >= 14)) {
+          state.selectedTime = null;
+        }
       }
 
       timeSlots.forEach(slot => {
@@ -2744,7 +2761,7 @@
         if (dayOfWeek === 6 && (hour < 9 || hour >= 14)) isDisabled = true;
 
         const btn = document.createElement("div");
-        btn.className = "time-pill-btn" + (slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
+        btn.className = "time-pill-btn" + (state.selectedTime && slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
         btn.innerHTML = `
           <div class="time-val">${slot.time}</div>
           <div class="time-tag">${isDisabled ? "Fechado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite")}</div>
@@ -2755,22 +2772,13 @@
             document.querySelectorAll(".time-pill-btn").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
             state.selectedTime = slot.time;
+            clearMobileErrors();
             updateSummary();
           };
         }
 
         container.appendChild(btn);
       });
-
-      const activeBtn = container.querySelector(".time-pill-btn.selected");
-      if (!activeBtn) {
-        const firstAvailable = container.querySelector(".time-pill-btn:not(.disabled)");
-        if (firstAvailable) {
-          firstAvailable.classList.add("selected");
-          state.selectedTime = firstAvailable.querySelector(".time-val").innerText;
-          updateSummary();
-        }
-      }
     }
 
     function filterTimes(period, btn) {
@@ -2783,6 +2791,7 @@
       document.querySelectorAll(".modality-option").forEach(el => el.classList.remove("selected"));
       element.classList.add("selected");
       state.modality = element.dataset.modality;
+      clearMobileErrors();
       updateSummary();
     }
 
@@ -2809,10 +2818,45 @@
       state.userPhone = input.value;
     }
 
+    function isStepCompleted(stepNum) {
+      if (stepNum === 1) return Boolean(state.modality);
+      if (stepNum === 2) return Boolean(state.selectedDate && state.selectedDate.dayOfWeek !== 0);
+      if (stepNum === 3) return Boolean(state.selectedTime);
+      if (stepNum === 4) return arePersonalDataValid();
+      return false;
+    }
+
+    function syncMobileStepTabsLock() {
+      // Retrava abas futuras se qualquer etapa anterior perder seleção válida
+      let maxValidPrefix = 1;
+      if (isStepCompleted(1)) {
+        maxValidPrefix = 2;
+        if (isStepCompleted(2)) {
+          maxValidPrefix = 3;
+          if (isStepCompleted(3)) {
+            maxValidPrefix = 4;
+            if (isStepCompleted(4)) {
+              maxValidPrefix = 5;
+            }
+          }
+        }
+      }
+      if (mobileMaxUnlocked > maxValidPrefix) {
+        mobileMaxUnlocked = maxValidPrefix;
+      }
+
+      document.querySelectorAll(".mobile-step-tab").forEach(tab => {
+        const n = Number(tab.dataset.tabStep);
+        tab.disabled = n > mobileMaxUnlocked || n > maxValidPrefix;
+      });
+    }
+
     function updateSummary() {
-      document.getElementById("sum-modality").innerText = state.modality;
-      document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A definir";
-      document.getElementById("sum-time").innerText = state.selectedTime || "Fechado (Dom)";
+      document.getElementById("sum-modality").innerText = state.modality || "A escolher";
+      document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A escolher";
+      document.getElementById("sum-time").innerText = state.selectedTime
+        ? state.selectedTime
+        : (state.selectedDate && state.selectedDate.dayOfWeek === 0 ? "Fechado (Dom)" : "A escolher");
 
       state.userName = (document.getElementById("user-name").value || "").trim();
       state.userPhone = (document.getElementById("user-phone").value || "").trim();
@@ -2831,13 +2875,7 @@
         sumPhoneRow.style.display = state.userPhone ? "flex" : "none";
       }
 
-      // Se dados pessoais ficarem incompletos novamente, retrava a aba 5 (Resumo)
-      if (!arePersonalDataValid() && mobileMaxUnlocked >= 5) {
-        mobileMaxUnlocked = 4;
-        const tab5 = document.querySelector('.mobile-step-tab[data-tab-step="5"]');
-        if (tab5) tab5.disabled = true;
-      }
-
+      syncMobileStepTabsLock();
       updateMobileWizardChip();
     }
 
@@ -2884,7 +2922,11 @@
     function updateMobileWizardChip() {
       const chip = document.getElementById("mw-live-chip");
       if (!chip) return;
-      const shortMod = (state.modality || "Musculação")
+      if (!state.modality) {
+        chip.innerText = "Selecione...";
+        return;
+      }
+      const shortMod = state.modality
         .replace("Treinamento Funcional & HIIT", "Funcional & HIIT")
         .replace("Localizada, Abdominais & Alongamento", "Localizada & Core");
       if (mobileWizardStep <= 1) {
@@ -2902,12 +2944,16 @@
       clearMobileErrors();
       if (stepNum === 1) {
         if (!state.modality) {
-          showMobileError(1, "Escolha uma modalidade para continuar.");
+          showMobileError(1, "Escolha uma modalidade acima para continuar.");
           return false;
         }
       }
       if (stepNum === 2) {
-        if (!state.selectedDate || state.selectedDate.dayOfWeek === 0) {
+        if (!state.selectedDate) {
+          showMobileError(2, "Selecione um dia no calendário para continuar.");
+          return false;
+        }
+        if (state.selectedDate.dayOfWeek === 0) {
           showMobileError(2, "Aos domingos estamos fechados. Selecione um dia de segunda a sábado para continuar.");
           return false;
         }
@@ -2953,8 +2999,8 @@
 
     function renderMobileWizard(direction = "forward") {
       // Proteção extra: nunca renderizar Etapa 5 (Resumo) sem todas as etapas anteriores preenchidas
-      if (mobileWizardStep === 5 && !arePersonalDataValid()) {
-        mobileWizardStep = 4;
+      if (mobileWizardStep === 5 && !(isStepCompleted(1) && isStepCompleted(2) && isStepCompleted(3) && isStepCompleted(4))) {
+        mobileWizardStep = !isStepCompleted(1) ? 1 : !isStepCompleted(2) ? 2 : !isStepCompleted(3) ? 3 : 4;
       }
 
       const panels = document.querySelectorAll("[data-mobile-step]");
@@ -2976,14 +3022,14 @@
         const n = Number(tab.dataset.tabStep);
         const numBadge = tab.querySelector(".mobile-step-tab-num");
         const isCurrent = n === mobileWizardStep;
-        const isDone = n < mobileWizardStep;
+        const isDone = n < mobileWizardStep && isStepCompleted(n);
         tab.classList.toggle("is-active", isCurrent);
         tab.classList.toggle("is-done", isDone);
         tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
-        tab.disabled = n > mobileMaxUnlocked || (n === 5 && !arePersonalDataValid());
         if (numBadge) numBadge.innerText = isDone ? "✓" : String(n);
       });
 
+      syncMobileStepTabsLock();
       updateMobileWizardChip();
 
       // Centraliza suavemente no topo do wizard abaixo da navbar fixa (sem pular no carregamento inicial)
@@ -3018,32 +3064,96 @@
     function jumpToMobileStep(targetStep) {
       if (targetStep === mobileWizardStep) return;
       if (targetStep > mobileMaxUnlocked) return;
+      for (let s = 1; s < targetStep; s++) {
+        if (!isStepCompleted(s)) {
+          validateMobileStep(s);
+          return;
+        }
+      }
       if (targetStep === 5 && !validateAllBeforeSummary()) return;
-      if (targetStep > mobileWizardStep && !validateMobileStep(mobileWizardStep)) return;
       const dir = targetStep < mobileWizardStep ? "back" : "forward";
       mobileWizardStep = targetStep;
       updateSummary();
       renderMobileWizard(dir);
     }
 
-    async function handleBookingSubmit() {
-      const name = document.getElementById("user-name").value.trim();
-      const phone = document.getElementById("user-phone").value.trim();
+    function scrollToStepCard(cardId) {
+      const el = document.getElementById(cardId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
 
-      if (!state.selectedDate || state.selectedDate.dayOfWeek === 0 || !state.selectedTime) {
-        alert("Aos domingos estamos fechados. Selecione uma data de segunda a sábado e um horário disponível.");
+    async function handleBookingSubmit() {
+      clearMobileErrors();
+      const nameEl = document.getElementById("user-name");
+      const phoneEl = document.getElementById("user-phone");
+      const name = (nameEl.value || "").trim();
+      const phone = (phoneEl.value || "").trim();
+
+      if (!state.modality) {
+        showMobileError(1, "Escolha uma modalidade antes de confirmar o agendamento.");
+        if (window.innerWidth <= 991) {
+          mobileWizardStep = 1;
+          renderMobileWizard("back");
+          showMobileError(1, "Escolha uma modalidade antes de confirmar o agendamento.");
+        } else {
+          scrollToStepCard("step-card-modality");
+        }
         return;
       }
 
-      if (!name) {
-        alert("Por favor, preencha o seu nome completo.");
-        document.getElementById("user-name").focus();
+      if (!state.selectedDate || state.selectedDate.dayOfWeek === 0) {
+        const msg = !state.selectedDate
+          ? "Selecione um dia disponível no calendário antes de confirmar."
+          : "Aos domingos estamos fechados. Selecione um dia de segunda a sábado.";
+        showMobileError(2, msg);
+        if (window.innerWidth <= 991) {
+          mobileWizardStep = 2;
+          renderMobileWizard("back");
+          showMobileError(2, msg);
+        } else {
+          scrollToStepCard("step-card-date");
+        }
+        return;
+      }
+
+      if (!state.selectedTime) {
+        showMobileError(3, "Selecione um horário disponível antes de confirmar.");
+        if (window.innerWidth <= 991) {
+          mobileWizardStep = 3;
+          renderMobileWizard("back");
+          showMobileError(3, "Selecione um horário disponível antes de confirmar.");
+        } else {
+          scrollToStepCard("step-card-time");
+        }
+        return;
+      }
+
+      if (!name || name.length < 2) {
+        showMobileError(4, "Por favor, preencha o seu nome completo.");
+        if (window.innerWidth <= 991) {
+          mobileWizardStep = 4;
+          renderMobileWizard("back");
+          showMobileError(4, "Por favor, preencha o seu nome completo.");
+        } else {
+          scrollToStepCard("step-card-user");
+        }
+        nameEl.focus();
         return;
       }
 
       if (!phone || phone.length < 14) {
-        alert("Por favor, preencha um número de WhatsApp válido com DDD.");
-        document.getElementById("user-phone").focus();
+        showMobileError(4, "Por favor, preencha um número de WhatsApp válido com DDD.");
+        if (window.innerWidth <= 991) {
+          mobileWizardStep = 4;
+          renderMobileWizard("back");
+          showMobileError(4, "Por favor, preencha um número de WhatsApp válido com DDD.");
+        } else {
+          scrollToStepCard("step-card-user");
+        }
+        phoneEl.focus();
         return;
       }
 
