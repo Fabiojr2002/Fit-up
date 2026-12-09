@@ -1348,8 +1348,8 @@
     }
 
     /* ================================================================
-       WIZARD POR ETAPAS EXCLUSIVO MOBILE (<= 767px)
-       Desktop (>= 768px) permanece 100% inalterado!
+       WIZARD POR ETAPAS EXCLUSIVO MOBILE/TABLET (<= 991px)
+       Desktop (> 991px) permanece 100% inalterado com resumo lateral!
        ================================================================ */
     .mobile-wizard-stepper,
     .mobile-wizard-nav,
@@ -1380,7 +1380,7 @@
       }
     }
 
-    @media screen and (max-width: 767px) {
+    @media screen and (max-width: 991px) {
       .schedule-hero {
         padding: 16px 0 12px 0;
       }
@@ -1540,7 +1540,7 @@
         color: #09130d;
       }
 
-      /* Exibe apenas 1 etapa por vez no mobile */
+      /* Exibe apenas 1 etapa por vez no mobile/tablet (<= 991px) — Resumo 100% OCULTO até Etapa 5 */
       .schedule-main-layout {
         display: block !important;
         margin-bottom: 24px !important;
@@ -1550,16 +1550,19 @@
         display: block !important;
       }
 
-      [data-mobile-step] {
+      [data-mobile-step],
+      #step-card-summary {
         display: none !important;
       }
 
-      [data-mobile-step].mobile-step-active {
+      [data-mobile-step].mobile-step-active,
+      #step-card-summary.mobile-step-active {
         display: block !important;
         animation: mobileWizardSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
-      [data-mobile-step].mobile-step-active.slide-back {
+      [data-mobile-step].mobile-step-active.slide-back,
+      #step-card-summary.mobile-step-active.slide-back {
         animation: mobileWizardSlideBack 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
@@ -1617,11 +1620,34 @@
         gap: 8px !important;
       }
 
-      /* Passo 5: Resumo enxuto e focado na confirmação no celular */
+      /* Passo 5: Resumo enxuto com Confirmar Agendamento imediatamente visível no topo */
       .schedule-summary-sticky {
         max-width: 100% !important;
       }
 
+      .summary-card {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+      }
+
+      .summary-card-top {
+        order: 1 !important;
+      }
+
+      .summary-card-bottom {
+        order: 2 !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+      }
+
+      .summary-vip-pass {
+        order: 3 !important;
+        margin-top: 0 !important;
+      }
+
+      .summary-benefits-list,
       .summary-card-middle,
       .summary-social-card {
         display: none !important;
@@ -2218,6 +2244,22 @@
                   <span class="voucher-row-val highlight" id="sum-time">19:00</span>
                 </div>
 
+                <div class="voucher-row" id="sum-name-row" style="display: none;">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Aluno(a):
+                  </span>
+                  <span class="voucher-row-val" id="sum-name">-</span>
+                </div>
+
+                <div class="voucher-row" id="sum-phone-row" style="display: none;">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    WhatsApp:
+                  </span>
+                  <span class="voucher-row-val" id="sum-phone">-</span>
+                </div>
+
                 <div class="voucher-row">
                   <span class="voucher-row-label">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -2581,6 +2623,7 @@
       }
 
       updateSummary();
+      renderMobileWizard("init");
     });
 
     function generateDateCards() {
@@ -2771,15 +2814,36 @@
       document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A definir";
       document.getElementById("sum-time").innerText = state.selectedTime || "Fechado (Dom)";
 
-      state.userName = document.getElementById("user-name").value;
-      state.userPhone = document.getElementById("user-phone").value;
+      state.userName = (document.getElementById("user-name").value || "").trim();
+      state.userPhone = (document.getElementById("user-phone").value || "").trim();
       state.goal = document.getElementById("user-goal").value;
+
+      const sumNameEl = document.getElementById("sum-name");
+      const sumNameRow = document.getElementById("sum-name-row");
+      const sumPhoneEl = document.getElementById("sum-phone");
+      const sumPhoneRow = document.getElementById("sum-phone-row");
+      if (sumNameEl && sumNameRow) {
+        sumNameEl.innerText = state.userName || "-";
+        sumNameRow.style.display = state.userName ? "flex" : "none";
+      }
+      if (sumPhoneEl && sumPhoneRow) {
+        sumPhoneEl.innerText = state.userPhone || "-";
+        sumPhoneRow.style.display = state.userPhone ? "flex" : "none";
+      }
+
+      // Se dados pessoais ficarem incompletos novamente, retrava a aba 5 (Resumo)
+      if (!arePersonalDataValid() && mobileMaxUnlocked >= 5) {
+        mobileMaxUnlocked = 4;
+        const tab5 = document.querySelector('.mobile-step-tab[data-tab-step="5"]');
+        if (tab5) tab5.disabled = true;
+      }
 
       updateMobileWizardChip();
     }
 
     /* ================================================================
-       CONTROLE DO WIZARD POR ETAPAS (MOBILE <= 767px)
+       CONTROLE DO WIZARD POR ETAPAS (MOBILE/TABLET <= 991px)
+       Garante que o Resumo (Etapa 5) só apareça após Dados Pessoais válidos!
        ================================================================ */
     let mobileWizardStep = 1;
     let mobileMaxUnlocked = 1;
@@ -2788,8 +2852,16 @@
       2: "Escolha o Dia",
       3: "Escolha o Horário",
       4: "Seus Dados",
-      5: "Confirmar"
+      5: "Resumo e Confirmação"
     };
+
+    function arePersonalDataValid() {
+      const nameEl = document.getElementById("user-name");
+      const phoneEl = document.getElementById("user-phone");
+      const name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+      const phone = (phoneEl && phoneEl.value ? phoneEl.value : "").trim();
+      return name.length >= 2 && phone.length >= 14;
+    }
 
     function clearMobileErrors() {
       document.querySelectorAll(".mobile-wizard-error").forEach(el => {
@@ -2828,6 +2900,12 @@
 
     function validateMobileStep(stepNum) {
       clearMobileErrors();
+      if (stepNum === 1) {
+        if (!state.modality) {
+          showMobileError(1, "Escolha uma modalidade para continuar.");
+          return false;
+        }
+      }
       if (stepNum === 2) {
         if (!state.selectedDate || state.selectedDate.dayOfWeek === 0) {
           showMobileError(2, "Aos domingos estamos fechados. Selecione um dia de segunda a sábado para continuar.");
@@ -2845,13 +2923,13 @@
         const phoneEl = document.getElementById("user-phone");
         const name = (nameEl.value || "").trim();
         const phone = (phoneEl.value || "").trim();
-        if (!name) {
-          showMobileError(4, "Preencha seu nome completo para avançar.");
+        if (!name || name.length < 2) {
+          showMobileError(4, "Preencha seu nome completo para avançar para o resumo.");
           nameEl.focus();
           return false;
         }
         if (!phone || phone.length < 14) {
-          showMobileError(4, "Informe um número de WhatsApp válido com DDD.");
+          showMobileError(4, "Informe um número de WhatsApp válido com DDD para avançar.");
           phoneEl.focus();
           return false;
         }
@@ -2859,7 +2937,26 @@
       return true;
     }
 
+    function validateAllBeforeSummary() {
+      for (let s = 1; s <= 4; s++) {
+        if (!validateMobileStep(s)) {
+          if (mobileWizardStep !== s) {
+            mobileWizardStep = s;
+            renderMobileWizard("back");
+            validateMobileStep(s);
+          }
+          return false;
+        }
+      }
+      return true;
+    }
+
     function renderMobileWizard(direction = "forward") {
+      // Proteção extra: nunca renderizar Etapa 5 (Resumo) sem todas as etapas anteriores preenchidas
+      if (mobileWizardStep === 5 && !arePersonalDataValid()) {
+        mobileWizardStep = 4;
+      }
+
       const panels = document.querySelectorAll("[data-mobile-step]");
       panels.forEach(p => {
         const num = Number(p.dataset.mobileStep);
@@ -2883,14 +2980,14 @@
         tab.classList.toggle("is-active", isCurrent);
         tab.classList.toggle("is-done", isDone);
         tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
-        tab.disabled = n > mobileMaxUnlocked;
+        tab.disabled = n > mobileMaxUnlocked || (n === 5 && !arePersonalDataValid());
         if (numBadge) numBadge.innerText = isDone ? "✓" : String(n);
       });
 
       updateMobileWizardChip();
 
-      // Centraliza suavemente no topo do wizard abaixo da navbar fixa
-      if (window.innerWidth <= 767) {
+      // Centraliza suavemente no topo do wizard abaixo da navbar fixa (sem pular no carregamento inicial)
+      if (direction !== "init" && window.innerWidth <= 991) {
         const stepper = document.getElementById("mobile-wizard-stepper");
         if (stepper) {
           const y = stepper.getBoundingClientRect().top + window.scrollY - 86;
@@ -2901,6 +2998,7 @@
 
     function nextMobileStep() {
       if (!validateMobileStep(mobileWizardStep)) return;
+      if (mobileWizardStep === 4 && !validateAllBeforeSummary()) return;
       if (mobileWizardStep < 5) {
         mobileWizardStep += 1;
         if (mobileWizardStep > mobileMaxUnlocked) mobileMaxUnlocked = mobileWizardStep;
@@ -2920,6 +3018,7 @@
     function jumpToMobileStep(targetStep) {
       if (targetStep === mobileWizardStep) return;
       if (targetStep > mobileMaxUnlocked) return;
+      if (targetStep === 5 && !validateAllBeforeSummary()) return;
       if (targetStep > mobileWizardStep && !validateMobileStep(mobileWizardStep)) return;
       const dir = targetStep < mobileWizardStep ? "back" : "forward";
       mobileWizardStep = targetStep;
